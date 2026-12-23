@@ -93,7 +93,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Шыфруецца ўвесь запіс",
-        text: "Не толькі пароль, але і назва, адрас, лагін і нататкі.",
+        text: "Не толькі пароль, але і назва, адрас, лагін і нататкі. Нават уладальнік сервера не можа прачытаць вашы паролі.",
       },
       {
         title: "Адзін майстар-пароль",
@@ -201,7 +201,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Шифруется вся запись",
-        text: "Не только пароль, но и название, адрес, логин и заметки.",
+        text: "Не только пароль, но и название, адрес, логин и заметки. Даже владелец сервера не может прочитать ваши пароли.",
       },
       {
         title: "Один мастер-пароль",
@@ -308,7 +308,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "The whole entry is encrypted",
-        text: "Not only the password but also the name, the address, the login and the notes.",
+        text: "Not only the password but also the name, the address, the login and the notes. Even the owner of the server cannot read your passwords.",
       },
       {
         title: "One master password",

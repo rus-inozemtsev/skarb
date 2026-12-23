@@ -41,6 +41,11 @@ export function PrivacyEn() {
         </li>
         <li>Until you sign in, the app sends nothing to us.</li>
         <li>
+          To find updates, the app asks GitHub for its latest version at launch
+          and every 6 hours. GitHub sees your IP address, but nothing about your
+          vault. An update is installed only when you ask for it.
+        </li>
+        <li>
           After you sign in, the app uploads the encrypted vault to your account
           and keeps it in sync. If you sign out, the encrypted copy stays on the
           computer.
