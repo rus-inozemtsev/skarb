@@ -6,8 +6,11 @@ import { migrate } from "drizzle-orm/bun-sql/migrator";
 import { app } from "./app";
 import { db } from "./db/client";
 import { env } from "./env";
+import { createBucket } from "./storage";
 
 await migrate(db, { migrationsFolder: "drizzle" });
+
+await createBucket();
 
 app.listen(env.port);
 

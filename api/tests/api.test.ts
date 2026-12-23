@@ -43,6 +43,7 @@ process.env.PUBLIC_URL = ORIGIN;
 
 const { app } = await import("../src/app");
 const { db } = await import("../src/db/client");
+const { createBucket, fileKey, getObject } = await import("../src/storage");
 
 /** Sends a request to the application on behalf of a user of the website. */
 async function call(
@@ -89,7 +90,10 @@ function signToken(audience: string, typ = "at+jwt") {
     .sign(privateKey);
 }
 
-beforeAll(() => migrate(db, { migrationsFolder: "drizzle" }));
+beforeAll(async () => {
+  await migrate(db, { migrationsFolder: "drizzle" });
+  await createBucket();
+});
 afterAll(() => authServer.stop(true));
 
 test("rejects requests without a user", async () => {
@@ -162,6 +166,92 @@ test("keeps the revisions of entries and separates the users", async () => {
   expect(await put(user, 0)).toBe(201);
   expect((await call(user, "DELETE", path)).status).toBe(204);
 });
+
+/** Sends a request about a file with binary contents. */
+function callFile(
+  user: string,
+  method: string,
+  path: string,
+  body?: Uint8Array<ArrayBuffer>,
+  info = DATA,
+) {
+  return app.handle(
+    new Request(`${ORIGIN}/api/files/${path}`, {
+      method,
+      headers: {
+        cookie: `session=${user}`,
+        origin: ORIGIN,
+        "x-file-info": info,
+      },
+      body,
+    }),
+  );
+}
+
+test("keeps files with their entry and deletes them from the storage", async () => {
+  const user = `f${Date.now()}`;
+  const other = `g${Date.now()}`;
+  await call(user, "POST", "/vault", vault());
+  await call(other, "POST", "/vault", vault());
+  const item = crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(5000));
+  const [first, second, third] = Array.from({ length: 3 }, () =>
+    crypto.randomUUID(),
+  );
+  const upload = async (id: string, name = user, info = DATA) =>
+    (await callFile(name, "PUT", `${id}?item=${item}`, bytes, info)).status;
+  expect(await upload(first)).toBe(404);
+  await call(user, "PUT", `/items/${item}`, { data: DATA, revision: 0 });
+  expect(await upload(first, user, "plain name.pem")).toBe(422);
+  expect(await upload(first)).toBe(201);
+  expect(await upload(first)).toBe(200);
+  expect(await upload(first, user, "B".repeat(64))).toBe(409);
+  expect(await upload(second)).toBe(201);
+  expect(await upload(third)).toBe(201);
+  expect(await upload(first, other)).toBe(404);
+  const large = new Uint8Array(10 * 1024 * 1024 + 29);
+  const rejected = `${crypto.randomUUID()}?item=${item}`;
+  expect((await callFile(user, "PUT", rejected, large)).status).toBe(413);
+  const accepted = `${crypto.randomUUID()}?item=${item}`;
+  const answer = await callFile(user, "PUT", accepted, large.subarray(1));
+  expect(answer.status).toBe(201);
+  expect((await call(user, "GET", "/files")).body.files).toHaveLength(4);
+  expect((await call(other, "GET", "/files")).body.files).toHaveLength(0);
+
+  const loaded = await callFile(user, "GET", first);
+  expect(new Uint8Array(await loaded.arrayBuffer())).toEqual(bytes);
+  expect((await callFile(other, "GET", first)).status).toBe(404);
+  expect((await callFile(other, "DELETE", first)).status).toBe(404);
+  expect((await callFile(user, "DELETE", first)).status).toBe(204);
+  expect((await callFile(user, "DELETE", first)).status).toBe(404);
+  await expect(getObject(fileKey(user, first))).rejects.toThrow("404");
+
+  await getObject(fileKey(user, second));
+  await call(user, "DELETE", `/items/${item}`);
+  expect((await call(user, "GET", "/files")).body.files).toHaveLength(0);
+  await expect(getObject(fileKey(user, second))).rejects.toThrow("404");
+
+  await call(user, "PUT", `/items/${item}`, { data: DATA, revision: 0 });
+  expect(await upload(third)).toBe(201);
+  await call(user, "DELETE", "/vault");
+  await expect(getObject(fileKey(user, third))).rejects.toThrow("404");
+});
+
+test("limits the total size of the files", async () => {
+  const user = `q${Date.now()}`;
+  await call(user, "POST", "/vault", vault());
+  const item = crypto.randomUUID();
+  await call(user, "PUT", `/items/${item}`, { data: DATA, revision: 0 });
+  const large = new Uint8Array(10 * 1024 * 1024);
+  const statuses: number[] = [];
+  for (let index = 0; index < 21; index++) {
+    const path = `${crypto.randomUUID()}?item=${item}`;
+    statuses.push((await callFile(user, "PUT", path, large)).status);
+  }
+  expect(statuses.filter((status) => status === 201)).toHaveLength(20);
+  expect(statuses.at(-1)).toBe(409);
+  await call(user, "DELETE", "/vault");
+}, 60_000);
 
 test("deletes a vault with its entries", async () => {
   const user = `d${Date.now()}`;

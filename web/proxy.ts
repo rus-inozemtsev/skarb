@@ -4,7 +4,6 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src#unsafe_webassembly_execution
  */
 import { type NextRequest, NextResponse } from "next/server";
-import { apiUrl } from "@/lib/env";
 
 /** Permissions for scripts that only the development server needs. */
 const DEV_SCRIPTS =
@@ -31,17 +30,8 @@ function buildPolicy(nonce: string): string {
   ].join("; ");
 }
 
-/**
- * Handles requests before the pages.
- *
- * - forwards requests of the API to the Skarb API with the same path and query
- * - adds the content security policy to the other responses
- */
+/** Adds the content security policy to the pages. */
 export function proxy(request: NextRequest) {
-  const { pathname, search } = request.nextUrl;
-  if (pathname.startsWith("/api/")) {
-    return NextResponse.rewrite(apiUrl(`${pathname}${search}`));
-  }
   const policy = buildPolicy(btoa(crypto.randomUUID()));
   const headers = new Headers(request.headers);
   headers.set("content-security-policy", policy);
@@ -51,5 +41,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|icon.svg|robots.txt).*)"],
+  matcher: ["/((?!api/|_next/static|_next/image|icon.svg|robots.txt).*)"],
 };

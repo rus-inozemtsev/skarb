@@ -32,3 +32,22 @@ export interface Item extends Entry {
   id: string;
   revision: number;
 }
+
+/** File as the server describes it. */
+export interface EncryptedFile {
+  id: string;
+  itemId: string;
+  info: string;
+}
+
+/** Decrypted name and size of a file. The size is in bytes. */
+export interface FileInfo {
+  name: string;
+  size: number;
+}
+
+/** File of an entry. */
+export interface AttachedFile extends FileInfo {
+  id: string;
+  itemId: string;
+}

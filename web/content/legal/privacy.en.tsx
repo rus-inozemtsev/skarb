@@ -11,9 +11,9 @@ export function PrivacyEn() {
       <h2>Your passwords</h2>
       <ul>
         <li>
-          Names, addresses, logins, passwords and notes are encrypted on your
-          device: by the browser on the website and by the app on a Mac. Only
-          ciphertext is sent.
+          Names, addresses, logins, passwords, notes and files with their names
+          are encrypted on your device: by the browser on the website and by the
+          app on a Mac. Only ciphertext is sent.
         </li>
         <li>
           The master password and the key made from it never leave your device.
@@ -61,6 +61,11 @@ export function PrivacyEn() {
           For each entry: a random identifier, the ciphertext, the number of the
           revision and the time of the last change. From this we can see how
           many entries you have, their approximate size and when they changed.
+        </li>
+        <li>
+          For each file: a random identifier, the entry it belongs to, the
+          encrypted name, the encrypted contents, their size and the time of the
+          upload. We see neither the name nor the type of the file.
         </li>
       </ul>
       <h2>The account</h2>
@@ -111,8 +116,8 @@ export function PrivacyEn() {
       <h2>Deletion</h2>
       <ul>
         <li>
-          You can delete an entry at any time. It is removed from our database
-          at once.
+          You can delete an entry or a file at any time. It is removed from our
+          server at once. The files of an entry are deleted together with it.
         </li>
         <li>
           To delete the whole vault, lock it and choose “Forgot the master

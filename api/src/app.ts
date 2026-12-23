@@ -6,6 +6,7 @@ import { sql } from "drizzle-orm";
 import { Elysia } from "elysia";
 import { db } from "./db/client";
 import { accountRoutes } from "./routes/account";
+import { fileRoutes } from "./routes/files";
 import { itemRoutes } from "./routes/items";
 import { vaultRoutes } from "./routes/vault";
 
@@ -29,5 +30,5 @@ export const app = new Elysia()
     set.headers["cache-control"] = "no-store";
   })
   .group("/api", (api) =>
-    api.use(accountRoutes).use(vaultRoutes).use(itemRoutes),
+    api.use(accountRoutes).use(vaultRoutes).use(itemRoutes).use(fileRoutes),
   );

@@ -5,8 +5,9 @@
 import { and, eq } from "drizzle-orm";
 import { Elysia, t } from "elysia";
 import { db } from "../db/client";
-import { vaults } from "../db/schema";
+import { files, vaults } from "../db/schema";
 import { base64 } from "../schemas";
+import { deleteObjects, fileKey } from "../storage";
 import { userPlugin } from "../user";
 
 /** Fields of a vault that the API returns. */
@@ -77,7 +78,20 @@ export const vaultRoutes = new Elysia({ prefix: "/vault" })
   .delete(
     "/",
     async ({ userId, status }) => {
-      await db.delete(vaults).where(eq(vaults.userId, userId));
+      const deleted = await db.transaction(async (tx) => {
+        await tx
+          .select({ userId: vaults.userId })
+          .from(vaults)
+          .where(eq(vaults.userId, userId))
+          .for("update");
+        const attached = await tx
+          .delete(files)
+          .where(eq(files.userId, userId))
+          .returning({ id: files.id });
+        await tx.delete(vaults).where(eq(vaults.userId, userId));
+        return attached;
+      });
+      await deleteObjects(deleted.map((file) => fileKey(userId, file.id)));
       return status(204);
     },
     { signedIn: true },

@@ -36,11 +36,15 @@ export function TermsEn() {
           password and gets into your account can read your entries.
         </li>
       </ul>
-      <h2>Your entries</h2>
+      <h2>Your entries and files</h2>
       <ul>
         <li>
-          The entries stay yours. You allow us to store them encrypted and send
-          them to your devices.
+          One file can take up to 10 MB, and all files of an account together up
+          to 200 MB.
+        </li>
+        <li>
+          The entries and the files stay yours. You allow us to store them
+          encrypted and send them to your devices.
         </li>
         <li>
           Keep your own copy of what matters to you. We do not promise to store

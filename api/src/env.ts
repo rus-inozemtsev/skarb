@@ -27,6 +27,15 @@ export const env = {
   authIssuer: required("AUTH_ISSUER"),
   /** Public origin of Skarb. It is the audience of the access tokens. */
   publicUrl: new URL(required("PUBLIC_URL")).origin,
+  /** Object storage with the encrypted files. */
+  s3: {
+    /** Address of the storage. */
+    endpoint: required("S3_ENDPOINT"),
+    /** Name of the bucket. It is created on startup. */
+    bucket: required("S3_BUCKET"),
+    accessKeyId: required("S3_ACCESS_KEY_ID"),
+    secretAccessKey: required("S3_SECRET_ACCESS_KEY"),
+  },
   /** Port on which the service listens. */
   port: Number(process.env.PORT ?? 3000),
 };

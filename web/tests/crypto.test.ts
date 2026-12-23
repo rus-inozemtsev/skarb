@@ -6,7 +6,11 @@ import {
   changePassword,
   createVault,
   decryptEntry,
+  decryptFile,
+  decryptFileInfo,
   encryptEntry,
+  encryptFile,
+  encryptFileInfo,
   openVault,
   WrongPasswordError,
 } from "@/lib/crypto";
@@ -85,4 +89,31 @@ test("opens a vault that the Mac app encrypted", async () => {
     password: 'secret "é"',
     notes: "two\nlines",
   });
+});
+
+test("binds a file to its identifier and its entry", async () => {
+  const { key } = await createVault(PASSWORD);
+  const [item, id] = [crypto.randomUUID(), crypto.randomUUID()];
+  const bytes = crypto.getRandomValues(new Uint8Array(3000));
+  const data = await encryptFile(key, item, id, bytes);
+  expect(data.length).toBe(bytes.length + 28);
+  expect(await decryptFile(key, item, id, data)).toEqual(bytes);
+  await expect(decryptFile(key, id, item, data)).rejects.toThrow();
+  const file = { name: "id_ed25519", size: bytes.length };
+  const info = await encryptFileInfo(key, item, id, file);
+  expect(await decryptFileInfo(key, item, id, info)).toEqual(file);
+  await expect(decryptFileInfo(key, id, id, info)).rejects.toThrow();
+});
+
+test("opens a file that the Mac app encrypted", async () => {
+  const key = await openVault(sample.vault, sample.password);
+  const { id, info, contents } = sample.file;
+  expect(await decryptFileInfo(key, sample.id, id, info)).toEqual({
+    name: "ключ.pem",
+    size: 7,
+  });
+  const bytes = new Uint8Array(Buffer.from(contents, "base64"));
+  expect(await decryptFile(key, sample.id, id, bytes)).toEqual(
+    new Uint8Array([75, 69, 89, 0, 255, 10, 33]),
+  );
 });

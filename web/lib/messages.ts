@@ -55,6 +55,16 @@ export interface VaultMessages {
   vaultExists: string;
   webWarning: string;
   working: string;
+  attach: string;
+  close: string;
+  deleteFile: string;
+  download: string;
+  files: string;
+  filesLead: string;
+  fileTooLarge: string;
+  folder: string;
+  storageFull: string;
+
   wrongPassword: string;
 }
 
@@ -93,7 +103,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Шыфруецца ўвесь запіс",
-        text: "Не толькі пароль, але і назва, адрас, лагін і нататкі. Нават уладальнік сервера не можа прачытаць вашы паролі.",
+        text: "Не толькі пароль, але і назва, адрас, лагін, нататкі і файлы. Нават уладальнік сервера не можа прачытаць вашы паролі.",
       },
       {
         title: "Адзін майстар-пароль",
@@ -111,6 +121,14 @@ export const messages: Record<Locale, Messages> = {
         title: "Прыбірае за сабой",
         text: "Скапіяваны пароль знікае з буфера праз 30 секунд, а сховішча блакуецца, калі вы адышлі.",
       },
+      {
+        title: "Файлы побач з паролем",
+        text: "Да запісу можна прымацаваць ключы SSH, сертыфікаты і іншыя файлы. Яны, як і іх назвы, шыфруюцца на вашай прыладзе.",
+      },
+      {
+        title: "Знаходзіць абнаўленні",
+        text: "Праграма для Mac сама знаходзіць новую версію і ўсталёўвае яе, калі вы пагодзіцеся.",
+      },
     ],
     start: "Пачаць",
     signIn: "Увайсці",
@@ -124,6 +142,17 @@ export const messages: Record<Locale, Messages> = {
       close: "Зразумела",
     },
     vault: {
+      attach: "Прымацаваць файлы",
+      close: "Закрыць",
+      deleteFile: "Выдаліць файл? Вярнуць яго будзе нельга.",
+      download: "Спампаваць",
+      files: "Файлы",
+      filesLead:
+        "Тут можна захоўваць ключы SSH, сертыфікаты і іншыя файлы да 10 МБ. Назва і змест шыфруюцца на вашай прыладзе. Файлы можна перацягнуць сюды.",
+      fileTooLarge: "Файл большы за 10 МБ.",
+      folder: "Папку прымацаваць нельга. Спачатку запакуйце яе ў архіў.",
+      storageFull:
+        "Месца скончылася: усе файлы разам могуць займаць да 200 МБ.",
       account: "Акаўнт",
       add: "Дадаць",
       addEntry: "Новы запіс",
@@ -201,7 +230,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "Шифруется вся запись",
-        text: "Не только пароль, но и название, адрес, логин и заметки. Даже владелец сервера не может прочитать ваши пароли.",
+        text: "Не только пароль, но и название, адрес, логин, заметки и файлы. Даже владелец сервера не может прочитать ваши пароли.",
       },
       {
         title: "Один мастер-пароль",
@@ -219,6 +248,14 @@ export const messages: Record<Locale, Messages> = {
         title: "Убирает за собой",
         text: "Скопированный пароль исчезает из буфера через 30 секунд, а хранилище блокируется, когда вы отошли.",
       },
+      {
+        title: "Файлы рядом с паролем",
+        text: "К записи можно приложить ключи SSH, сертификаты и другие файлы. Они, как и их имена, шифруются на вашем устройстве.",
+      },
+      {
+        title: "Находит обновления",
+        text: "Приложение для Mac само находит новую версию и ставит её, когда вы согласитесь.",
+      },
     ],
     start: "Начать",
     signIn: "Войти",
@@ -232,6 +269,17 @@ export const messages: Record<Locale, Messages> = {
       close: "Понятно",
     },
     vault: {
+      attach: "Приложить файлы",
+      close: "Закрыть",
+      deleteFile: "Удалить файл? Вернуть его будет нельзя.",
+      download: "Скачать",
+      files: "Файлы",
+      filesLead:
+        "Здесь можно хранить ключи SSH, сертификаты и другие файлы до 10 МБ. Имя и содержимое шифруются на вашем устройстве. Файлы можно перетащить сюда.",
+      fileTooLarge: "Файл больше 10 МБ.",
+      folder: "Папку приложить нельзя. Сначала упакуйте её в архив.",
+      storageFull:
+        "Место закончилось: все файлы вместе могут занимать до 200 МБ.",
       account: "Аккаунт",
       add: "Добавить",
       addEntry: "Новая запись",
@@ -308,7 +356,7 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         title: "The whole entry is encrypted",
-        text: "Not only the password but also the name, the address, the login and the notes. Even the owner of the server cannot read your passwords.",
+        text: "Not only the password but also the name, the address, the login, the notes and the files. Even the owner of the server cannot read your passwords.",
       },
       {
         title: "One master password",
@@ -326,6 +374,14 @@ export const messages: Record<Locale, Messages> = {
         title: "Cleans up after itself",
         text: "A copied password leaves the clipboard in 30 seconds, and the vault locks when you step away.",
       },
+      {
+        title: "Files next to passwords",
+        text: "Attach SSH keys, certificates and other files to an entry. They are encrypted on your device together with their names.",
+      },
+      {
+        title: "Finds updates",
+        text: "The Mac app finds a new version by itself and installs it when you agree.",
+      },
     ],
     start: "Get started",
     signIn: "Sign in",
@@ -339,6 +395,17 @@ export const messages: Record<Locale, Messages> = {
       close: "Got it",
     },
     vault: {
+      attach: "Attach files",
+      close: "Close",
+      deleteFile: "Delete this file? You cannot undo this.",
+      download: "Download",
+      files: "Files",
+      filesLead:
+        "Keep SSH keys, certificates and other files up to 10 MB here. The name and the contents are encrypted on your device. You can drop files here.",
+      fileTooLarge: "The file is larger than 10 MB.",
+      folder: "A folder cannot be attached. Compress it first.",
+      storageFull:
+        "There is no space left: all files together can take up to 200 MB.",
       account: "Account",
       add: "Add",
       addEntry: "New entry",
@@ -408,6 +475,12 @@ export function errorText(texts: VaultMessages, error: unknown): string {
     return texts.wrongPassword;
   }
   switch (error instanceof ApiError ? error.code : "") {
+    case "file_too_large":
+      return texts.fileTooLarge;
+    case "not_a_file":
+      return texts.folder;
+    case "storage_full":
+      return texts.storageFull;
     case "vault_changed":
     case "item_changed":
       return texts.changed;

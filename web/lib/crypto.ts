@@ -5,7 +5,7 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/AesGcmParams#additionaldata
  */
 import { argon2id } from "hash-wasm";
-import type { Entry, Vault } from "@/lib/types";
+import type { Entry, FileInfo, Vault } from "@/lib/types";
 
 /** Identifier of the current combination of algorithms and parameters. */
 const SCHEME = 1;
@@ -36,6 +36,16 @@ type Bytes = Uint8Array<ArrayBuffer>;
 /** Returns the context that binds an encrypted entry to its identifier. */
 function itemContext(id: string): string {
   return `skarb/v1/item/${id}`;
+}
+
+/** Returns the context that binds the encrypted name and size of a file to the file and its entry. */
+function fileInfoContext(itemId: string, id: string): string {
+  return `skarb/v1/file-info/${itemId}/${id}`;
+}
+
+/** Returns the context that binds the encrypted contents of a file to the file and its entry. */
+function fileContext(itemId: string, id: string): string {
+  return `skarb/v1/file/${itemId}/${id}`;
 }
 
 /** Encodes text in UTF-8. */
@@ -88,13 +98,13 @@ async function deriveKey(password: string, salt: Bytes): Promise<CryptoKey> {
  *
  * - generates a nonce
  * - authenticates the context together with the ciphertext
- * - returns the nonce and the ciphertext in Base64
+ * - returns the nonce and the ciphertext
  */
-async function encrypt(
+async function encryptBytes(
   key: CryptoKey,
   context: string,
   bytes: Bytes,
-): Promise<string> {
+): Promise<Bytes> {
   const iv = randomBytes(NONCE_BYTES);
   const ciphertext = await crypto.subtle.encrypt(
     { name: "AES-GCM", iv, additionalData: toBytes(context) },
@@ -104,16 +114,24 @@ async function encrypt(
   const result = new Uint8Array(NONCE_BYTES + ciphertext.byteLength);
   result.set(iv);
   result.set(new Uint8Array(ciphertext), NONCE_BYTES);
-  return toBase64(result);
+  return result;
+}
+
+/** Encrypts bytes and encodes the result in Base64. */
+async function encrypt(
+  key: CryptoKey,
+  context: string,
+  bytes: Bytes,
+): Promise<string> {
+  return toBase64(await encryptBytes(key, context, bytes));
 }
 
 /** Decrypts the result of the encryption with the same key and context. */
-async function decrypt(
+async function decryptBytes(
   key: CryptoKey,
   context: string,
-  data: string,
+  bytes: Bytes,
 ): Promise<Bytes> {
-  const bytes = fromBase64(data);
   const plaintext = await crypto.subtle.decrypt(
     {
       name: "AES-GCM",
@@ -124,6 +142,29 @@ async function decrypt(
     bytes.subarray(NONCE_BYTES),
   );
   return new Uint8Array(plaintext);
+}
+
+/** Decrypts a result of the encryption in Base64. */
+function decrypt(
+  key: CryptoKey,
+  context: string,
+  data: string,
+): Promise<Bytes> {
+  return decryptBytes(key, context, fromBase64(data));
+}
+
+/** Encodes a value as JSON and pads it with spaces to hide its exact length. */
+function toPaddedJson(value: unknown): Bytes {
+  const text = toBytes(JSON.stringify(value));
+  const size = Math.ceil(text.length / PADDING_BLOCK) * PADDING_BLOCK;
+  const padded = new Uint8Array(size).fill(" ".charCodeAt(0));
+  padded.set(text);
+  return padded;
+}
+
+/** Decodes a value from JSON. */
+function fromJson<T>(bytes: Bytes): T {
+  return JSON.parse(new TextDecoder().decode(bytes)) as T;
 }
 
 /** Encrypts the bytes of a vault key with a master password. */
@@ -186,8 +227,7 @@ export async function changePassword(
 /**
  * Encrypts an entry.
  *
- * - encodes the fields as JSON
- * - pads the text with spaces to hide its exact length
+ * - encodes the fields as padded JSON
  * - binds the result to the identifier of the entry
  */
 export function encryptEntry(
@@ -195,11 +235,8 @@ export function encryptEntry(
   id: string,
   { name, url, login, password, notes }: Entry,
 ): Promise<string> {
-  const text = toBytes(JSON.stringify({ name, url, login, password, notes }));
-  const size = Math.ceil(text.length / PADDING_BLOCK) * PADDING_BLOCK;
-  const padded = new Uint8Array(size).fill(" ".charCodeAt(0));
-  padded.set(text);
-  return encrypt(key, itemContext(id), padded);
+  const entry = { name, url, login, password, notes };
+  return encrypt(key, itemContext(id), toPaddedJson(entry));
 }
 
 /** Decrypts an entry. */
@@ -208,6 +245,49 @@ export async function decryptEntry(
   id: string,
   data: string,
 ): Promise<Entry> {
-  const bytes = await decrypt(key, itemContext(id), data);
-  return JSON.parse(new TextDecoder().decode(bytes));
+  return fromJson(await decrypt(key, itemContext(id), data));
+}
+
+/** Encrypts the name and the size of a file. */
+export function encryptFileInfo(
+  key: CryptoKey,
+  itemId: string,
+  id: string,
+  { name, size }: FileInfo,
+): Promise<string> {
+  return encrypt(
+    key,
+    fileInfoContext(itemId, id),
+    toPaddedJson({ name, size }),
+  );
+}
+
+/** Decrypts the name and the size of a file. */
+export async function decryptFileInfo(
+  key: CryptoKey,
+  itemId: string,
+  id: string,
+  info: string,
+): Promise<FileInfo> {
+  return fromJson(await decrypt(key, fileInfoContext(itemId, id), info));
+}
+
+/** Encrypts the contents of a file. */
+export function encryptFile(
+  key: CryptoKey,
+  itemId: string,
+  id: string,
+  bytes: Bytes,
+): Promise<Bytes> {
+  return encryptBytes(key, fileContext(itemId, id), bytes);
+}
+
+/** Decrypts the contents of a file. */
+export function decryptFile(
+  key: CryptoKey,
+  itemId: string,
+  id: string,
+  bytes: Bytes,
+): Promise<Bytes> {
+  return decryptBytes(key, fileContext(itemId, id), bytes);
 }

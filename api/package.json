@@ -1,6 +1,6 @@
 {
   "name": "skarb-api",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "bun run --watch src/index.ts",
@@ -8,6 +8,7 @@
   },
   "packageManager": "bun@1.5.0",
   "dependencies": {
+    "aws4fetch": "1.0.20",
     "drizzle-orm": "0.45.4",
     "elysia": "1.4.34",
     "jose": "6.3.1"

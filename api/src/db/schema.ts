@@ -3,6 +3,8 @@
  * @see https://orm.drizzle.team/docs/indexes-constraints
  */
 import {
+  foreignKey,
+  index,
   integer,
   pgTable,
   primaryKey,
@@ -37,4 +39,27 @@ export const items = pgTable(
       .defaultNow(),
   },
   (table) => [primaryKey({ columns: [table.userId, table.id] })],
+);
+
+/** Files of the entries. The info and the contents are encrypted with the key of the vault on the client. The contents are in the object storage. */
+export const files = pgTable(
+  "files",
+  {
+    userId: text("user_id").notNull(),
+    id: uuid("id").notNull(),
+    itemId: uuid("item_id").notNull(),
+    info: text("info").notNull(),
+    size: integer("size").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.id] }),
+    foreignKey({
+      columns: [table.userId, table.itemId],
+      foreignColumns: [items.userId, items.id],
+    }).onDelete("cascade"),
+    index("files_item_index").on(table.userId, table.itemId),
+  ],
 );

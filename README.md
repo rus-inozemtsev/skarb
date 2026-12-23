@@ -4,11 +4,12 @@ Password manager that encrypts everything on the client, available at <https://s
 
 ## Services
 
-| Service     | Folder | Purpose                                                                     | Knows only                                                  |
-| ----------- | ------ | --------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `skarb-web` | `web`  | Next.js pages: the landing page and the vault. Forwards `/api/*` to the API | `SKARB_API_URL`, `AUTH_URL`, `PUBLIC_URL`                   |
-| `skarb-api` | `api`  | Elysia. Stores the encrypted vaults, applies migrations on startup          | `DATABASE_URL`, `AUTH_API_URL`, `AUTH_ISSUER`, `PUBLIC_URL` |
-| `skarb-pg`  | none   | Postgres. Only the API connects to it                                       | nothing                                                     |
+| Service     | Folder | Purpose                                                                                                   | Knows only                                                          |
+| ----------- | ------ | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `skarb-web` | `web`  | Next.js pages: the landing page and the vault. Forwards `/api/*` to the API                               | `SKARB_API_URL`, `AUTH_URL`, `PUBLIC_URL`                           |
+| `skarb-api` | `api`  | Elysia. Stores the encrypted vaults and files, applies migrations and creates the file storage on startup | `DATABASE_URL`, `S3_*`, `AUTH_API_URL`, `AUTH_ISSUER`, `PUBLIC_URL` |
+| `skarb-pg`  | none   | Postgres. Only the API connects to it                                                                     | nothing                                                             |
+| `skarb-s3`  | none   | RustFS with the encrypted files. Only the API connects to it                                              | nothing                                                             |
 
 Only `skarb-web` has a public domain. The services share no files, so each of them can move to another server: run it there and change the address in the variable.
 
@@ -23,9 +24,11 @@ The user has a master password that is separate from the password of the account
 3. The wrapping key encrypts the vault key.
 4. The vault key encrypts each entry as a whole: the name, the address, the login, the password and the notes. The entry is JSON in UTF-8, padded with spaces to a multiple of 256 bytes.
 
-Both encryptions use AES-256-GCM with a random 12-byte nonce. The stored value is `Base64(nonce || ciphertext || tag)`. The additional data is `skarb/v1/key` for the vault key and `skarb/v1/item/<id>` for an entry, so the server cannot pass off one entry as another.
+5. The vault key encrypts each file: its contents, and separately its name and size as JSON with the same padding.
 
-A change of the master password encrypts the same vault key again. The entries stay as they are.
+All encryptions use AES-256-GCM with a random 12-byte nonce. The stored value is `nonce || ciphertext || tag`, in Base64 except for the contents of files. The additional data is `skarb/v1/key` for the vault key, `skarb/v1/item/<id>` for an entry, `skarb/v1/file/<entry id>/<id>` for the contents of a file and `skarb/v1/file-info/<entry id>/<id>` for its name and size. So the server cannot pass off one entry or file as another, or move a file to another entry.
+
+A change of the master password encrypts the same vault key again. The entries and the files stay as they are.
 
 The code is in [`web/lib/crypto.ts`](web/lib/crypto.ts). It uses the Web Crypto API and [hash-wasm](https://github.com/Daninet/hash-wasm) for Argon2id.
 
@@ -33,6 +36,7 @@ The code is in [`web/lib/crypto.ts`](web/lib/crypto.ts). It uses the Web Crypto 
 
 - the identifier of the user, the salt and the encrypted vault key
 - the number of entries, their approximate sizes and the time of their changes
+- for each file, its entry, the exact size and the time of the upload
 
 ### What the encryption does not protect from
 
@@ -52,17 +56,23 @@ Accounts belong to [plotno-auth](https://github.com/rus-inozemtsev/plotno-auth).
 
 ## API
 
-| Request                 | Action                                                                                                  |
-| ----------------------- | ------------------------------------------------------------------------------------------------------- |
-| `GET /api/me`           | Name and email of the user                                                                              |
-| `POST /api/sign-out`    | Ends the session on all sites of `*.plotno.by`                                                          |
-| `GET /api/vault`        | Encrypted key of the vault: `scheme`, `salt`, `wrappedKey`, or `null`                                   |
-| `POST /api/vault`       | Creates the vault. Answers 409 if it exists                                                             |
-| `PUT /api/vault`        | Replaces the encrypted key. Answers 409 if `previousKey` is not the current one                         |
-| `DELETE /api/vault`     | Deletes the vault with all entries                                                                      |
-| `GET /api/items`        | All encrypted entries: `id`, `data`, `revision`                                                         |
-| `PUT /api/items/:id`    | Creates an entry with `revision` 0, or replaces the given revision. Answers 409 if the revision differs |
-| `DELETE /api/items/:id` | Deletes an entry. With `?revision=`, only this revision, and answers 409 if the entry has another one   |
+| Request                    | Action                                                                                                                                                                                           |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET /api/me`              | Name and email of the user                                                                                                                                                                       |
+| `POST /api/sign-out`       | Ends the session on all sites of `*.plotno.by`                                                                                                                                                   |
+| `GET /api/vault`           | Encrypted key of the vault: `scheme`, `salt`, `wrappedKey`, or `null`                                                                                                                            |
+| `POST /api/vault`          | Creates the vault. Answers 409 if it exists                                                                                                                                                      |
+| `PUT /api/vault`           | Replaces the encrypted key. Answers 409 if `previousKey` is not the current one                                                                                                                  |
+| `DELETE /api/vault`        | Deletes the vault with all entries and files                                                                                                                                                     |
+| `GET /api/items`           | All encrypted entries: `id`, `data`, `revision`                                                                                                                                                  |
+| `PUT /api/items/:id`       | Creates an entry with `revision` 0, or replaces the given revision. Answers 409 if the revision differs                                                                                          |
+| `DELETE /api/items/:id`    | Deletes an entry with its files. With `?revision=`, only this revision, and answers 409 if the entry has another one                                                                             |
+| `GET /api/files`           | The files of all entries: `id`, `itemId`, `info`                                                                                                                                                 |
+| `PUT /api/files/:id?item=` | Adds an encrypted file to an entry. The body has the contents, the header `X-File-Info` has the encrypted name and size. Answers 413 if the file is too large, and 409 if there is no space left |
+| `GET /api/files/:id`       | Encrypted contents of a file                                                                                                                                                                     |
+| `DELETE /api/files/:id`    | Deletes a file                                                                                                                                                                                   |
+
+A file never changes after the upload. Repeating the same upload is safe. The limits are in [`api/src/routes/files.ts`](api/src/routes/files.ts).
 
 ## Keyboard
 
@@ -75,6 +85,7 @@ Every main function is available without a mouse. In the vault the search field 
 | `Shift+Enter`            | Copies its login                             |
 | `⌘Enter` or `Ctrl+Enter` | Edits it; in a form, saves the form          |
 | `⌥N` or `Alt+N`          | Adds an entry                                |
+| `⌥F` or `Alt+F`          | Opens the files of the selected entry        |
 | `⌥D` or `Alt+D`          | Deletes the selected entry after a question  |
 | `⌥G` or `Alt+G`          | Generates a password in the form of an entry |
 | `⌥V` or `Alt+V`          | Shows or hides the password in this form     |
@@ -111,10 +122,10 @@ Test the encryption in `web`:
 bun test
 ```
 
-The tests of the API need an empty Postgres database:
+The tests of the API need an empty Postgres database and an S3 storage. Set `DATABASE_URL` and the `S3_*` variables and run in `api`:
 
 ```bash
-DATABASE_URL=postgres://user:password@localhost:5432/test bun test
+bun test
 ```
 
 ## Deployment

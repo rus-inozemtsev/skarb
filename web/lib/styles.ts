@@ -9,3 +9,7 @@ export const TEXT_BUTTON =
 /** Styles of an input field. */
 export const FIELD =
   "w-full rounded-lg border border-line bg-white px-3 py-2 outline-none focus-visible:border-foreground";
+
+/** Styles of an element on which the dragged files will be dropped. */
+export const DROP_TARGET =
+  "outline-2 -outline-offset-2 outline-dashed outline-foreground";

@@ -6,8 +6,9 @@
 import { and, count, eq } from "drizzle-orm";
 import { Elysia, t } from "elysia";
 import { db } from "../db/client";
-import { items, vaults } from "../db/schema";
+import { files, items, vaults } from "../db/schema";
 import { base64 } from "../schemas";
+import { deleteObjects, fileKey } from "../storage";
 import { userPlugin } from "../user";
 
 /** Largest number of entries in a vault. */
@@ -91,11 +92,24 @@ export const itemRoutes = new Elysia({ prefix: "/items" })
     async ({ userId, params: { id }, query: { revision }, status }) => {
       const isExpected =
         revision === undefined ? undefined : eq(items.revision, revision);
-      const rows = await db
-        .delete(items)
-        .where(and(ownItem(userId, id), isExpected))
-        .returning({ id: items.id });
-      if (rows.length > 0) {
+      const deleted = await db.transaction(async (tx) => {
+        const [item] = await tx
+          .select({ id: items.id })
+          .from(items)
+          .where(and(ownItem(userId, id), isExpected))
+          .for("update");
+        if (!item) {
+          return null;
+        }
+        const attached = await tx
+          .delete(files)
+          .where(and(eq(files.userId, userId), eq(files.itemId, id)))
+          .returning({ id: files.id });
+        await tx.delete(items).where(ownItem(userId, id));
+        return attached;
+      });
+      if (deleted) {
+        await deleteObjects(deleted.map((file) => fileKey(userId, file.id)));
         return status(204);
       }
       const others = await db

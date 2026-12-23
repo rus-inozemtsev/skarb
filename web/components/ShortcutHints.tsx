@@ -10,6 +10,7 @@ export function ShortcutHints({ texts }: { texts: VaultMessages }) {
     ["Shift+Enter", texts.copyLogin],
     [`${control}Enter`, texts.edit],
     [`${alt}N`, texts.add],
+    [`${alt}F`, texts.files],
     [`${alt}D`, texts.remove],
     [`${alt}L`, texts.lock],
     ["/", texts.search],

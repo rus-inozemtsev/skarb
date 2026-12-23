@@ -3,13 +3,16 @@
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { EntryDialog } from "@/components/EntryDialog";
 import { EntryRow } from "@/components/EntryRow";
+import { FilesDialog } from "@/components/FilesDialog";
 import { ShortcutHints } from "@/components/ShortcutHints";
 import { copySecret, copyText } from "@/lib/clipboard";
+import { getDroppedFiles, saveFile } from "@/lib/files";
 import { errorText, type VaultMessages } from "@/lib/messages";
 import { useShortcuts } from "@/lib/shortcuts";
 import { FIELD, PRIMARY_BUTTON } from "@/lib/styles";
 import type { Item } from "@/lib/types";
 import { useAutoLock } from "@/lib/use-auto-lock";
+import { useFileDrop } from "@/lib/use-file-drop";
 import { useEntries } from "@/lib/use-entries";
 
 /** Properties of the list of entries. */
@@ -43,10 +46,22 @@ function findEntries(items: Item[], query: string): Item[] {
 
 /** Entries of the open vault with the search. */
 export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
-  const { items, damaged, isLoading, hasFailed, save, remove } =
-    useEntries(vaultKey);
+  const {
+    items,
+    files,
+    damaged,
+    isLoading,
+    hasFailed,
+    save,
+    remove,
+    attach,
+    detach,
+  } = useEntries(vaultKey);
   const [query, setQuery] = useState("");
   const [form, setForm] = useState<{ item?: Item } | null>(null);
+  const [openItem, setOpenItem] = useState<Item | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const [dropError, setDropError] = useState<string | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const search = useRef<HTMLInputElement>(null);
@@ -76,6 +91,31 @@ export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
       search.current?.focus();
     }
   };
+
+  /** Adds files to an entry one after another. */
+  const attachAll = async (itemId: string, chosen: File[]) => {
+    for (const file of chosen) {
+      await attach(itemId, file);
+    }
+  };
+
+  /** Opens the files of an entry and adds the dropped files to them. */
+  const attachDropped = async (itemId: string, event: DragEvent) => {
+    const item = items.find(({ id }) => id === itemId);
+    if (!item || form || isUploading) {
+      return;
+    }
+    setOpenItem(item);
+    setIsUploading(true);
+    setDropError(null);
+    try {
+      await attachAll(itemId, getDroppedFiles(event));
+    } catch (error) {
+      setDropError(errorText(texts, error));
+    }
+    setIsUploading(false);
+  };
+  const targetId = useFileDrop(attachDropped);
 
   /** Selects the next or the previous entry. */
   const move = (step: number) => {
@@ -108,9 +148,13 @@ export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
   };
 
   useShortcuts(
-    form || isLoading || hasFailed
+    form || openItem || isLoading || hasFailed
       ? {}
-      : { KeyN: add, KeyD: () => selected && removeEntry(selected) },
+      : {
+          KeyN: add,
+          KeyF: () => selected && setOpenItem(selected),
+          KeyD: () => selected && removeEntry(selected),
+        },
   );
 
   useEffect(() => {
@@ -176,6 +220,11 @@ export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
               isSelected={item === selected}
               onCopyLogin={() => copyLogin(item)}
               onCopyPassword={() => copyPassword(item)}
+              isTarget={!openItem && item.id === targetId}
+              fileCount={
+                files.filter(({ itemId }) => itemId === item.id).length
+              }
+              onOpenFiles={() => setOpenItem(item)}
               onEdit={() => setForm({ item })}
               onRemove={() => removeEntry(item)}
             />
@@ -195,6 +244,24 @@ export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
           item={form.item}
           onSave={(entry) => save(form.item, entry)}
           onClose={() => setForm(null)}
+        />
+      )}
+      {openItem && (
+        <FilesDialog
+          texts={texts}
+          item={openItem}
+          files={files.filter(({ itemId }) => itemId === openItem.id)}
+          isTarget={openItem.id === targetId}
+          isUploading={isUploading}
+          dropError={dropError}
+          onAttach={(chosen) => attachAll(openItem.id, chosen)}
+          onSave={(file) => saveFile(vaultKey, file)}
+          onDetach={(file) => detach(file.id)}
+          onClose={() => {
+            setOpenItem(null);
+            setDropError(null);
+            search.current?.focus();
+          }}
         />
       )}
     </div>
