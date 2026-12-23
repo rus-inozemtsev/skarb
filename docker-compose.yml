@@ -1,0 +1,57 @@
+# Deployment through Dokploy.
+# @see https://docs.dokploy.com/docs/core/docker-compose
+# @see https://docs.docker.com/reference/compose-file/services/
+# @see https://hub.docker.com/_/postgres
+services:
+  # Website. The only service with a public domain. Forwards /api/* to the API.
+  skarb-web:
+    build: ./web
+    environment:
+      SKARB_API_URL: ${SKARB_API_URL:?}
+      AUTH_URL: ${AUTH_URL:?}
+      PUBLIC_URL: ${PUBLIC_URL:?}
+    restart: unless-stopped
+    networks:
+      - dokploy-network
+
+  # API with the encrypted vaults. Reachable only by services in the same Docker network.
+  skarb-api:
+    build: ./api
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?}
+      AUTH_API_URL: ${AUTH_API_URL:?}
+      AUTH_ISSUER: ${AUTH_ISSUER:?}
+      PUBLIC_URL: ${PUBLIC_URL:?}
+    depends_on:
+      skarb-pg:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - default
+      - dokploy-network
+
+  # Database. Reachable only by the API.
+  skarb-pg:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: skarb
+      POSTGRES_DB: skarb
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skarb -d skarb"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    volumes:
+      - skarb-pg:/var/lib/postgresql
+    restart: unless-stopped
+    networks:
+      - default
+
+volumes:
+  skarb-pg:
+    name: skarb-pg
+
+networks:
+  dokploy-network:
+    external: true
