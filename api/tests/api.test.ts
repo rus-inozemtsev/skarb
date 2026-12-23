@@ -156,6 +156,10 @@ test("keeps the revisions of entries and separates the users", async () => {
   expect((await call(other, "GET", "/items")).body.items).toHaveLength(0);
   expect((await call(other, "DELETE", path)).status).toBe(404);
   expect((await call(user, "GET", "/items")).body.items[0].revision).toBe(2);
+  expect((await call(user, "DELETE", `${path}?revision=1`)).status).toBe(409);
+  expect((await call(user, "DELETE", `${path}?revision=2`)).status).toBe(204);
+  expect((await call(user, "DELETE", `${path}?revision=2`)).status).toBe(404);
+  expect(await put(user, 0)).toBe(201);
   expect((await call(user, "DELETE", path)).status).toBe(204);
 });
 

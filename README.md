@@ -1,4 +1,4 @@
-# skarb
+# Skarb
 
 Password manager that encrypts everything on the client, available at <https://skarb.plotno.by>. The Mac app is in [skarb-desktop](https://github.com/rus-inozemtsev/skarb-desktop).
 
@@ -13,6 +13,8 @@ Password manager that encrypts everything on the client, available at <https://s
 Only `skarb-web` has a public domain. The services share no files, so each of them can move to another server: run it there and change the address in the variable.
 
 ## Encryption
+
+The Mac app uses the same scheme for the file with the vault on the computer, and it works without an account.
 
 The user has a master password that is separate from the password of the account. It is never sent to the server.
 
@@ -60,7 +62,7 @@ Accounts belong to [plotno-auth](https://github.com/rus-inozemtsev/plotno-auth).
 | `DELETE /api/vault`     | Deletes the vault with all entries                                                                      |
 | `GET /api/items`        | All encrypted entries: `id`, `data`, `revision`                                                         |
 | `PUT /api/items/:id`    | Creates an entry with `revision` 0, or replaces the given revision. Answers 409 if the revision differs |
-| `DELETE /api/items/:id` | Deletes an entry                                                                                        |
+| `DELETE /api/items/:id` | Deletes an entry. With `?revision=`, only this revision, and answers 409 if the entry has another one   |
 
 ## Keyboard
 
@@ -118,3 +120,7 @@ DATABASE_URL=postgres://user:password@localhost:5432/test bun test
 ## Deployment
 
 Compose `skarb` in Dokploy, project plotno.by, branch `main`. The variables are described in `.env.example`.
+
+## License
+
+The code is available under the [Apache License 2.0](LICENSE). You may read, change and distribute it if you keep the license and the [NOTICE](NOTICE) file with the link to the original source.

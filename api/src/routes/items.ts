@@ -88,14 +88,27 @@ export const itemRoutes = new Elysia({ prefix: "/items" })
   )
   .delete(
     "/:id",
-    async ({ userId, params, status }) => {
+    async ({ userId, params: { id }, query: { revision }, status }) => {
+      const isExpected =
+        revision === undefined ? undefined : eq(items.revision, revision);
       const rows = await db
         .delete(items)
-        .where(ownItem(userId, params.id))
+        .where(and(ownItem(userId, id), isExpected))
         .returning({ id: items.id });
-      return rows.length > 0
-        ? status(204)
+      if (rows.length > 0) {
+        return status(204);
+      }
+      const others = await db
+        .select({ id: items.id })
+        .from(items)
+        .where(ownItem(userId, id));
+      return others.length > 0
+        ? status(409, { error: "item_changed" })
         : status(404, { error: "item_not_found" });
     },
-    { signedIn: true, params: paramsSchema },
+    {
+      signedIn: true,
+      params: paramsSchema,
+      query: t.Object({ revision: t.Optional(t.Integer({ minimum: 0 })) }),
+    },
   );
