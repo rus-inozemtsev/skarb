@@ -53,18 +53,20 @@ export function VaultPage({
           <Brand />
         </span>
         <LanguageSwitcher current={locale} label={messages[locale].languages} />
-        {key && (
-          <button type="button" onClick={lock} className={TEXT_BUTTON}>
-            {texts.lock}
-          </button>
-        )}
-        <AccountMenu
-          account={account}
-          accountUrl={accountUrl}
-          texts={texts}
-          onChangePassword={key ? () => setIsChanging(true) : undefined}
-          onSignOut={signOut}
-        />
+        <div className="ml-auto flex items-center gap-6">
+          {key && (
+            <button type="button" onClick={lock} className={TEXT_BUTTON}>
+              {texts.lock}
+            </button>
+          )}
+          <AccountMenu
+            account={account}
+            accountUrl={accountUrl}
+            texts={texts}
+            onChangePassword={key ? () => setIsChanging(true) : undefined}
+            onSignOut={signOut}
+          />
+        </div>
       </header>
       <main className="py-12">
         {!vault ? (
