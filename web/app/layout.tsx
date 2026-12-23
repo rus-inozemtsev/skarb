@@ -22,7 +22,7 @@ export const viewport: Viewport = { themeColor: "#fff7ed" };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="be"
+      lang="en"
       className={`${kurale.variable} ${manrope.variable} antialiased`}
     >
       <body>{children}</body>

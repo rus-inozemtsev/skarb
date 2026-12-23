@@ -3,9 +3,9 @@ import type { Locale } from "@/lib/locales";
 
 /** Addresses of the plotno website. */
 const STUDIO_URLS: Record<Locale, string> = {
-  be: "https://plotno.by",
+  en: "https://plotno.by",
+  be: "https://plotno.by/be",
   ru: "https://plotno.by/ru",
-  en: "https://plotno.by/en",
 };
 
 /** Mark and name of the product with a link to its studio. */

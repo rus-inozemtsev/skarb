@@ -5,28 +5,63 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { publicUrl } from "@/lib/env";
+import { isLegalSlug, LEGAL, legalPaths } from "@/lib/legal";
 import { LOCALES, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 
+/** Title and description of a page. */
+interface PageTexts {
+  title: string;
+  description: string;
+}
+
 /**
- * Builds the metadata of the home page in one language.
+ * Builds the metadata of a page in one language.
  *
  * - waits for a request to read the public address
  * - sets the canonical address and the addresses in the other languages
  * - fills the preview card
  */
-export async function homeMetadata(locale: Locale): Promise<Metadata> {
+async function pageMetadata(
+  locale: Locale,
+  { title, description }: PageTexts,
+  paths: Record<Locale, string>,
+): Promise<Metadata> {
   await connection();
-  const { title, description } = messages[locale];
-  const url = LOCALES[locale];
+  const url = paths[locale];
   return {
     metadataBase: publicUrl(),
     title,
     description,
     alternates: {
       canonical: url,
-      languages: { ...LOCALES, "x-default": LOCALES.be },
+      languages: { ...paths, "x-default": paths.en },
     },
     openGraph: { type: "website", siteName: "Skarb", url, title, description },
   };
+}
+
+/** Builds the metadata of the home page in one language. */
+export function homeMetadata(locale: Locale): Promise<Metadata> {
+  return pageMetadata(locale, messages[locale], LOCALES);
+}
+
+/**
+ * Builds the metadata of a legal page in one language.
+ *
+ * - returns empty metadata if there is no page with this address
+ */
+export async function legalMetadata(
+  locale: Locale,
+  slug: string,
+): Promise<Metadata> {
+  if (!isLegalSlug(slug)) {
+    return {};
+  }
+  const { title, description } = LEGAL[slug][locale];
+  return pageMetadata(
+    locale,
+    { title: `${title} — Skarb`, description },
+    legalPaths(slug),
+  );
 }

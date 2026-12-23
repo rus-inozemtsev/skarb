@@ -2,11 +2,12 @@
  * @see https://tailwindcss.com/docs/responsive-design
  */
 import { Brand } from "@/components/Brand";
+import { Footer } from "@/components/Footer";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Pot } from "@/components/Pot";
 import { authPageUrl } from "@/lib/env";
 import { LOCALES, type Locale } from "@/lib/locales";
-import { DOWNLOAD_URL, SOURCE_URL } from "@/lib/links";
+import { DOWNLOAD_URL } from "@/lib/links";
 import { messages } from "@/lib/messages";
 import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 
@@ -62,14 +63,7 @@ export function Landing({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </main>
-      <footer className="flex flex-wrap gap-x-6 text-base text-muted">
-        <a href="https://plotno.by" className="hover:text-foreground">
-          plotno.by
-        </a>
-        <a href={SOURCE_URL} className="hover:text-foreground">
-          {texts.sourceCode}
-        </a>
-      </footer>
+      <Footer locale={locale} />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { AccountMenu } from "@/components/AccountMenu";
 import { Brand } from "@/components/Brand";
 import { CreateVault } from "@/components/CreateVault";
@@ -21,6 +21,7 @@ interface VaultPageProps {
   account: Account;
   initialVault: Vault | null;
   accountUrl: string;
+  footer: ReactNode;
 }
 
 /** Vault of the user: its creation, the locked vault or the entries. */
@@ -29,6 +30,7 @@ export function VaultPage({
   account,
   initialVault,
   accountUrl,
+  footer,
 }: VaultPageProps) {
   const texts = messages[locale].vault;
   const [vault, setVault] = useState(initialVault);
@@ -50,7 +52,7 @@ export function VaultPage({
   };
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-6 py-6">
+    <div className="mx-auto flex min-h-svh w-full max-w-3xl flex-col px-6 py-6">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <span className="mr-auto">
           <Brand locale={locale} />
@@ -71,7 +73,7 @@ export function VaultPage({
           />
         </div>
       </header>
-      <main className="py-12">
+      <main className="flex-1 py-12">
         {!vault ? (
           <CreateVault
             texts={texts}
@@ -91,6 +93,7 @@ export function VaultPage({
           <Entries texts={texts} vaultKey={key} onLock={lock} />
         )}
       </main>
+      {footer}
       {vault && key && isChanging && (
         <PasswordDialog
           texts={texts}

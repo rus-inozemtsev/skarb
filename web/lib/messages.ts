@@ -70,7 +70,9 @@ export interface Messages {
   start: string;
   signIn: string;
   download: string;
-  sourceCode: string;
+  home: string;
+  tagline: string;
+  cookies: { title: string; text: string; more: string; close: string };
   vault: VaultMessages;
 }
 
@@ -113,7 +115,14 @@ export const messages: Record<Locale, Messages> = {
     start: "Пачаць",
     signIn: "Увайсці",
     download: "Спампаваць для Mac",
-    sourceCode: "Код і апісанне шыфравання",
+    home: "На галоўную",
+    tagline: "менеджар пароляў",
+    cookies: {
+      title: "Паведамленне пра cookie",
+      text: "Cookie патрэбныя толькі для ўваходу ў акаўнт. Для рэкламы і аналітыкі мы іх не ставім.",
+      more: "Падрабязней",
+      close: "Зразумела",
+    },
     vault: {
       account: "Акаўнт",
       add: "Дадаць",
@@ -214,7 +223,14 @@ export const messages: Record<Locale, Messages> = {
     start: "Начать",
     signIn: "Войти",
     download: "Скачать для Mac",
-    sourceCode: "Код и описание шифрования",
+    home: "На главную",
+    tagline: "менеджер паролей",
+    cookies: {
+      title: "Сообщение о cookie",
+      text: "Cookie нужны только для входа в аккаунт. Для рекламы и аналитики мы их не ставим.",
+      more: "Подробнее",
+      close: "Понятно",
+    },
     vault: {
       account: "Аккаунт",
       add: "Добавить",
@@ -314,7 +330,14 @@ export const messages: Record<Locale, Messages> = {
     start: "Get started",
     signIn: "Sign in",
     download: "Download for Mac",
-    sourceCode: "Code and encryption details",
+    home: "Home",
+    tagline: "password manager",
+    cookies: {
+      title: "Cookie notice",
+      text: "We use cookies only to keep you signed in. We set none for ads or analytics.",
+      more: "Learn more",
+      close: "Got it",
+    },
     vault: {
       account: "Account",
       add: "Add",

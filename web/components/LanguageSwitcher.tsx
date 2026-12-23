@@ -8,13 +8,15 @@ import { LOCALES, type Locale } from "@/lib/locales";
 export function LanguageSwitcher({
   current,
   label,
+  paths = LOCALES,
 }: {
   current: Locale;
   label: string;
+  paths?: Record<Locale, string>;
 }) {
   return (
     <nav aria-label={label} className="flex gap-3">
-      {Object.entries(LOCALES).map(([locale, path]) => (
+      {Object.entries(paths).map(([locale, path]) => (
         <Link
           key={locale}
           href={path}

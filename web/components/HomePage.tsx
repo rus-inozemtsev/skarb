@@ -1,3 +1,5 @@
+import { CookieNotice } from "@/components/CookieNotice";
+import { Footer } from "@/components/Footer";
 import { Landing } from "@/components/Landing";
 import { VaultPage } from "@/components/VaultPage";
 import { accountUrl } from "@/lib/env";
@@ -15,10 +17,12 @@ export async function HomePage({ locale }: { locale: Locale }) {
           account={session.account}
           initialVault={session.vault}
           accountUrl={accountUrl()}
+          footer={<Footer locale={locale} />}
         />
       ) : (
         <Landing locale={locale} />
       )}
+      <CookieNotice locale={locale} />
     </div>
   );
 }
