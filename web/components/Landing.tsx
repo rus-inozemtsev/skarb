@@ -4,13 +4,16 @@
 import { Brand } from "@/components/Brand";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Pot } from "@/components/Pot";
-import { WaitlistForm } from "@/components/WaitlistForm";
-import type { Locale } from "@/lib/locales";
+import { authPageUrl } from "@/lib/env";
+import { LOCALES, type Locale } from "@/lib/locales";
+import { DOWNLOAD_URL, SOURCE_URL } from "@/lib/links";
 import { messages } from "@/lib/messages";
+import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 
-/** Page that describes the service. */
+/** Page for visitors who are not signed in. */
 export function Landing({ locale }: { locale: Locale }) {
   const texts = messages[locale];
+  const path = LOCALES[locale];
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col px-6 py-6">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -18,6 +21,9 @@ export function Landing({ locale }: { locale: Locale }) {
           <Brand />
         </span>
         <LanguageSwitcher current={locale} label={texts.languages} />
+        <a href={authPageUrl("/sign-in", path)} className={TEXT_BUTTON}>
+          {texts.signIn}
+        </a>
       </header>
       <main className="flex flex-1 flex-col justify-center gap-16 py-14">
         <section className="grid items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
@@ -26,7 +32,20 @@ export function Landing({ locale }: { locale: Locale }) {
               {texts.headline}
             </h1>
             <p className="max-w-xl text-xl">{texts.lead}</p>
-            <WaitlistForm locale={locale} texts={texts.waitlist} />
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a
+                href={authPageUrl("/sign-up", path)}
+                className={PRIMARY_BUTTON}
+              >
+                {texts.start}
+              </a>
+              <a
+                href={DOWNLOAD_URL}
+                className={`hidden sm:inline ${TEXT_BUTTON}`}
+              >
+                {texts.download}
+              </a>
+            </div>
           </div>
           <Pot
             className="order-first size-40 md:order-none md:size-72"
@@ -43,9 +62,12 @@ export function Landing({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </main>
-      <footer className="text-base text-muted">
+      <footer className="flex flex-wrap gap-x-6 text-base text-muted">
         <a href="https://plotno.by" className="hover:text-foreground">
           plotno.by
+        </a>
+        <a href={SOURCE_URL} className="hover:text-foreground">
+          {texts.sourceCode}
         </a>
       </footer>
     </div>

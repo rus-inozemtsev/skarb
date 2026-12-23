@@ -1,0 +1,126 @@
+"use client";
+
+import { useState } from "react";
+import { Dialog } from "@/components/Dialog";
+import { generatePassword } from "@/lib/generator";
+import type { VaultMessages } from "@/lib/messages";
+import { FIELD, TEXT_BUTTON } from "@/lib/styles";
+import type { Entry, Item } from "@/lib/types";
+
+/** Properties of the entry form. */
+interface EntryDialogProps {
+  texts: VaultMessages;
+  /** Entry to edit. Without it the form creates an entry. */
+  item?: Item;
+  onSave: (entry: Entry) => Promise<void>;
+  onClose: () => void;
+}
+
+/** Form that creates or edits an entry. */
+export function EntryDialog({
+  texts,
+  item,
+  onSave,
+  onClose,
+}: EntryDialogProps) {
+  const [password, setPassword] = useState(item?.password ?? "");
+  const [isVisible, setIsVisible] = useState(false);
+  return (
+    <Dialog
+      title={item ? texts.edit : texts.addEntry}
+      texts={texts}
+      onClose={onClose}
+      onSubmit={(data) =>
+        onSave({
+          name: String(data.get("name")).trim(),
+          url: String(data.get("url")).trim(),
+          login: String(data.get("login")).trim(),
+          password,
+          notes: String(data.get("notes")),
+        })
+      }
+    >
+      <label className="block space-y-1.5">
+        <span className="block">{texts.name}</span>
+        <input
+          name="name"
+          required
+          pattern=".*\S.*"
+          maxLength={200}
+          autoComplete="off"
+          defaultValue={item?.name}
+          className={FIELD}
+        />
+      </label>
+      <label className="block space-y-1.5">
+        <span className="block">{texts.address}</span>
+        <input
+          name="url"
+          type="url"
+          maxLength={2000}
+          autoComplete="off"
+          placeholder="https://"
+          defaultValue={item?.url}
+          className={FIELD}
+        />
+      </label>
+      <label className="block space-y-1.5">
+        <span className="block">{texts.login}</span>
+        <input
+          name="login"
+          maxLength={500}
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          defaultValue={item?.login}
+          className={FIELD}
+        />
+      </label>
+      <div className="space-y-1.5">
+        <label className="block space-y-1.5">
+          <span className="block">{texts.password}</span>
+          <input
+            type={isVisible ? "text" : "password"}
+            maxLength={1000}
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            className={`${FIELD} ${isVisible ? "font-mono text-base" : ""}`}
+          />
+        </label>
+        <div className="flex gap-5">
+          <button
+            type="button"
+            onClick={() => setIsVisible(!isVisible)}
+            className={TEXT_BUTTON}
+          >
+            {isVisible ? texts.hide : texts.show}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setPassword(generatePassword());
+              setIsVisible(true);
+            }}
+            className={TEXT_BUTTON}
+          >
+            {texts.generate}
+          </button>
+        </div>
+      </div>
+      <label className="block space-y-1.5">
+        <span className="block">{texts.notes}</span>
+        <textarea
+          name="notes"
+          rows={3}
+          maxLength={5000}
+          autoComplete="off"
+          defaultValue={item?.notes}
+          className={FIELD}
+        />
+      </label>
+    </Dialog>
+  );
+}

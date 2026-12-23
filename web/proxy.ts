@@ -15,7 +15,7 @@ const DEV_SCRIPTS =
  *
  * - allows only scripts with the nonce of the response and the scripts that they load
  * - allows WebAssembly for the key derivation
- * - allows requests to this website and to the waiting list
+ * - allows requests to this website
  */
 function buildPolicy(nonce: string): string {
   return [
@@ -24,7 +24,7 @@ function buildPolicy(nonce: string): string {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self'",
     "font-src 'self'",
-    "connect-src 'self' https://plotno.by",
+    "connect-src 'self'",
     "form-action 'self'",
     "base-uri 'none'",
     "frame-ancestors 'none'",

@@ -1,13 +1,102 @@
 # skarb
 
-Password manager that encrypts everything on the client, available at <https://skarb.plotno.by>.
+Password manager that encrypts everything on the client, available at <https://skarb.plotno.by>. The Mac app is in [skarb-desktop](https://github.com/rus-inozemtsev/skarb-desktop).
 
 ## Services
 
-| Service     | Folder | Purpose                                                                  | Knows only                                                  |
-| ----------- | ------ | ------------------------------------------------------------------------ | ----------------------------------------------------------- |
-| `skarb-web` | `web`  | Next.js pages. Forwards `/api/*` to the API                              | `SKARB_API_URL`, `AUTH_URL`, `PUBLIC_URL`                   |
-| `skarb-api` | `api`  | Elysia. Stores the encrypted vaults, applies migrations on startup       | `DATABASE_URL`, `AUTH_API_URL`, `AUTH_ISSUER`, `PUBLIC_URL` |
-| `skarb-pg`  | none   | Postgres. Only the API connects to it                                    | nothing                                                     |
+| Service     | Folder | Purpose                                                                     | Knows only                                                  |
+| ----------- | ------ | --------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `skarb-web` | `web`  | Next.js pages: the landing page and the vault. Forwards `/api/*` to the API | `SKARB_API_URL`, `AUTH_URL`, `PUBLIC_URL`                   |
+| `skarb-api` | `api`  | Elysia. Stores the encrypted vaults, applies migrations on startup          | `DATABASE_URL`, `AUTH_API_URL`, `AUTH_ISSUER`, `PUBLIC_URL` |
+| `skarb-pg`  | none   | Postgres. Only the API connects to it                                       | nothing                                                     |
 
 Only `skarb-web` has a public domain. The services share no files, so each of them can move to another server: run it there and change the address in the variable.
+
+## Encryption
+
+The user has a master password that is separate from the password of the account. It is never sent to the server.
+
+1. When a vault is created, the client generates a random 256-bit vault key.
+2. The master password is normalized with NFKC. Argon2id derives a wrapping key from it: version 1.3, a random 16-byte salt, 64 MiB of memory, 3 iterations, 4 lanes, 32 bytes of output. These are the second recommended parameters of [RFC 9106](https://www.rfc-editor.org/rfc/rfc9106#section-4).
+3. The wrapping key encrypts the vault key.
+4. The vault key encrypts each entry as a whole: the name, the address, the login, the password and the notes. The entry is JSON in UTF-8, padded with spaces to a multiple of 256 bytes.
+
+Both encryptions use AES-256-GCM with a random 12-byte nonce. The stored value is `Base64(nonce || ciphertext || tag)`. The additional data is `skarb/v1/key` for the vault key and `skarb/v1/item/<id>` for an entry, so the server cannot pass off one entry as another.
+
+A change of the master password encrypts the same vault key again. The entries stay as they are.
+
+The code is in [`web/lib/crypto.ts`](web/lib/crypto.ts). It uses the Web Crypto API and [hash-wasm](https://github.com/Daninet/hash-wasm) for Argon2id.
+
+### What the server knows
+
+- the identifier of the user, the salt and the encrypted vault key
+- the number of entries, their approximate sizes and the time of their changes
+
+### What the encryption does not protect from
+
+- **A forgotten master password.** Nobody can recover it. The user can only delete the vault and create a new one.
+- **A weak master password.** The owner of a stolen database can try passwords, and Argon2id only makes each attempt expensive.
+- **Changed code of the website.** The owner of the server can send a page that steals the master password. The Mac app does not load code from the server.
+- **Loss of data.** The server can delete entries or return an earlier version of them.
+- **A change of the master password after a leak.** A copy of the database that was made earlier still opens with the previous master password.
+- **Malware on the device of the user.**
+
+## Sign-in
+
+Accounts belong to [plotno-auth](https://github.com/rus-inozemtsev/plotno-auth).
+
+- The website uses the session cookie of `*.plotno.by`. The API checks it with a request to the auth API.
+- Applications send an access token in the `Authorization: Bearer` header. The API checks its signature with the public keys of the auth API.
+
+## API
+
+| Request                 | Action                                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------------------------------- |
+| `GET /api/me`           | Name and email of the user                                                                              |
+| `POST /api/sign-out`    | Ends the session on all sites of `*.plotno.by`                                                          |
+| `GET /api/vault`        | Encrypted key of the vault: `scheme`, `salt`, `wrappedKey`, or `null`                                   |
+| `POST /api/vault`       | Creates the vault. Answers 409 if it exists                                                             |
+| `PUT /api/vault`        | Replaces the encrypted key. Answers 409 if `previousKey` is not the current one                         |
+| `DELETE /api/vault`     | Deletes the vault with all entries                                                                      |
+| `GET /api/items`        | All encrypted entries: `id`, `data`, `revision`                                                         |
+| `PUT /api/items/:id`    | Creates an entry with `revision` 0, or replaces the given revision. Answers 409 if the revision differs |
+| `DELETE /api/items/:id` | Deletes an entry                                                                                        |
+
+## Run locally
+
+1. Copy `.env.example` to `.env`.
+2. Start the services and open <http://localhost:3710>:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
+```
+
+## Checks
+
+Install the pre-commit hook once. It runs the linter, the formatter and the type checker of Bun in `api` and in `web`:
+
+```bash
+bun install
+```
+
+Run the same checks by hand:
+
+```bash
+bun run check
+```
+
+Test the encryption in `web`:
+
+```bash
+bun test
+```
+
+The tests of the API need an empty Postgres database:
+
+```bash
+DATABASE_URL=postgres://user:password@localhost:5432/test bun test
+```
+
+## Deployment
+
+Compose `skarb` in Dokploy, project plotno.by, branch `main`. The variables are described in `.env.example`.

@@ -1,0 +1,213 @@
+/**
+ * @see https://github.com/Daninet/hash-wasm#argon2
+ * @see https://www.rfc-editor.org/rfc/rfc9106#section-4
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt#aes-gcm
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/AesGcmParams#additionaldata
+ */
+import { argon2id } from "hash-wasm";
+import type { Entry, Vault } from "@/lib/types";
+
+/** Identifier of the current combination of algorithms and parameters. */
+const SCHEME = 1;
+
+/** Parameters of the key derivation in the current scheme. The memory is in kibibytes. */
+const DERIVATION = {
+  iterations: 3,
+  memorySize: 65536,
+  parallelism: 4,
+  hashLength: 32,
+};
+
+const SALT_BYTES = 16;
+const KEY_BYTES = 32;
+const NONCE_BYTES = 12;
+
+/** Size to a multiple of which the text of an entry is padded, in bytes. */
+const PADDING_BLOCK = 256;
+
+/** Context that binds an encrypted vault key to its purpose. */
+const KEY_CONTEXT = "skarb/v1/key";
+
+/** Error of a master password that does not open the vault. */
+export class WrongPasswordError extends Error {}
+
+type Bytes = Uint8Array<ArrayBuffer>;
+
+/** Returns the context that binds an encrypted entry to its identifier. */
+function itemContext(id: string): string {
+  return `skarb/v1/item/${id}`;
+}
+
+/** Encodes text in UTF-8. */
+function toBytes(text: string): Bytes {
+  return new TextEncoder().encode(text);
+}
+
+/** Encodes bytes in Base64. */
+function toBase64(bytes: Bytes): string {
+  return btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(""));
+}
+
+/** Decodes bytes from Base64. */
+function fromBase64(text: string): Bytes {
+  return Uint8Array.from(atob(text), (char) => char.charCodeAt(0));
+}
+
+/** Generates random bytes. */
+function randomBytes(length: number): Bytes {
+  return crypto.getRandomValues(new Uint8Array(length));
+}
+
+/** Imports a key that cannot be exported again. */
+function importKey(bytes: Bytes): Promise<CryptoKey> {
+  return crypto.subtle.importKey("raw", bytes, "AES-GCM", false, [
+    "encrypt",
+    "decrypt",
+  ]);
+}
+
+/**
+ * Derives a key from the master password.
+ *
+ * - normalizes the password
+ * - runs Argon2id with the salt
+ * - imports the result as a key
+ */
+async function deriveKey(password: string, salt: Bytes): Promise<CryptoKey> {
+  const hash = await argon2id({
+    ...DERIVATION,
+    password: password.normalize("NFKC"),
+    salt,
+    outputType: "binary",
+  });
+  return importKey(new Uint8Array(hash));
+}
+
+/**
+ * Encrypts bytes with AES-256-GCM.
+ *
+ * - generates a nonce
+ * - authenticates the context together with the ciphertext
+ * - returns the nonce and the ciphertext in Base64
+ */
+async function encrypt(
+  key: CryptoKey,
+  context: string,
+  bytes: Bytes,
+): Promise<string> {
+  const iv = randomBytes(NONCE_BYTES);
+  const ciphertext = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv, additionalData: toBytes(context) },
+    key,
+    bytes,
+  );
+  const result = new Uint8Array(NONCE_BYTES + ciphertext.byteLength);
+  result.set(iv);
+  result.set(new Uint8Array(ciphertext), NONCE_BYTES);
+  return toBase64(result);
+}
+
+/** Decrypts the result of the encryption with the same key and context. */
+async function decrypt(
+  key: CryptoKey,
+  context: string,
+  data: string,
+): Promise<Bytes> {
+  const bytes = fromBase64(data);
+  const plaintext = await crypto.subtle.decrypt(
+    {
+      name: "AES-GCM",
+      iv: bytes.subarray(0, NONCE_BYTES),
+      additionalData: toBytes(context),
+    },
+    key,
+    bytes.subarray(NONCE_BYTES),
+  );
+  return new Uint8Array(plaintext);
+}
+
+/** Encrypts the bytes of a vault key with a master password. */
+async function wrapKey(bytes: Bytes, password: string): Promise<Vault> {
+  const salt = randomBytes(SALT_BYTES);
+  const key = await deriveKey(password, salt);
+  return {
+    scheme: SCHEME,
+    salt: toBase64(salt),
+    wrappedKey: await encrypt(key, KEY_CONTEXT, bytes),
+  };
+}
+
+/**
+ * Decrypts the bytes of a vault key.
+ *
+ * - rejects an unknown scheme
+ * - throws an error if the master password is wrong
+ */
+async function unwrapKey(vault: Vault, password: string): Promise<Bytes> {
+  if (vault.scheme !== SCHEME) {
+    throw new Error(`Unknown scheme ${vault.scheme}`);
+  }
+  const key = await deriveKey(password, fromBase64(vault.salt));
+  try {
+    return await decrypt(key, KEY_CONTEXT, vault.wrappedKey);
+  } catch {
+    throw new WrongPasswordError();
+  }
+}
+
+/** Creates a vault with a random key and returns it with the key. */
+export async function createVault(
+  password: string,
+): Promise<{ vault: Vault; key: CryptoKey }> {
+  const bytes = randomBytes(KEY_BYTES);
+  return {
+    vault: await wrapKey(bytes, password),
+    key: await importKey(bytes),
+  };
+}
+
+/** Returns the key of a vault. */
+export async function openVault(
+  vault: Vault,
+  password: string,
+): Promise<CryptoKey> {
+  return importKey(await unwrapKey(vault, password));
+}
+
+/** Encrypts the key of a vault with another master password. */
+export async function changePassword(
+  vault: Vault,
+  current: string,
+  next: string,
+): Promise<Vault> {
+  return wrapKey(await unwrapKey(vault, current), next);
+}
+
+/**
+ * Encrypts an entry.
+ *
+ * - encodes the fields as JSON
+ * - pads the text with spaces to hide its exact length
+ * - binds the result to the identifier of the entry
+ */
+export function encryptEntry(
+  key: CryptoKey,
+  id: string,
+  { name, url, login, password, notes }: Entry,
+): Promise<string> {
+  const text = toBytes(JSON.stringify({ name, url, login, password, notes }));
+  const size = Math.ceil(text.length / PADDING_BLOCK) * PADDING_BLOCK;
+  const padded = new Uint8Array(size).fill(" ".charCodeAt(0));
+  padded.set(text);
+  return encrypt(key, itemContext(id), padded);
+}
+
+/** Decrypts an entry. */
+export async function decryptEntry(
+  key: CryptoKey,
+  id: string,
+  data: string,
+): Promise<Entry> {
+  const bytes = await decrypt(key, itemContext(id), data);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}

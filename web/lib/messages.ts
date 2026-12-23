@@ -1,15 +1,60 @@
+import { ApiError } from "@/lib/api";
+import { WrongPasswordError } from "@/lib/crypto";
 import type { Locale } from "@/lib/locales";
 
-/** Texts of the waiting list form. */
-export interface WaitlistMessages {
-  email: string;
-  join: string;
-  hint: string;
-  done: string;
-  invalid: string;
-  busy: string;
+/** Texts of the vault. */
+export interface VaultMessages {
+  account: string;
+  add: string;
+  addEntry: string;
+  address: string;
+  all: string;
+  cancel: string;
+  changed: string;
+  changePassword: string;
+  clearing: string;
+  copied: string;
+  copyLogin: string;
+  copyPassword: string;
+  create: string;
+  createLead: string;
+  createTitle: string;
+  currentPassword: string;
+  deleteEntry: string;
+  deleteVault: string;
+  deleteVaultConfirm: string;
+  edit: string;
+  empty: string;
   failed: string;
-  privacy: string;
+  forgot: string;
+  forgotText: string;
+  generate: string;
+  hide: string;
+  lock: string;
+  login: string;
+  masterPassword: string;
+  mismatch: string;
+  name: string;
+  newPassword: string;
+  notFound: string;
+  notes: string;
+  open: string;
+  password: string;
+  remove: string;
+  repeatPassword: string;
+  save: string;
+  search: string;
+  show: string;
+  signOut: string;
+  tooMany: string;
+  understand: string;
+  unlock: string;
+  unlockTitle: string;
+  unreadable: string;
+  vaultExists: string;
+  webWarning: string;
+  working: string;
+  wrongPassword: string;
 }
 
 /** Texts of the website in one language. */
@@ -21,7 +66,11 @@ export interface Messages {
   languages: string;
   ornament: string;
   features: { title: string; text: string }[];
-  waitlist: WaitlistMessages;
+  start: string;
+  signIn: string;
+  download: string;
+  sourceCode: string;
+  vault: VaultMessages;
 }
 
 /** Texts of the website in each language. */
@@ -52,15 +101,70 @@ export const messages: Record<Locale, Messages> = {
         text: "Як менавіта ўсё шыфруецца, апісана на GitHub, і гэта можна праверыць.",
       },
     ],
-    waitlist: {
-      email: "Ваша пошта",
-      join: "Паведаміць",
-      hint: "Напішам адзін раз, калі Skarb будзе гатовы.",
-      done: "Дзякуй! Напішам, калі Skarb будзе гатовы.",
-      invalid: "Праверце адрас пошты.",
-      busy: "Занадта шмат спроб. Паспрабуйце пазней.",
+    start: "Пачаць",
+    signIn: "Увайсці",
+    download: "Спампаваць для Mac",
+    sourceCode: "Код і апісанне шыфравання",
+    vault: {
+      account: "Акаўнт",
+      add: "Дадаць",
+      addEntry: "Новы запіс",
+      address: "Адрас сайта",
+      all: "Паролі",
+      cancel: "Скасаваць",
+      changed:
+        "Запіс або майстар-пароль змянілі ў іншым акне. Абнавіце старонку.",
+      changePassword: "Змяніць майстар-пароль",
+      clearing:
+        "Скапіявана. Праз 30 секунд пароль знікне з буфера, калі гэтая старонка адкрыта.",
+      copied: "Скапіявана.",
+      copyLogin: "Скапіяваць лагін",
+      copyPassword: "Скапіяваць пароль",
+      create: "Стварыць сховішча",
+      createLead:
+        "Гэта асобны пароль, не той, з якім вы ўваходзіце ў акаўнт. Ім шыфруюцца ўсе запісы, і ён не адпраўляецца на сервер.",
+      createTitle: "Прыдумайце майстар-пароль",
+      currentPassword: "Цяперашні майстар-пароль",
+      deleteEntry: "Выдаліць запіс? Вярнуць яго будзе нельга.",
+      deleteVault: "Выдаліць усё і пачаць нанова",
+      deleteVaultConfirm:
+        "Выдаліць усе паролі назаўсёды? Вярнуць іх будзе нельга.",
+      edit: "Змяніць",
+      empty: "Тут пакуль пуста.",
       failed: "Не атрымалася. Паспрабуйце яшчэ раз.",
-      privacy: "Палітыка прыватнасці",
+      forgot: "Забылі майстар-пароль?",
+      forgotText:
+        "Аднавіць яго немагчыма: сервер яго не ведае. Можна толькі выдаліць усе запісы і стварыць новае сховішча.",
+      generate: "Згенераваць",
+      hide: "Схаваць",
+      lock: "Заблакаваць",
+      login: "Лагін",
+      masterPassword: "Майстар-пароль",
+      mismatch: "Паролі не супадаюць.",
+      name: "Назва",
+      newPassword: "Новы майстар-пароль, ад 12 сімвалаў",
+      notFound: "Нічога не знайшлося.",
+      notes: "Нататкі",
+      open: "Адкрыць сайт",
+      password: "Пароль",
+      remove: "Выдаліць",
+      repeatPassword: "Яшчэ раз",
+      save: "Захаваць",
+      search: "Пошук",
+      show: "Паказаць",
+      signOut: "Выйсці",
+      tooMany: "Дасягнута найбольшая колькасць запісаў.",
+      understand:
+        "Я разумею: калі забуду майстар-пароль, паролі не адновіць ніхто.",
+      unlock: "Адкрыць",
+      unlockTitle: "Сховішча заблакавана",
+      unreadable:
+        "Некаторыя запісы пашкоджаны, і іх не атрымалася расшыфраваць:",
+      vaultExists: "Сховішча ўжо створана ў іншым акне. Абнавіце старонку.",
+      webWarning:
+        "Код гэтай старонкі прыходзіць з сервера. Калі вы не хочаце давяраць серверу нават у гэтым, адкрывайце паролі ў праграме для Mac.",
+      working: "Пачакайце…",
+      wrongPassword: "Няправільны майстар-пароль.",
     },
   },
   ru: {
@@ -89,15 +193,69 @@ export const messages: Record<Locale, Messages> = {
         text: "Как именно всё шифруется, описано на GitHub, и это можно проверить.",
       },
     ],
-    waitlist: {
-      email: "Ваша почта",
-      join: "Сообщить",
-      hint: "Напишем один раз, когда Skarb будет готов.",
-      done: "Спасибо! Напишем, когда Skarb будет готов.",
-      invalid: "Проверьте адрес почты.",
-      busy: "Слишком много попыток. Попробуйте позже.",
+    start: "Начать",
+    signIn: "Войти",
+    download: "Скачать для Mac",
+    sourceCode: "Код и описание шифрования",
+    vault: {
+      account: "Аккаунт",
+      add: "Добавить",
+      addEntry: "Новая запись",
+      address: "Адрес сайта",
+      all: "Пароли",
+      cancel: "Отмена",
+      changed:
+        "Запись или мастер-пароль изменили в другом окне. Обновите страницу.",
+      changePassword: "Сменить мастер-пароль",
+      clearing:
+        "Скопировано. Через 30 секунд пароль исчезнет из буфера, если эта страница открыта.",
+      copied: "Скопировано.",
+      copyLogin: "Скопировать логин",
+      copyPassword: "Скопировать пароль",
+      create: "Создать хранилище",
+      createLead:
+        "Это отдельный пароль, не тот, с которым вы входите в аккаунт. Им шифруются все записи, и он не отправляется на сервер.",
+      createTitle: "Придумайте мастер-пароль",
+      currentPassword: "Текущий мастер-пароль",
+      deleteEntry: "Удалить запись? Вернуть её будет нельзя.",
+      deleteVault: "Удалить всё и начать заново",
+      deleteVaultConfirm:
+        "Удалить все пароли навсегда? Вернуть их будет нельзя.",
+      edit: "Изменить",
+      empty: "Здесь пока пусто.",
       failed: "Не получилось. Попробуйте ещё раз.",
-      privacy: "Политика конфиденциальности",
+      forgot: "Забыли мастер-пароль?",
+      forgotText:
+        "Восстановить его невозможно: сервер его не знает. Можно только удалить все записи и создать новое хранилище.",
+      generate: "Сгенерировать",
+      hide: "Скрыть",
+      lock: "Заблокировать",
+      login: "Логин",
+      masterPassword: "Мастер-пароль",
+      mismatch: "Пароли не совпадают.",
+      name: "Название",
+      newPassword: "Новый мастер-пароль, от 12 символов",
+      notFound: "Ничего не нашлось.",
+      notes: "Заметки",
+      open: "Открыть сайт",
+      password: "Пароль",
+      remove: "Удалить",
+      repeatPassword: "Ещё раз",
+      save: "Сохранить",
+      search: "Поиск",
+      show: "Показать",
+      signOut: "Выйти",
+      tooMany: "Достигнуто наибольшее число записей.",
+      understand:
+        "Я понимаю: если забуду мастер-пароль, пароли не восстановит никто.",
+      unlock: "Открыть",
+      unlockTitle: "Хранилище заблокировано",
+      unreadable: "Некоторые записи повреждены, и их не удалось расшифровать:",
+      vaultExists: "Хранилище уже создано в другом окне. Обновите страницу.",
+      webWarning:
+        "Код этой страницы приходит с сервера. Если вы не хотите доверять серверу даже в этом, открывайте пароли в приложении для Mac.",
+      working: "Подождите…",
+      wrongPassword: "Неверный мастер-пароль.",
     },
   },
   en: {
@@ -126,15 +284,87 @@ export const messages: Record<Locale, Messages> = {
         text: "How everything is encrypted is described on GitHub, and you can check it.",
       },
     ],
-    waitlist: {
-      email: "Your email",
-      join: "Notify me",
-      hint: "We will write once, when Skarb is ready.",
-      done: "Thank you! We will write when Skarb is ready.",
-      invalid: "Check the email address.",
-      busy: "Too many attempts. Please try again later.",
+    start: "Get started",
+    signIn: "Sign in",
+    download: "Download for Mac",
+    sourceCode: "Code and encryption details",
+    vault: {
+      account: "Account",
+      add: "Add",
+      addEntry: "New entry",
+      address: "Website address",
+      all: "Passwords",
+      cancel: "Cancel",
+      changed:
+        "The entry or the master password was changed in another window. Reload the page.",
+      changePassword: "Change master password",
+      clearing:
+        "Copied. The password will leave the clipboard in 30 seconds if this page is open.",
+      copied: "Copied.",
+      copyLogin: "Copy login",
+      copyPassword: "Copy password",
+      create: "Create vault",
+      createLead:
+        "This is a separate password, not the one you sign in with. It encrypts all entries and is never sent to the server.",
+      createTitle: "Choose a master password",
+      currentPassword: "Current master password",
+      deleteEntry: "Delete this entry? You cannot undo this.",
+      deleteVault: "Delete everything and start again",
+      deleteVaultConfirm: "Delete all passwords forever? You cannot undo this.",
+      edit: "Edit",
+      empty: "Nothing here yet.",
       failed: "Something went wrong. Please try again.",
-      privacy: "Privacy policy",
+      forgot: "Forgot the master password?",
+      forgotText:
+        "It cannot be recovered: the server does not know it. You can only delete all entries and create a new vault.",
+      generate: "Generate",
+      hide: "Hide",
+      lock: "Lock",
+      login: "Login",
+      masterPassword: "Master password",
+      mismatch: "The passwords do not match.",
+      name: "Name",
+      newPassword: "New master password, 12 characters or more",
+      notFound: "Nothing found.",
+      notes: "Notes",
+      open: "Open website",
+      password: "Password",
+      remove: "Delete",
+      repeatPassword: "Once more",
+      save: "Save",
+      search: "Search",
+      show: "Show",
+      signOut: "Sign out",
+      tooMany: "The vault has reached the largest number of entries.",
+      understand:
+        "I understand: if I forget the master password, nobody can recover my passwords.",
+      unlock: "Unlock",
+      unlockTitle: "The vault is locked",
+      unreadable: "Some entries are damaged and could not be decrypted:",
+      vaultExists:
+        "The vault was already created in another window. Reload the page.",
+      webWarning:
+        "The code of this page comes from the server. If you do not want to trust the server even with that, open your passwords in the Mac app.",
+      working: "Please wait…",
+      wrongPassword: "Wrong master password.",
     },
   },
 };
+
+/** Returns the text of an error for the user. */
+export function errorText(texts: VaultMessages, error: unknown): string {
+  if (error instanceof WrongPasswordError) {
+    return texts.wrongPassword;
+  }
+  switch (error instanceof ApiError ? error.code : "") {
+    case "vault_changed":
+    case "item_changed":
+      return texts.changed;
+    case "vault_exists":
+      return texts.vaultExists;
+    case "too_many_items":
+      return texts.tooMany;
+    default:
+      return texts.failed;
+  }
+}
