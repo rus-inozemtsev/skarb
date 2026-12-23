@@ -50,7 +50,7 @@ export function VaultPage({
     <div className="mx-auto w-full max-w-3xl px-6 py-6">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <span className="mr-auto">
-          <Brand />
+          <Brand locale={locale} />
         </span>
         <LanguageSwitcher current={locale} label={messages[locale].languages} />
         <div className="ml-auto flex items-center gap-6">

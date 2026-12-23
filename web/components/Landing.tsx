@@ -18,7 +18,7 @@ export function Landing({ locale }: { locale: Locale }) {
     <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col px-6 py-6">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <span className="mr-auto">
-          <Brand />
+          <Brand locale={locale} />
         </span>
         <LanguageSwitcher current={locale} label={texts.languages} />
         <a href={authPageUrl("/sign-in", path)} className={TEXT_BUTTON}>
