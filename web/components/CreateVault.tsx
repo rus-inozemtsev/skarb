@@ -56,7 +56,12 @@ export function CreateVault({ texts, onCreate }: CreateVaultProps) {
         onChange={setRepeated}
       />
       <label className="flex items-baseline gap-3">
-        <input type="checkbox" required className="accent-foreground" />
+        <input
+          type="checkbox"
+          tabIndex={0}
+          required
+          className="accent-foreground"
+        />
         <span>{texts.understand}</span>
       </label>
       {error && (

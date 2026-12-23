@@ -100,12 +100,12 @@ export const messages: Record<Locale, Messages> = {
         text: "Ён не пакідае вашу прыладу. Калі вы яго забудзеце, аднавіць паролі не зможа ніхто, нават мы.",
       },
       {
-        title: "Пад рукой на Mac",
-        text: "Знайсці і скапіяваць пароль можна ў невялікай праграме, не адкрываючы браўзер.",
+        title: "Працуе без інтэрнэту",
+        text: "Праграма для Mac трымае зашыфраванае сховішча на вашым камп’ютары. Акаўнт патрэбны толькі для сінхранізацыі.",
       },
       {
         title: "Адкрыты код",
-        text: "Як менавіта ўсё шыфруецца, апісана на GitHub, і гэта можна праверыць.",
+        text: "Код апублікаваны на GitHub па ліцэнзіі Apache 2.0, і вы можаце праверыць, як усё шыфруецца.",
       },
       {
         title: "Прыбірае за сабой",
@@ -208,12 +208,12 @@ export const messages: Record<Locale, Messages> = {
         text: "Он не покидает ваше устройство. Если вы его забудете, восстановить пароли не сможет никто, даже мы.",
       },
       {
-        title: "Под рукой на Mac",
-        text: "Найти и скопировать пароль можно в небольшом приложении, не открывая браузер.",
+        title: "Работает без интернета",
+        text: "Приложение для Mac держит зашифрованное хранилище на вашем компьютере. Аккаунт нужен только для синхронизации.",
       },
       {
         title: "Открытый код",
-        text: "Как именно всё шифруется, описано на GitHub, и это можно проверить.",
+        text: "Код опубликован на GitHub по лицензии Apache 2.0, и вы можете проверить, как всё шифруется.",
       },
       {
         title: "Убирает за собой",
@@ -315,12 +315,12 @@ export const messages: Record<Locale, Messages> = {
         text: "It never leaves your device. If you forget it, nobody can recover your passwords, not even us.",
       },
       {
-        title: "At hand on a Mac",
-        text: "Find and copy a password in a small app without opening a browser.",
+        title: "Works offline",
+        text: "The Mac app keeps the encrypted vault on your computer. An account is needed only to sync.",
       },
       {
         title: "Open source",
-        text: "How everything is encrypted is described on GitHub, and you can check it.",
+        text: "The code is on GitHub under the Apache 2.0 license, and you can check how everything is encrypted.",
       },
       {
         title: "Cleans up after itself",

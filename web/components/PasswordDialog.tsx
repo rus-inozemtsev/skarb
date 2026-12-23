@@ -55,7 +55,12 @@ export function PasswordDialog({
         minLength={MIN_PASSWORD_LENGTH}
       />
       <label className="flex items-baseline gap-3">
-        <input type="checkbox" required className="accent-foreground" />
+        <input
+          type="checkbox"
+          tabIndex={0}
+          required
+          className="accent-foreground"
+        />
         <span>{texts.understand}</span>
       </label>
     </Dialog>

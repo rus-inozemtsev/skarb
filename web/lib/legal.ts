@@ -5,7 +5,7 @@ import { PrivacyBe } from "@/content/legal/privacy.be";
 import { TermsEn } from "@/content/legal/terms.en";
 import { TermsRu } from "@/content/legal/terms.ru";
 import { TermsBe } from "@/content/legal/terms.be";
-import { LOCALES, type Locale } from "@/lib/locales";
+import { type Locale, localPath } from "@/lib/locales";
 
 /** Legal page in one language. */
 interface LegalText {
@@ -65,7 +65,6 @@ export function isLegalSlug(slug: string): slug is LegalSlug {
 
 /** Returns the paths of a legal page in each language. */
 export function legalPaths(slug: LegalSlug): Record<Locale, string> {
-  const path = (locale: Locale) =>
-    `${LOCALES[locale].replace(/\/$/, "")}/legal/${slug}`;
+  const path = (locale: Locale) => localPath(locale, `/legal/${slug}`);
   return { en: path("en"), be: path("be"), ru: path("ru") };
 }

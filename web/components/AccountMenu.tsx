@@ -55,6 +55,7 @@ export function AccountMenu({
   return (
     <details ref={ref} className="relative">
       <summary
+        tabIndex={0}
         className={`max-w-48 cursor-pointer list-none truncate [&::-webkit-details-marker]:hidden ${TEXT_BUTTON}`}
       >
         {account.name?.trim() || account.email || texts.account}

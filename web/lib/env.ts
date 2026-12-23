@@ -1,6 +1,7 @@
 /**
  * @see https://nextjs.org/docs/app/guides/environment-variables
  */
+import { LOCALES, type Locale, localPath } from "@/lib/locales";
 
 /**
  * Reads an address from the environment.
@@ -27,19 +28,19 @@ export function publicUrl(): URL {
   return readUrl("PUBLIC_URL");
 }
 
-/** Returns the public address of the account page. */
-export function accountUrl(): string {
-  return readUrl("AUTH_URL").href;
+/** Returns the address of the account page in one language. */
+export function accountUrl(locale: Locale): string {
+  return new URL(LOCALES[locale], readUrl("AUTH_URL")).href;
 }
 
 /**
- * Builds the address of a page of the auth service.
+ * Builds the address of a page of the auth service in one language.
  *
  * - takes the path of the page
  * - adds the page of the website to open after sign-in
  */
-export function authPageUrl(path: string, returnPath: string): string {
-  const url = new URL(path, readUrl("AUTH_URL"));
-  url.searchParams.set("redirect", new URL(returnPath, publicUrl()).href);
+export function authPageUrl(locale: Locale, path: string): string {
+  const url = new URL(localPath(locale, path), readUrl("AUTH_URL"));
+  url.searchParams.set("redirect", new URL(LOCALES[locale], publicUrl()).href);
   return url.href;
 }

@@ -1,0 +1,10 @@
+{
+  "data": "PMU89s+mi+QozIjCSD+PKCP8Gnoo2q/XOCAgQqPQ+jYcYClpQgz7gqYuYvvQoAwtJ+Z0tyvTc0+r6PO/neOpi0D7HKA0d3iTj6zXAZgSRymcF/iefHb5pXP9ucXwVDNt3DCxbfVjgqlrrq7b07heSn3mW71bUWsCGrK1T1oHsIAKNPf8NY/QeHZlwPfS+ieP3MZiW5xRLs927rasl5SoWj73FIdb4iglayGlD6XdVr2iYPRLGdywOKG3UxzBIJoFQS3fb0gKZSWSHxOohUfHr5VS/AQu4iXpYBsJ6L3WUu2Xb9HkdHQ901AUuzyU06aHSBJ/phja4SJM8oYv7Znmkr3FeoMUdpKDYI0gYv74SIxuhjbXMOfTt1ltvwc=",
+  "id": "0b7f2c1e-5a51-4c0c-9f58-3f1f5f0c2a11",
+  "password": "correct horse battery Å",
+  "vault": {
+    "salt": "TavTmzRCqyHV7x03sWB6qA==",
+    "scheme": 1,
+    "wrappedKey": "xwnB8ozfJ/a39uQSu37Qq8tVCw/yjoxY2gxUALWkxKWpqn3ZbRN8BDuOoKvrJ3NGvjx82GPIiCd4kS71"
+  }
+}

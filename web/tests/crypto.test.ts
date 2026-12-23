@@ -11,6 +11,7 @@ import {
   WrongPasswordError,
 } from "@/lib/crypto";
 import { generatePassword } from "@/lib/generator";
+import sample from "./app.json";
 
 const PASSWORD = "Пароль для праверкі é";
 const ENTRY = {
@@ -73,4 +74,15 @@ test("generates passwords with all groups of characters", () => {
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w]|.*_).{20}$/,
     );
   }
+});
+
+test("opens a vault that the Mac app encrypted", async () => {
+  const key = await openVault(sample.vault, sample.password);
+  expect(await decryptEntry(key, sample.id, sample.data)).toEqual({
+    name: "Пошта",
+    url: "https://example.test",
+    login: "ann",
+    password: 'secret "é"',
+    notes: "two\nlines",
+  });
 });

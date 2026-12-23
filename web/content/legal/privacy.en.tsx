@@ -4,15 +4,16 @@ export function PrivacyEn() {
     <>
       <p>Effective from 24 December 2026.</p>
       <p>
-        Skarb encrypts your entries on your device. We store the ciphertext and
-        cannot read it. There are no ads and no analytics.
+        Skarb encrypts your entries on your device. If you have an account, we
+        store the ciphertext and cannot read it. Without an account we receive
+        none of your entries. There are no ads and no analytics.
       </p>
       <h2>Your passwords</h2>
       <ul>
         <li>
-          Names, addresses, logins, passwords and notes are encrypted in your
-          browser before they are sent. The Mac app decrypts them on your
-          computer.
+          Names, addresses, logins, passwords and notes are encrypted on your
+          device: by the browser on the website and by the app on a Mac. Only
+          ciphertext is sent.
         </li>
         <li>
           The master password and the key made from it never leave your device.
@@ -32,7 +33,20 @@ export function PrivacyEn() {
           .
         </li>
       </ul>
-      <h2>What the server stores</h2>
+      <h2>The app without an account</h2>
+      <ul>
+        <li>
+          The Mac app keeps the vault in an encrypted file on your computer. It
+          works without a connection and without an account.
+        </li>
+        <li>Until you sign in, the app sends nothing to us.</li>
+        <li>
+          After you sign in, the app uploads the encrypted vault to your account
+          and keeps it in sync. If you sign out, the encrypted copy stays on the
+          computer.
+        </li>
+      </ul>
+      <h2>What the server stores for an account</h2>
       <ul>
         <li>
           For the vault: the identifier of your account, the encrypted key, the
@@ -98,6 +112,10 @@ export function PrivacyEn() {
         <li>
           To delete the whole vault, lock it and choose “Forgot the master
           password?”.
+        </li>
+        <li>
+          In the app, “More” has the button that deletes the vault from this
+          Mac. The account keeps its own copy.
         </li>
         <li>
           There is no button that deletes the account yet. Write to us to delete

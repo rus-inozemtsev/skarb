@@ -16,7 +16,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
           locale={locale}
           account={session.account}
           initialVault={session.vault}
-          accountUrl={accountUrl()}
+          accountUrl={accountUrl(locale)}
           footer={<Footer locale={locale} />}
         />
       ) : (

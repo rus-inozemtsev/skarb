@@ -27,7 +27,7 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer className="flex flex-col gap-4 text-base text-muted lg:flex-row lg:items-baseline lg:gap-5">
       <p>
         <Link href={LOCALES[locale]} className={LINK}>
-          skarb, {messages[locale].tagline} {year}
+          Skarb, {messages[locale].tagline} {year}
         </Link>
       </p>
       <nav className="flex flex-col items-start gap-3 sm:flex-row sm:gap-5 lg:ml-auto">

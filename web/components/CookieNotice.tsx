@@ -6,7 +6,7 @@
 
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
-import { LOCALES, type Locale } from "@/lib/locales";
+import { type Locale, localPath } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 
@@ -62,7 +62,7 @@ export function CookieNotice({ locale }: { locale: Locale }) {
       <p className="leading-snug">
         {texts.text}{" "}
         <Link
-          href={`${LOCALES[locale].replace(/\/$/, "")}/legal/privacy`}
+          href={localPath(locale, "/legal/privacy")}
           className={TEXT_BUTTON}
         >
           {texts.more}
