@@ -9,6 +9,7 @@ const PROTOCOLS = ["http:", "https:"];
 interface EntryRowProps {
   item: Item;
   texts: VaultMessages;
+  isSelected: boolean;
   onCopyLogin: () => void;
   onCopyPassword: () => void;
   onEdit: () => void;
@@ -25,6 +26,7 @@ function parseWebsite(text: string): string | null {
 export function EntryRow({
   item,
   texts,
+  isSelected,
   onCopyLogin,
   onCopyPassword,
   onEdit,
@@ -32,7 +34,14 @@ export function EntryRow({
 }: EntryRowProps) {
   const website = parseWebsite(item.url);
   return (
-    <li className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-b border-line py-3">
+    <li
+      ref={(row) => {
+        if (isSelected) {
+          row?.scrollIntoView({ block: "nearest" });
+        }
+      }}
+      className={`-mx-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-b border-line px-3 py-3 ${isSelected ? "pointer-fine:bg-hover" : ""}`}
+    >
       <div className="mr-auto min-w-0 max-w-full">
         <p className="truncate font-heading font-semibold">
           {website ? (

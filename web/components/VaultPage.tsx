@@ -11,6 +11,7 @@ import { UnlockVault } from "@/components/UnlockVault";
 import { send } from "@/lib/api";
 import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
+import { useShortcuts } from "@/lib/shortcuts";
 import { TEXT_BUTTON } from "@/lib/styles";
 import type { Account, Vault } from "@/lib/types";
 
@@ -39,6 +40,8 @@ export function VaultPage({
     setKey(null);
     setIsChanging(false);
   };
+
+  useShortcuts(key ? { KeyL: lock } : {});
 
   const signOut = async () => {
     lock();

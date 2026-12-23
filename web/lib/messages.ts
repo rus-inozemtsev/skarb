@@ -44,6 +44,7 @@ export interface VaultMessages {
   repeatPassword: string;
   save: string;
   search: string;
+  select: string;
   show: string;
   signOut: string;
   tooMany: string;
@@ -85,6 +86,10 @@ export const messages: Record<Locale, Messages> = {
     ornament: "Арнамент «Скарб»: гаршчок са скарбам з чырвоных крыжыкаў",
     features: [
       {
+        title: "Усё з клавіятуры",
+        text: "Знайсці, скапіяваць, дадаць, змяніць і заблакаваць можна без мышы. На Mac акно адкрываецца праз ⌃⌥⌘P.",
+      },
+      {
         title: "Шыфруецца ўвесь запіс",
         text: "Не толькі пароль, але і назва, адрас, лагін і нататкі.",
       },
@@ -99,6 +104,10 @@ export const messages: Record<Locale, Messages> = {
       {
         title: "Адкрыты код",
         text: "Як менавіта ўсё шыфруецца, апісана на GitHub, і гэта можна праверыць.",
+      },
+      {
+        title: "Прыбірае за сабой",
+        text: "Скапіяваны пароль знікае з буфера праз 30 секунд, а сховішча блакуецца, калі вы адышлі.",
       },
     ],
     start: "Пачаць",
@@ -151,6 +160,7 @@ export const messages: Record<Locale, Messages> = {
       repeatPassword: "Яшчэ раз",
       save: "Захаваць",
       search: "Пошук",
+      select: "Выбраць",
       show: "Паказаць",
       signOut: "Выйсці",
       tooMany: "Дасягнута найбольшая колькасць запісаў.",
@@ -177,6 +187,10 @@ export const messages: Record<Locale, Messages> = {
     ornament: "Орнамент «Скарб»: горшок с кладом из красных крестиков",
     features: [
       {
+        title: "Всё с клавиатуры",
+        text: "Найти, скопировать, добавить, изменить и заблокировать можно без мыши. На Mac окно открывается по ⌃⌥⌘P.",
+      },
+      {
         title: "Шифруется вся запись",
         text: "Не только пароль, но и название, адрес, логин и заметки.",
       },
@@ -191,6 +205,10 @@ export const messages: Record<Locale, Messages> = {
       {
         title: "Открытый код",
         text: "Как именно всё шифруется, описано на GitHub, и это можно проверить.",
+      },
+      {
+        title: "Убирает за собой",
+        text: "Скопированный пароль исчезает из буфера через 30 секунд, а хранилище блокируется, когда вы отошли.",
       },
     ],
     start: "Начать",
@@ -243,6 +261,7 @@ export const messages: Record<Locale, Messages> = {
       repeatPassword: "Ещё раз",
       save: "Сохранить",
       search: "Поиск",
+      select: "Выбрать",
       show: "Показать",
       signOut: "Выйти",
       tooMany: "Достигнуто наибольшее число записей.",
@@ -268,6 +287,10 @@ export const messages: Record<Locale, Messages> = {
     ornament: "The “Skarb” ornament: a pot of treasure in red cross-stitches",
     features: [
       {
+        title: "Keyboard friendly",
+        text: "Find, copy, add, edit and lock without a mouse. On a Mac, ⌃⌥⌘P opens the window.",
+      },
+      {
         title: "The whole entry is encrypted",
         text: "Not only the password but also the name, the address, the login and the notes.",
       },
@@ -282,6 +305,10 @@ export const messages: Record<Locale, Messages> = {
       {
         title: "Open source",
         text: "How everything is encrypted is described on GitHub, and you can check it.",
+      },
+      {
+        title: "Cleans up after itself",
+        text: "A copied password leaves the clipboard in 30 seconds, and the vault locks when you step away.",
       },
     ],
     start: "Get started",
@@ -333,6 +360,7 @@ export const messages: Record<Locale, Messages> = {
       repeatPassword: "Once more",
       save: "Save",
       search: "Search",
+      select: "Select",
       show: "Show",
       signOut: "Sign out",
       tooMany: "The vault has reached the largest number of entries.",

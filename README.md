@@ -62,6 +62,24 @@ Accounts belong to [plotno-auth](https://github.com/rus-inozemtsev/plotno-auth).
 | `PUT /api/items/:id`    | Creates an entry with `revision` 0, or replaces the given revision. Answers 409 if the revision differs |
 | `DELETE /api/items/:id` | Deletes an entry                                                                                        |
 
+## Keyboard
+
+Every main function is available without a mouse. In the vault the search field has the focus.
+
+| Key                      | Action                                       |
+| ------------------------ | -------------------------------------------- |
+| `↑` `↓`                  | Selects an entry                             |
+| `Enter`                  | Copies the password of the selected entry    |
+| `Shift+Enter`            | Copies its login                             |
+| `⌘Enter` or `Ctrl+Enter` | Edits it; in a form, saves the form          |
+| `⌥N` or `Alt+N`          | Adds an entry                                |
+| `⌥D` or `Alt+D`          | Deletes the selected entry after a question  |
+| `⌥G` or `Alt+G`          | Generates a password in the form of an entry |
+| `⌥V` or `Alt+V`          | Shows or hides the password in this form     |
+| `⌥L` or `Alt+L`          | Locks the vault                              |
+| `/`                      | Moves the focus to the search                |
+| `Esc`                    | Closes a form                                |
+
 ## Run locally
 
 1. Copy `.env.example` to `.env`.

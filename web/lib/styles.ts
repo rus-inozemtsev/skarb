@@ -4,7 +4,7 @@ export const PRIMARY_BUTTON =
 
 /** Styles of a button without a background. */
 export const TEXT_BUTTON =
-  "border-b border-foreground/25 text-base outline-none hover:border-foreground focus-visible:border-foreground";
+  "rounded-xs border-b border-foreground/25 text-base outline-none hover:border-foreground focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-4 focus-visible:ring-offset-background";
 
 /** Styles of an input field. */
 export const FIELD =

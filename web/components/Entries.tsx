@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { EntryDialog } from "@/components/EntryDialog";
 import { EntryRow } from "@/components/EntryRow";
+import { ShortcutHints } from "@/components/ShortcutHints";
 import { copySecret, copyText } from "@/lib/clipboard";
 import { errorText, type VaultMessages } from "@/lib/messages";
+import { useShortcuts } from "@/lib/shortcuts";
 import { FIELD, PRIMARY_BUTTON } from "@/lib/styles";
 import type { Item } from "@/lib/types";
 import { useAutoLock } from "@/lib/use-auto-lock";
@@ -46,6 +48,8 @@ export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
   const [query, setQuery] = useState("");
   const [form, setForm] = useState<{ item?: Item } | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const search = useRef<HTMLInputElement>(null);
   useAutoLock(onLock);
 
   /** Runs an action with an entry and shows its result. */
@@ -59,13 +63,79 @@ export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
   };
 
   const found = findEntries(items, query);
+  const selected = found.find(({ id }) => id === selectedId) ?? found.at(0);
+
+  const add = () => setForm({});
+  const copyLogin = (item: Item) =>
+    run(() => copyText(item.login), texts.copied);
+  const copyPassword = (item: Item) =>
+    run(() => copySecret(item.password), texts.clearing);
+  const removeEntry = (item: Item) => {
+    if (window.confirm(`${item.name}. ${texts.deleteEntry}`)) {
+      void run(() => remove(item.id));
+      search.current?.focus();
+    }
+  };
+
+  /** Selects the next or the previous entry. */
+  const move = (step: number) => {
+    const index = found.findIndex((item) => item === selected) + step;
+    setSelectedId(
+      found.at(Math.max(0, Math.min(index, found.length - 1)))?.id ?? null,
+    );
+  };
+
+  /** Handles the keys of the search that select an entry and run its actions. */
+  const onSearchKey = (event: KeyboardEvent) => {
+    if (event.nativeEvent.isComposing) {
+      return;
+    }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      move(event.key === "ArrowDown" ? 1 : -1);
+    } else if (event.key === "Enter" && selected) {
+      event.preventDefault();
+      if (event.metaKey || event.ctrlKey) {
+        setForm({ item: selected });
+      } else if (event.shiftKey) {
+        if (selected.login) {
+          void copyLogin(selected);
+        }
+      } else if (selected.password) {
+        void copyPassword(selected);
+      }
+    }
+  };
+
+  useShortcuts(
+    form || isLoading || hasFailed
+      ? {}
+      : { KeyN: add, KeyD: () => selected && removeEntry(selected) },
+  );
+
+  useEffect(() => {
+    const focusSearch = (event: globalThis.KeyboardEvent) => {
+      const isTyping =
+        event.target instanceof HTMLElement &&
+        event.target.closest("input, textarea, dialog");
+      if (event.key === "/" && !isTyping) {
+        event.preventDefault();
+        search.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", focusSearch);
+    return () => window.removeEventListener("keydown", focusSearch);
+  }, []);
+
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-3xl">{texts.all}</h1>
       <div className="flex gap-3">
         <input
+          ref={search}
           type="search"
           autoFocus
+          onKeyDown={onSearchKey}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={texts.search}
@@ -75,7 +145,7 @@ export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
         <button
           type="button"
           disabled={isLoading || hasFailed}
-          onClick={() => setForm({})}
+          onClick={add}
           className={PRIMARY_BUTTON}
         >
           {texts.add}
@@ -103,16 +173,11 @@ export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
               key={item.id}
               item={item}
               texts={texts}
-              onCopyLogin={() => run(() => copyText(item.login), texts.copied)}
-              onCopyPassword={() =>
-                run(() => copySecret(item.password), texts.clearing)
-              }
+              isSelected={item === selected}
+              onCopyLogin={() => copyLogin(item)}
+              onCopyPassword={() => copyPassword(item)}
               onEdit={() => setForm({ item })}
-              onRemove={() => {
-                if (window.confirm(texts.deleteEntry)) {
-                  void run(() => remove(item.id));
-                }
-              }}
+              onRemove={() => removeEntry(item)}
             />
           ))}
         </ul>
@@ -123,6 +188,7 @@ export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
           </p>
         )
       )}
+      {items.length > 0 && <ShortcutHints texts={texts} />}
       {form && (
         <EntryDialog
           texts={texts}

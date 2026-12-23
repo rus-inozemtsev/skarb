@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Dialog } from "@/components/Dialog";
 import { generatePassword } from "@/lib/generator";
 import type { VaultMessages } from "@/lib/messages";
+import { modifierNames, useShortcuts } from "@/lib/shortcuts";
 import { FIELD, TEXT_BUTTON } from "@/lib/styles";
 import type { Entry, Item } from "@/lib/types";
 
@@ -25,6 +26,17 @@ export function EntryDialog({
 }: EntryDialogProps) {
   const [password, setPassword] = useState(item?.password ?? "");
   const [isVisible, setIsVisible] = useState(false);
+
+  const generate = () => {
+    setPassword(generatePassword());
+    setIsVisible(true);
+  };
+  useShortcuts({
+    KeyG: generate,
+    KeyV: () => setIsVisible((current) => !current),
+  });
+  const { alt } = modifierNames();
+
   return (
     <Dialog
       title={item ? texts.edit : texts.addEntry}
@@ -94,16 +106,15 @@ export function EntryDialog({
           <button
             type="button"
             onClick={() => setIsVisible(!isVisible)}
+            title={`${alt}V`}
             className={TEXT_BUTTON}
           >
             {isVisible ? texts.hide : texts.show}
           </button>
           <button
             type="button"
-            onClick={() => {
-              setPassword(generatePassword());
-              setIsVisible(true);
-            }}
+            onClick={generate}
+            title={`${alt}G`}
             className={TEXT_BUTTON}
           >
             {texts.generate}
