@@ -1,5 +1,7 @@
 /**
  * @see https://react.dev/reference/react/useSyncExternalStore
+ * @see https://react.dev/reference/react-dom/components/common#ref-callback
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
  */
 "use client";
@@ -37,6 +39,30 @@ function saveClosed() {
 /** Subscription to a value that changes only in this component. */
 const subscribe = () => () => {};
 
+/** CSS variable with the height that the notice takes at the bottom of the window. */
+const SPACE_VARIABLE = "--cookie-notice-space";
+
+/** Distance between the notice and a message above it, in pixels. */
+const GAP = 8;
+
+/**
+ * Keeps the height of the notice in a CSS variable of the page.
+ *
+ * - updates the variable when the size of the notice changes
+ * - removes the variable when the notice closes
+ */
+function trackSpace(notice: HTMLElement) {
+  const { style } = document.documentElement;
+  const observer = new ResizeObserver(() => {
+    style.setProperty(SPACE_VARIABLE, `${notice.offsetHeight + GAP}px`);
+  });
+  observer.observe(notice);
+  return () => {
+    observer.disconnect();
+    style.removeProperty(SPACE_VARIABLE);
+  };
+}
+
 /**
  * Message about cookies over the page.
  *
@@ -56,6 +82,7 @@ export function CookieNotice({ locale }: { locale: Locale }) {
   const texts = messages[locale].cookies;
   return (
     <aside
+      ref={trackSpace}
       aria-label={texts.title}
       className="fixed inset-x-4 bottom-4 z-30 flex flex-col items-start gap-3 rounded-panel border border-line bg-surface p-4 text-base shadow-lg sm:left-auto sm:max-w-sm"
     >
