@@ -34,7 +34,7 @@ export function CreateVault({ texts, onCreate }: CreateVaultProps) {
 
   return (
     <form
-      className="mx-auto flex max-w-sm flex-col gap-5"
+      className="mx-auto flex max-w-sm flex-col gap-4"
       onSubmit={(event) => {
         event.preventDefault();
         if (password !== repeated) {
@@ -46,8 +46,10 @@ export function CreateVault({ texts, onCreate }: CreateVaultProps) {
         }
       }}
     >
-      <h1 className="text-2xl">{texts.createTitle}</h1>
-      <p>{texts.createLead}</p>
+      <div className="mb-2 space-y-2">
+        <h1 className="text-2xl">{texts.createTitle}</h1>
+        <p>{texts.createLead}</p>
+      </div>
       <PasswordField
         label={texts.newPassword}
         value={password}
@@ -78,7 +80,7 @@ export function CreateVault({ texts, onCreate }: CreateVaultProps) {
       <button
         type="submit"
         disabled={isBusy}
-        className={`self-start ${ACTION_BUTTON}`}
+        className={`mt-2 self-start ${ACTION_BUTTON}`}
       >
         {isBusy ? texts.working : texts.create}
       </button>

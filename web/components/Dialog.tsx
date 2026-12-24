@@ -59,7 +59,7 @@ export function Dialog({
       className="m-auto w-[calc(100%-2rem)] max-w-dialog rounded-panel border border-line bg-surface p-6 text-sm text-foreground backdrop:bg-black/70"
     >
       <form
-        className="flex flex-col gap-5"
+        className="flex flex-col gap-4"
         onKeyDown={(event) => {
           if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
             event.preventDefault();
@@ -72,14 +72,14 @@ export function Dialog({
           startTransition(() => submit(data));
         }}
       >
-        <h2 className="text-lg">{title}</h2>
+        <h2 className="mb-1 text-lg">{title}</h2>
         {children}
         {error && (
           <p role="alert" className="text-danger">
             {error}
           </p>
         )}
-        <div className="flex items-center gap-3">
+        <div className="mt-2 flex items-center gap-3">
           <button type="submit" disabled={isPending} className={ACTION_BUTTON}>
             {texts.save}
           </button>

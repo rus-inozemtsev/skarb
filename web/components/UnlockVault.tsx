@@ -40,13 +40,13 @@ export function UnlockVault({
   return (
     <div className="mx-auto flex max-w-sm flex-col gap-10">
       <form
-        className="flex flex-col gap-5"
+        className="flex flex-col gap-4"
         onSubmit={(event) => {
           event.preventDefault();
           void run(async () => onUnlock(await openVault(vault, password)));
         }}
       >
-        <h1 className="text-2xl">{texts.unlockTitle}</h1>
+        <h1 className="mb-2 text-2xl">{texts.unlockTitle}</h1>
         <PasswordField
           label={texts.masterPassword}
           value={password}
@@ -76,7 +76,7 @@ export function UnlockVault({
         <button
           type="submit"
           disabled={isBusy}
-          className={`self-start ${ACTION_BUTTON}`}
+          className={`mt-2 self-start ${ACTION_BUTTON}`}
         >
           {isBusy ? texts.working : texts.unlock}
         </button>

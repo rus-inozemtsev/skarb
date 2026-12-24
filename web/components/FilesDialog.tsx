@@ -84,8 +84,8 @@ export function FilesDialog({
       data-drop-entry={item.id}
       className={`m-auto w-[calc(100%-2rem)] max-w-dialog rounded-panel border border-line bg-surface p-6 text-sm text-foreground backdrop:bg-black/70 ${isTarget ? DROP_TARGET : ""}`}
     >
-      <div className="flex flex-col gap-5">
-        <h2 id="files-title" className="text-lg wrap-anywhere">
+      <div className="flex flex-col gap-4">
+        <h2 id="files-title" className="mb-1 text-lg wrap-anywhere">
           {texts.files}: {item.name}
         </h2>
         {files.length > 0 ? (
@@ -140,7 +140,7 @@ export function FilesDialog({
             event.target.value = "";
           }}
         />
-        <div className="flex items-center gap-3">
+        <div className="mt-2 flex items-center gap-3">
           <button
             ref={attachButton}
             type="button"
