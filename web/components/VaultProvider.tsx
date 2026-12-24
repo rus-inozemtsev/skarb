@@ -58,6 +58,9 @@ interface VaultProviderProps {
   children: ReactNode;
 }
 
+/** Key of a local storage record of version 0.5.3 and older. */
+const OLD_VISITOR_KEY = "signed-in";
+
 /** Asks the browser not to delete the copy of the vault when the disk is full. */
 function keepData() {
   navigator.storage?.persist?.().catch(() => false);
@@ -75,6 +78,7 @@ export function useVault(): VaultContext {
 /**
  * Keeps the state of the vault for the header and the page.
  *
+ * - deletes the record of an older version about the visitor
  * - reads the copy of the vault on this device and updates it with the data from the server
  * - follows the changes of the copy in all tabs
  * - locks the vault when its encrypted key changes
@@ -105,6 +109,7 @@ export function VaultProvider({
     );
   });
   const prepare = useEffectEvent(async () => {
+    localStorage.removeItem(OLD_VISITOR_KEY);
     if (session?.vault) {
       await openStore({ account: session.account, vault: session.vault });
     } else if (session) {

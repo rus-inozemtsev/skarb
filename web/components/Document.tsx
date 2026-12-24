@@ -28,7 +28,7 @@ interface DocumentProps {
 /**
  * HTML document in one language.
  *
- * - waits for a request, because the nonce of the scripts differs in every response
+ * - renders the page for every request
  * - shows the page and the message about cookies
  */
 export async function Document({ locale, children }: DocumentProps) {

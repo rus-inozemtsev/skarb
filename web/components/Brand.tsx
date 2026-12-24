@@ -26,7 +26,7 @@ export function Brand({ locale }: { locale: Locale }) {
       </Link>
       <a
         href={STUDIO_URLS[locale]}
-        className="group -mx-3 -mt-2 -mb-3.5 px-3 py-4 text-xs leading-none text-muted outline-none hover:text-foreground max-xs:hidden"
+        className="group -mx-3 -mt-2 -mb-3.5 px-3 py-4 text-xs leading-none text-muted outline-none hover:text-foreground"
       >
         by{" "}
         <span className="border-b border-foreground/25 group-hover:border-brand-text group-focus-visible:ring-3 group-focus-visible:ring-foreground/30">

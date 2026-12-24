@@ -15,7 +15,7 @@ export function Landing({ locale }: { locale: Locale }) {
   const texts = messages[locale];
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-page flex-col p-gutter">
-      <SiteHeader locale={locale} />
+      <SiteHeader locale={locale} isButtonMain />
       <main className="flex flex-1 flex-col justify-center gap-16 py-16">
         <section className="grid items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
           <div>
