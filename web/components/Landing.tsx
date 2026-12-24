@@ -6,9 +6,9 @@ import { Illustration } from "@/components/Illustration";
 import { Pot } from "@/components/Pot";
 import { SiteHeader } from "@/components/SiteHeader";
 import { appPath, type Locale } from "@/lib/locales";
-import { DOCS_URLS, DOWNLOAD_URL, EXTENSION_URL } from "@/lib/links";
+import { DOWNLOAD_URL, EXTENSION_URL } from "@/lib/links";
 import { messages } from "@/lib/messages";
-import { BRAND_BUTTON, TEXT_BUTTON } from "@/lib/styles";
+import { BRAND_BUTTON, SECONDARY_BUTTON } from "@/lib/styles";
 
 /** Page that describes the product. */
 export function Landing({ locale }: { locale: Locale }) {
@@ -23,7 +23,7 @@ export function Landing({ locale }: { locale: Locale }) {
               {texts.headline}
             </h1>
             <p className="mt-4 max-w-xl text-xl">{texts.lead}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href={appPath(locale)} className={BRAND_BUTTON}>
                 <span className="signed-in:hidden">{texts.start}</span>
                 <span className="hidden signed-in:inline">
@@ -32,20 +32,15 @@ export function Landing({ locale }: { locale: Locale }) {
               </a>
               <a
                 href={DOWNLOAD_URL}
-                className={`hidden sm:inline ${TEXT_BUTTON}`}
+                className={`max-sm:hidden ui-page-size ${SECONDARY_BUTTON}`}
               >
                 {texts.download}
               </a>
-            </div>
-            <div className="mt-4 hidden flex-wrap items-center gap-x-6 gap-y-3 sm:flex">
-              <a href={EXTENSION_URL} className={TEXT_BUTTON}>
-                {texts.downloadExtension}
-              </a>
               <a
-                href={`${DOCS_URLS[locale]}/browser-extension#chrome`}
-                className={TEXT_BUTTON}
+                href={EXTENSION_URL}
+                className={`max-sm:hidden ui-page-size ${SECONDARY_BUTTON}`}
               >
-                {texts.extensionGuide}
+                {texts.downloadExtension}
               </a>
             </div>
           </div>

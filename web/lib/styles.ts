@@ -30,7 +30,7 @@ export const DIALOG =
 /** Styles of the main button in the vault. */
 export const ACTION_BUTTON = "ui-button ui-button-primary";
 
-/** Styles of a button with a border in the vault. */
+/** Styles of a button with a border. */
 export const SECONDARY_BUTTON = "ui-button ui-button-secondary";
 
 /** Styles of a button without a border in the vault. */

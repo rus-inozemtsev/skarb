@@ -106,7 +106,6 @@ export interface Messages {
   docs: string;
   download: string;
   downloadExtension: string;
-  extensionGuide: string;
   notFound: { title: string; text: string; home: string };
   cookies: { title: string; text: string; more: string; close: string };
   vault: VaultMessages;
@@ -180,7 +179,6 @@ export const messages: Record<Locale, Messages> = {
     docs: "Дакументацыя",
     download: "Спампаваць для Mac",
     downloadExtension: "Спампаваць пашырэнне для Chrome",
-    extensionGuide: "Як яго ўсталяваць",
     notFound: {
       title: "Старонка не знойдзена",
       text: "Такога адраса ў Skarb няма. Праверце яго або пачніце з галоўнай.",
@@ -363,7 +361,6 @@ export const messages: Record<Locale, Messages> = {
     docs: "Документация",
     download: "Скачать для Mac",
     downloadExtension: "Скачать расширение для Chrome",
-    extensionGuide: "Как его установить",
     notFound: {
       title: "Страница не найдена",
       text: "Такого адреса в Skarb нет. Проверьте его или начните с главной.",
@@ -544,7 +541,6 @@ export const messages: Record<Locale, Messages> = {
     docs: "Docs",
     download: "Download for Mac",
     downloadExtension: "Download the extension for Chrome",
-    extensionGuide: "How to install it",
     notFound: {
       title: "Page not found",
       text: "There is no such address in Skarb. Check it or start from the home page.",
