@@ -14,11 +14,10 @@ export function TermsRu() {
         <a href="https://github.com/rus-inozemtsev/skarb">сервиса</a> и{" "}
         <a href="https://github.com/rus-inozemtsev/skarb-desktop">приложения</a>{" "}
         открыт по{" "}
-        <a href="https://www.apache.org/licenses/LICENSE-2.0">
-          лицензии Apache 2.0
+        <a href="https://polyformproject.org/licenses/strict/1.0.0">
+          лицензии PolyForm Strict 1.0.0
         </a>
-        : его можно смотреть, изменять и распространять, если сохранить лицензию
-        и файл <code>NOTICE</code> со ссылкой на первоисточник.
+        .
       </p>
       <h2>Мастер-пароль</h2>
       <ul>

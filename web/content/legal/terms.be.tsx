@@ -14,11 +14,10 @@ export function TermsBe() {
         <a href="https://github.com/rus-inozemtsev/skarb">сэрвіса</a> і{" "}
         <a href="https://github.com/rus-inozemtsev/skarb-desktop">праграмы</a>{" "}
         адкрыты паводле{" "}
-        <a href="https://www.apache.org/licenses/LICENSE-2.0">
-          ліцэнзіі Apache 2.0
+        <a href="https://polyformproject.org/licenses/strict/1.0.0">
+          ліцэнзіі PolyForm Strict 1.0.0
         </a>
-        : яго можна глядзець, змяняць і распаўсюджваць, калі захаваць ліцэнзію і
-        файл <code>NOTICE</code> са спасылкай на першакрыніцу.
+        .
       </p>
       <h2>Майстар-пароль</h2>
       <ul>
