@@ -17,7 +17,7 @@ export const TEXT_LINK =
   "border-b border-foreground/25 outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30";
 
 /** Styles of an item of the account menu. */
-export const MENU_ITEM = "ui-menu-item pointer-coarse:min-h-touch";
+export const MENU_ITEM = "ui-menu-item";
 
 /** Styles of a message at the bottom of the window. It stays above the bar and the message about cookies. */
 export const NOTICE =
