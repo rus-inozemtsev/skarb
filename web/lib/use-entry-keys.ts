@@ -26,6 +26,11 @@ interface EntryKeys {
   onCopyPassword: () => void;
 }
 
+/** Checks that a modal window is open. */
+function isWindowOpen(): boolean {
+  return document.querySelector("dialog:modal") !== null;
+}
+
 /**
  * Handles the keys of the list of entries.
  *
@@ -56,7 +61,7 @@ export function useEntryKeys(keys: EntryKeys) {
     if (isMain && !event.shiftKey && event.code === "KeyZ") {
       return keys.canUndo && !isTyping ? keys.onUndo : undefined;
     }
-    if (isBlocked || target?.closest("dialog, details")) {
+    if (isBlocked || isWindowOpen() || target?.closest("details")) {
       return undefined;
     }
     if (event.ctrlKey && event.altKey && event.code === "KeyN") {
@@ -123,5 +128,6 @@ export function useEntryKeys(keys: EntryKeys) {
           KeyF: keys.onOpenFiles,
           KeyD: keys.onRemove,
         },
+    isWindowOpen,
   );
 }

@@ -182,12 +182,15 @@ export async function sync(key: CryptoKey): Promise<SyncResult> {
  * - lets the requests finish after the page
  * - leaves the records, so that the next exchange repeats a failed request
  */
-export async function flushDeletions(store: Store): Promise<void> {
+export async function flushDeletions({
+  deleted,
+  deletedFiles,
+}: Pick<Store, "deleted" | "deletedFiles">): Promise<void> {
   const paths = [
-    ...store.deleted
+    ...deleted
       .filter(({ item }) => item.revision > 0)
       .map(({ item }) => `/api/items/${item.id}?revision=${item.revision}`),
-    ...store.deletedFiles
+    ...deletedFiles
       .filter(({ file }) => !file.isNew)
       .map(({ file }) => `/api/files/${file.id}`),
   ];

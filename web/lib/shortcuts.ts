@@ -10,15 +10,18 @@ type Shortcuts = Partial<Record<string, () => void>>;
 /**
  * Runs actions by key combinations with Alt.
  *
- * - ignores combinations with other modifiers and repeated events
+ * - ignores combinations with other modifiers, repeated events and all events while paused
  * - prevents the input of the character
  * - runs the action of the key
  */
-export function useShortcuts(shortcuts: Shortcuts) {
+export function useShortcuts(
+  shortcuts: Shortcuts,
+  isPaused: () => boolean = () => false,
+) {
   const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
     const { altKey, ctrlKey, metaKey, shiftKey, repeat, code } = event;
     const action = shortcuts[code];
-    if (action && altKey && !ctrlKey && !metaKey && !shiftKey) {
+    if (action && altKey && !ctrlKey && !metaKey && !shiftKey && !isPaused()) {
       event.preventDefault();
       if (!repeat) {
         action();

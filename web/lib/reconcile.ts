@@ -84,7 +84,7 @@ async function keepOurs(
  * - takes entries that changed only in the account
  * - keeps entries that changed only on this device
  * - if an entry changed in both places, keeps both versions as separate entries
- * - an edit or a new file has priority over a deletion
+ * - an edit, a new file or an undone deletion has priority over a deletion
  * - drops entries of a vault that the account no longer has
  */
 async function reconcileItems(
@@ -107,7 +107,7 @@ async function reconcileItems(
     const current = local.get(item.id);
     local.delete(item.id);
     if (current?.isChanged && current.revision === item.revision) {
-      items.push(current);
+      items.push({ ...current, isRestored: undefined });
       continue;
     }
     if (current?.isChanged && current.data !== item.data) {
@@ -122,7 +122,7 @@ async function reconcileItems(
     const hasNewFile = files.some(
       (file) => file.itemId === item.id && file.isNew,
     );
-    if (!item.isChanged && !hasNewFile) {
+    if (!item.isChanged && !item.isRestored && !hasNewFile) {
       continue;
     }
     if (!(await tryDecrypt(key, item))) {
@@ -133,7 +133,12 @@ async function reconcileItems(
         ? { ...file, isNew: contents.has(file.id) }
         : file,
     );
-    items.push({ ...item, revision: 0, isChanged: true });
+    items.push({
+      ...item,
+      revision: 0,
+      isChanged: true,
+      isRestored: undefined,
+    });
   }
   return { items, deleted, files };
 }
@@ -168,7 +173,7 @@ function reconcileFiles(
   return { files: [...files, ...created], deletedFiles };
 }
 
-/** Lists the changes to send to the account. */
+/** Lists the changes to send to the account. The deletions are first, because they free its space. */
 function listPushes(store: Store, now: number): Push[] {
   return [
     ...store.deleted
@@ -178,6 +183,9 @@ function listPushes(store: Store, now: number): Push[] {
         id,
         revision,
       })),
+    ...store.deletedFiles
+      .filter(({ sendAfter }) => sendAfter <= now)
+      .map(({ file: { id } }): Push => ({ type: "deleteFile", id })),
     ...store.items
       .filter(({ isChanged }) => isChanged)
       .map(({ id, data, revision }): Push => ({
@@ -190,9 +198,6 @@ function listPushes(store: Store, now: number): Push[] {
         type: "saveFile",
         file: { id, itemId, info },
       })),
-    ...store.deletedFiles
-      .filter(({ sendAfter }) => sendAfter <= now)
-      .map(({ file: { id } }): Push => ({ type: "deleteFile", id })),
   ];
 }
 

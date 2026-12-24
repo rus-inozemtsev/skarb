@@ -67,6 +67,8 @@ export interface AttachedFile extends FileInfo {
 export interface LocalItem extends EncryptedItem {
   /** Whether the account does not have this version yet. */
   isChanged: boolean;
+  /** Whether the user has undone a deletion that the account can already have. */
+  isRestored?: boolean;
 }
 
 /** File in the copy of the vault on this device. */

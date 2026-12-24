@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { decryptEntry, encryptEntry } from "@/lib/crypto";
 import { attachFile, decryptFiles } from "@/lib/files";
+import { rememberDeletion } from "@/lib/own-deletions";
 import { CONFLICT_MARK } from "@/lib/reconcile";
 import { restoreEntry, restoreFile } from "@/lib/restore";
 import type { AttachedFile, Entry, Item, LocalItem, Store } from "@/lib/types";
@@ -94,6 +95,7 @@ async function saveEntry(
 
 /** Moves an entry with its files to the deleted ones. */
 async function removeEntry(id: string): Promise<void> {
+  rememberDeletion(id);
   await changeStore((store) => ({
     ...store,
     items: store.items.filter((item) => item.id !== id),
@@ -113,6 +115,7 @@ async function removeEntry(id: string): Promise<void> {
 
 /** Moves a file to the deleted ones. */
 async function removeFile(id: string): Promise<void> {
+  rememberDeletion(id);
   await changeStore((store) => ({
     ...store,
     files: store.files.filter((file) => file.id !== id),

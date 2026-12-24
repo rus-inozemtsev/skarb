@@ -249,7 +249,7 @@ export function hasUnsent(store: Store): boolean {
     [...store.deleted, ...store.deletedFiles].some(
       ({ sendAfter }) => sendAfter <= now,
     ) ||
-    store.items.some(({ isChanged }) => isChanged) ||
+    store.items.some(({ isChanged, isRestored }) => isChanged || isRestored) ||
     store.files.some(({ isNew }) => isNew)
   );
 }

@@ -5,6 +5,7 @@
  */
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ApiError } from "@/lib/api";
+import { ownDeletions } from "@/lib/own-deletions";
 import { flushDeletions, sync } from "@/lib/sync";
 import type { Store } from "@/lib/types";
 
@@ -82,7 +83,7 @@ export function useSync(store: Store | null, key: CryptoKey | null) {
   const onRequest = useEffectEvent(() => void request());
   const onLeave = useEffectEvent(() => {
     if (store) {
-      void flushDeletions(store);
+      void flushDeletions(ownDeletions(store));
     }
   });
 

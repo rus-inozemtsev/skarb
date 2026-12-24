@@ -8,7 +8,7 @@ function markNew(file: LocalFile, contents: Set<string>): LocalFile {
 /**
  * Returns a deleted entry with its files to the copy of the vault.
  *
- * - marks the entry as changed and its files as new
+ * - marks the entry as restored and its files as new
  * - removes the record of the deletion
  */
 export function restoreEntry(
@@ -21,7 +21,7 @@ export function restoreEntry(
     ...store,
     items: [
       ...store.items,
-      ...restored.map(({ item }) => ({ ...item, isChanged: true })),
+      ...restored.map(({ item }) => ({ ...item, isRestored: true })),
     ],
     files: [
       ...store.files,

@@ -3,6 +3,7 @@
  */
 import { expect, test } from "bun:test";
 import { createVault, encryptEntry } from "@/lib/crypto";
+import { ownDeletions, rememberDeletion } from "@/lib/own-deletions";
 import { reconcile } from "@/lib/reconcile";
 import { restoreEntry, restoreFile } from "@/lib/restore";
 import type { LocalItem, Store } from "@/lib/types";
@@ -64,4 +65,34 @@ test("sends a restored file again only if the account has already deleted it", a
   const kept = await reconcile(restored, { items, files }, context);
   expect(kept.store.files).toEqual([file]);
   expect(kept.pushes).toEqual([]);
+});
+
+test("takes the version of the account if the restored entry has changed there", async () => {
+  const deleted = [{ item, files: [], sendAfter: 200 }];
+  const restored = restoreEntry({ ...store, deleted }, "entry", contents);
+  const data = await encryptEntry(key, "entry", {
+    name: "Bank",
+    url: "",
+    login: "ann",
+    password: "changed",
+    notes: "",
+  });
+  const items = [{ id: "entry", data, revision: 4 }];
+  const joined = await reconcile(restored, { items, files: [] }, context);
+  expect(joined.store.items).toEqual([
+    { id: "entry", data, revision: 4, isChanged: false },
+  ]);
+  expect(joined.pushes).toEqual([]);
+});
+
+test("sends only the deletions of this tab when it closes", () => {
+  const other = { ...item, id: "other" };
+  const deleted = [item, other].map((entry) => ({
+    item: entry,
+    files: [],
+    sendAfter: 200,
+  }));
+  rememberDeletion("entry");
+  const own = ownDeletions({ ...store, deleted });
+  expect(own.deleted.map(({ item: { id } }) => id)).toEqual(["entry"]);
 });
