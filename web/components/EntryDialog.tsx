@@ -10,8 +10,9 @@ import {
   saveLength,
 } from "@/lib/generator";
 import type { VaultMessages } from "@/lib/messages";
-import { modifierNames, useShortcuts } from "@/lib/shortcuts";
-import { FIELD, TEXT_BUTTON } from "@/lib/styles";
+import { describeKeys } from "@/lib/keys";
+import { useShortcuts } from "@/lib/shortcuts";
+import { FIELD, QUIET_BUTTON, TEXT_AREA } from "@/lib/styles";
 import type { Entry, Item } from "@/lib/types";
 
 /** Properties of the entry form. */
@@ -49,7 +50,6 @@ export function EntryDialog({
     Digit3: () => generate(LENGTHS[2]),
     KeyV: () => setIsVisible((current) => !current),
   });
-  const { alt } = modifierNames();
 
   return (
     <Dialog
@@ -113,23 +113,23 @@ export function EntryDialog({
             spellCheck={false}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className={`${FIELD} ${isVisible ? "font-mono text-base" : ""}`}
+            className={`${FIELD} ${isVisible ? "font-mono" : ""}`}
           />
         </label>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div className="flex flex-wrap items-center gap-x-1 gap-y-2">
           <button
             type="button"
             onClick={() => setIsVisible(!isVisible)}
-            title={`${alt}V`}
-            className={TEXT_BUTTON}
+            title={describeKeys("⌥V")}
+            className={QUIET_BUTTON}
           >
             {isVisible ? texts.hide : texts.show}
           </button>
           <button
             type="button"
             onClick={() => generate(length)}
-            title={`${alt}G`}
-            className={TEXT_BUTTON}
+            title={describeKeys("⌥G")}
+            className={QUIET_BUTTON}
           >
             {texts.generate}
           </button>
@@ -140,8 +140,8 @@ export function EntryDialog({
                 type="button"
                 aria-pressed={option === length}
                 onClick={() => generate(option)}
-                title={`${alt}${index + 1}`}
-                className={`min-w-10 rounded-lg border px-2 py-1 ${option === length ? "border-foreground bg-foreground text-background" : "border-field hover:bg-hover"}`}
+                title={describeKeys(`⌥${index + 1}`)}
+                className={`h-control min-w-10 rounded-control border px-2 outline-none focus-visible:ring-3 focus-visible:ring-foreground/30 pointer-coarse:h-touch ${option === length ? "border-foreground bg-foreground text-background" : "border-field hover:bg-hover"}`}
               >
                 {option}
               </button>
@@ -157,7 +157,7 @@ export function EntryDialog({
           maxLength={5000}
           autoComplete="off"
           defaultValue={item?.notes}
-          className={FIELD}
+          className={TEXT_AREA}
         />
       </label>
     </Dialog>

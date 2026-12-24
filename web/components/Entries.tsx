@@ -1,19 +1,22 @@
 "use client";
 
-import { type KeyboardEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { EntryDialog } from "@/components/EntryDialog";
 import { EntryRow } from "@/components/EntryRow";
 import { FilesDialog } from "@/components/FilesDialog";
-import { ShortcutHints } from "@/components/ShortcutHints";
+import { ShortcutsDialog } from "@/components/ShortcutsDialog";
+import { UndoNotice } from "@/components/UndoNotice";
 import { copySecret, copyText } from "@/lib/clipboard";
 import { getDroppedFiles, saveFile } from "@/lib/files";
+import { describeKeys, isCommand } from "@/lib/keys";
 import { errorText, type VaultMessages } from "@/lib/messages";
 import { useShortcuts } from "@/lib/shortcuts";
-import { FIELD, PRIMARY_BUTTON } from "@/lib/styles";
+import { ACTION_BUTTON, FIELD, KEY, QUIET_BUTTON } from "@/lib/styles";
 import type { Item } from "@/lib/types";
 import { useAutoLock } from "@/lib/use-auto-lock";
 import { useFileDrop } from "@/lib/use-file-drop";
 import { useEntries } from "@/lib/use-entries";
+import { useUndo } from "@/lib/use-undo";
 
 /** Properties of the list of entries. */
 interface EntriesProps {
@@ -64,8 +67,13 @@ export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
   const [dropError, setDropError] = useState<string | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
   const search = useRef<HTMLInputElement>(null);
   useAutoLock(onLock);
+
+  const { canUndo, start, undo } = useUndo((error) =>
+    setNotice({ text: errorText(texts, error), isError: true }),
+  );
 
   /** Runs an action with an entry and shows its result. */
   const run = async (action: () => Promise<void>, done?: string) => {
@@ -86,10 +94,9 @@ export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
   const copyPassword = (item: Item) =>
     run(() => copySecret(item.password), texts.clearing);
   const removeEntry = (item: Item) => {
-    if (window.confirm(`${item.name}. ${texts.deleteEntry}`)) {
-      void run(() => remove(item.id));
-      search.current?.focus();
-    }
+    setNotice(null);
+    start(remove(item));
+    search.current?.focus();
   };
 
   /** Adds files to an entry one after another. */
@@ -125,61 +132,114 @@ export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
     );
   };
 
-  /** Handles the keys of the search that select an entry and run its actions. */
-  const onSearchKey = (event: KeyboardEvent) => {
-    if (event.nativeEvent.isComposing) {
-      return;
+  const focusSearch = () => {
+    search.current?.focus();
+    search.current?.select();
+  };
+  const openHelp = () => setIsHelpOpen(true);
+  const edit = () => selected && setForm({ item: selected });
+  const openFiles = () => selected && setOpenItem(selected);
+  const removeSelected = () => selected && removeEntry(selected);
+
+  /** Clears the search, or takes the focus from it if it is empty. */
+  const leaveSearch = () => (query ? setQuery("") : search.current?.blur());
+
+  /**
+   * Finds the action of a key.
+   *
+   * - undoes a deletion on the list and in the window with the files
+   * - skips the keys pressed in the windows and in the menu
+   * - finds an action with the main modifier of the platform
+   * - finds an action that works in the search and on the list
+   * - finds an action of a single key outside the search
+   */
+  const findAction = (event: KeyboardEvent): (() => unknown) | undefined => {
+    const target = event.target instanceof Element ? event.target : null;
+    const isSearching = target === search.current;
+    const isTyping = isSearching && query !== "";
+    const isMain = isCommand(event);
+    if (isMain && !event.shiftKey && event.code === "KeyZ") {
+      return canUndo && !isTyping && !form ? undo : undefined;
+    }
+    if (
+      form ||
+      openItem ||
+      isHelpOpen ||
+      isLoading ||
+      hasFailed ||
+      target?.closest("dialog, details")
+    ) {
+      return undefined;
+    }
+    if (isMain && !event.shiftKey) {
+      const actions: Record<string, () => unknown> = {
+        KeyK: focusSearch,
+        KeyE: edit,
+        KeyO: openFiles,
+        Enter: edit,
+        Slash: openHelp,
+        ...(!isTyping && { Backspace: removeSelected }),
+      };
+      return actions[event.code];
+    }
+    if (isMain || event.altKey || event.ctrlKey || event.metaKey) {
+      return undefined;
+    }
+    if (event.key === "?" && !isTyping) {
+      return openHelp;
     }
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      move(event.key === "ArrowDown" ? 1 : -1);
-    } else if (event.key === "Enter" && selected) {
-      event.preventDefault();
-      if (event.metaKey || event.ctrlKey) {
-        setForm({ item: selected });
-      } else if (event.shiftKey) {
-        if (selected.login) {
-          void copyLogin(selected);
-        }
-      } else if (selected.password) {
-        void copyPassword(selected);
-      }
+      return () => move(event.key === "ArrowDown" ? 1 : -1);
     }
+    if (event.key === "Enter" && !target?.closest("a, button")) {
+      if (event.shiftKey) {
+        return () => selected?.login && copyLogin(selected);
+      }
+      return () => selected?.password && copyPassword(selected);
+    }
+    if (isSearching) {
+      return event.key === "Escape" ? leaveSearch : undefined;
+    }
+    const actions: Record<string, () => unknown> = {
+      KeyN: add,
+      KeyE: edit,
+      Backspace: removeSelected,
+      Slash: focusSearch,
+    };
+    return event.shiftKey ? undefined : actions[event.code];
   };
 
+  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
+    const action = event.isComposing ? undefined : findAction(event);
+    if (action) {
+      event.preventDefault();
+      if (!event.repeat || event.key.startsWith("Arrow")) {
+        action();
+      }
+    }
+  });
+  useEffect(() => {
+    const listener = (event: KeyboardEvent) => onKeyDown(event);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, []);
+
   useShortcuts(
-    form || openItem || isLoading || hasFailed
+    form || openItem || isHelpOpen || isLoading || hasFailed
       ? {}
-      : {
-          KeyN: add,
-          KeyF: () => selected && setOpenItem(selected),
-          KeyD: () => selected && removeEntry(selected),
-        },
+      : { KeyN: add, KeyF: openFiles, KeyD: removeSelected },
   );
 
-  useEffect(() => {
-    const focusSearch = (event: globalThis.KeyboardEvent) => {
-      const isTyping =
-        event.target instanceof HTMLElement &&
-        event.target.closest("input, textarea, dialog");
-      if (event.key === "/" && !isTyping) {
-        event.preventDefault();
-        search.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", focusSearch);
-    return () => window.removeEventListener("keydown", focusSearch);
-  }, []);
+  const undoNotice = canUndo && <UndoNotice texts={texts} onUndo={undo} />;
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-3xl">{texts.all}</h1>
-      <div className="flex gap-3">
+      <h1 className="text-2xl">{texts.all}</h1>
+      <div className="flex gap-2">
         <input
           ref={search}
           type="search"
           autoFocus
-          onKeyDown={onSearchKey}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={texts.search}
@@ -190,7 +250,7 @@ export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
           type="button"
           disabled={isLoading || hasFailed}
           onClick={add}
-          className={PRIMARY_BUTTON}
+          className={ACTION_BUTTON}
         >
           {texts.add}
         </button>
@@ -237,7 +297,18 @@ export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
           </p>
         )
       )}
-      {items.length > 0 && <ShortcutHints texts={texts} />}
+      <button
+        type="button"
+        onClick={openHelp}
+        className={`-ml-2.5 self-start pointer-coarse:hidden ${QUIET_BUTTON}`}
+      >
+        {texts.keys}
+        <kbd className={KEY}>{describeKeys("⌘/")}</kbd>
+      </button>
+      {!openItem && undoNotice}
+      {isHelpOpen && (
+        <ShortcutsDialog texts={texts} onClose={() => setIsHelpOpen(false)} />
+      )}
       {form && (
         <EntryDialog
           texts={texts}
@@ -256,7 +327,8 @@ export function Entries({ texts, vaultKey, onLock }: EntriesProps) {
           dropError={dropError}
           onAttach={(chosen) => attachAll(openItem.id, chosen)}
           onSave={(file) => saveFile(vaultKey, file)}
-          onDetach={(file) => detach(file.id)}
+          onDetach={(file) => start(detach(file))}
+          undoNotice={undoNotice}
           onClose={() => {
             setOpenItem(null);
             setDropError(null);

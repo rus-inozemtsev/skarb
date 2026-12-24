@@ -1,10 +1,10 @@
 /**
  * @see https://tailwindcss.com/docs/responsive-design
  */
-import { Brand } from "@/components/Brand";
+import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Pot } from "@/components/Pot";
+import { SiteHeader } from "@/components/SiteHeader";
 import { authPageUrl } from "@/lib/env";
 import { LOCALES, type Locale } from "@/lib/locales";
 import { DOWNLOAD_URL } from "@/lib/links";
@@ -16,30 +16,17 @@ interface LandingProps {
   locale: Locale;
   /** Paths of the page in each language. */
   paths?: Record<Locale, string>;
-  isSignedIn?: boolean;
+  /** Menu of the signed-in visitor. */
+  menu?: ReactNode;
 }
 
 /** Page that describes the product. */
-export function Landing({ locale, paths, isSignedIn }: LandingProps) {
+export function Landing({ locale, paths, menu }: LandingProps) {
   const texts = messages[locale];
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col px-6 py-6">
-      <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <span className="mr-auto">
-          <Brand locale={locale} />
-        </span>
-        <LanguageSwitcher
-          current={locale}
-          label={texts.languages}
-          paths={paths}
-        />
-        {!isSignedIn && (
-          <a href={authPageUrl(locale, "/sign-in")} className={TEXT_BUTTON}>
-            {texts.signIn}
-          </a>
-        )}
-      </header>
-      <main className="flex flex-1 flex-col justify-center gap-16 py-14">
+    <div className="mx-auto flex min-h-svh w-full max-w-page flex-col p-gutter">
+      <SiteHeader locale={locale} paths={paths} menu={menu} />
+      <main className="flex flex-1 flex-col justify-center gap-16 py-16">
         <section className="grid items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
           <div className="flex flex-col items-start gap-6">
             <h1 className="text-4xl leading-tight text-balance sm:text-5xl sm:leading-tight">
@@ -48,12 +35,10 @@ export function Landing({ locale, paths, isSignedIn }: LandingProps) {
             <p className="max-w-xl text-xl">{texts.lead}</p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
-                href={
-                  isSignedIn ? LOCALES[locale] : authPageUrl(locale, "/sign-up")
-                }
+                href={menu ? LOCALES[locale] : authPageUrl(locale, "/sign-up")}
                 className={PRIMARY_BUTTON}
               >
-                {isSignedIn ? texts.openVault : texts.start}
+                {menu ? texts.openVault : texts.start}
               </a>
               <a
                 href={DOWNLOAD_URL}

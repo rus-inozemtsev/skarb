@@ -2,19 +2,7 @@
  * @see https://tailwindcss.com/docs/theme
  */
 @import "tailwindcss";
-
-@theme inline {
-  --color-background: #14100e;
-  --color-surface: #1f1916;
-  --color-foreground: #fff1e0;
-  --color-muted: #bfae9f;
-  --color-line: #44352c;
-  --color-field: #7d6556;
-  --color-hover: #2c221d;
-  --color-danger: #ff8f80;
-  --color-mark: #e0483b;
-  --font-sans: var(--font-commissioner);
-}
+@import "./plotno.css";
 
 @theme {
   --animate-stitch: stitch 350ms ease-out backwards;
@@ -28,10 +16,6 @@
 }
 
 @layer base {
-  html {
-    color-scheme: dark;
-  }
-
   body {
     @apply bg-background text-lg text-foreground;
   }

@@ -8,7 +8,7 @@ import { createVault } from "@/lib/crypto";
 import { revealsPassword } from "@/lib/hint";
 import type { VaultMessages } from "@/lib/messages";
 import { MIN_PASSWORD_LENGTH } from "@/lib/password-rules";
-import { PRIMARY_BUTTON } from "@/lib/styles";
+import { ACTION_BUTTON } from "@/lib/styles";
 import type { Vault } from "@/lib/types";
 import { useTask } from "@/lib/use-task";
 
@@ -34,7 +34,7 @@ export function CreateVault({ texts, onCreate }: CreateVaultProps) {
 
   return (
     <form
-      className="mx-auto flex max-w-md flex-col gap-5"
+      className="mx-auto flex max-w-sm flex-col gap-5"
       onSubmit={(event) => {
         event.preventDefault();
         if (password !== repeated) {
@@ -46,7 +46,7 @@ export function CreateVault({ texts, onCreate }: CreateVaultProps) {
         }
       }}
     >
-      <h1 className="text-3xl">{texts.createTitle}</h1>
+      <h1 className="text-2xl">{texts.createTitle}</h1>
       <p>{texts.createLead}</p>
       <PasswordField
         label={texts.newPassword}
@@ -78,11 +78,11 @@ export function CreateVault({ texts, onCreate }: CreateVaultProps) {
       <button
         type="submit"
         disabled={isBusy}
-        className={`self-start ${PRIMARY_BUTTON}`}
+        className={`self-start ${ACTION_BUTTON}`}
       >
         {isBusy ? texts.working : texts.create}
       </button>
-      <p className="text-base text-muted">{texts.webWarning}</p>
+      <p className="text-muted">{texts.webWarning}</p>
     </form>
   );
 }

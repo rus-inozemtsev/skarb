@@ -64,9 +64,9 @@ Accounts belong to [plotno-auth](https://github.com/rus-inozemtsev/plotno-auth).
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `GET /api/me`              | Name and email of the user                                                                                                                                                                       |
 | `POST /api/sign-out`       | Ends the session on all sites of `*.plotno.by`                                                                                                                                                   |
-| `GET /api/vault`           | Encrypted key of the vault: `scheme`, `salt`, `wrappedKey`, `hint`, or `null`                                                                                                                            |
+| `GET /api/vault`           | Encrypted key of the vault: `scheme`, `salt`, `wrappedKey`, `hint`, or `null`                                                                                                                    |
 | `POST /api/vault`          | Creates the vault. Answers 409 if it exists                                                                                                                                                      |
-| `PUT /api/vault`           | Replaces the encrypted key and the hint. Answers 409 if `previousKey` is not the current one                                                                                                                  |
+| `PUT /api/vault`           | Replaces the encrypted key and the hint. Answers 409 if `previousKey` is not the current one                                                                                                     |
 | `DELETE /api/vault`        | Deletes the vault with all entries and files                                                                                                                                                     |
 | `GET /api/items`           | All encrypted entries: `id`, `data`, `revision`                                                                                                                                                  |
 | `PUT /api/items/:id`       | Creates an entry with `revision` 0, or replaces the given revision. Answers 409 if the revision differs                                                                                          |
@@ -82,21 +82,25 @@ A file never changes after the upload. Repeating the same upload is safe. The li
 
 Every main function is available without a mouse. In the vault the search field has the focus.
 
-| Key                                       | Action                                         |
-| ----------------------------------------- | ---------------------------------------------- |
-| `↑` `↓`                                   | Selects an entry                               |
-| `Enter`                                   | Copies the password of the selected entry      |
-| `Shift+Enter`                             | Copies its login                               |
-| `⌘Enter` or `Ctrl+Enter`                  | Edits it; in a form, saves the form            |
-| `⌥N` or `Alt+N`                           | Adds an entry                                  |
-| `⌥F` or `Alt+F`                           | Opens the files of the selected entry          |
-| `⌥D` or `Alt+D`                           | Deletes the selected entry after a question    |
-| `⌥G` or `Alt+G`                           | Generates a password in the form of an entry   |
-| `⌥1` `⌥2` `⌥3` or `Alt+1` `Alt+2` `Alt+3` | Generates a password of 8, 12 or 16 characters |
-| `⌥V` or `Alt+V`                           | Shows or hides the password in this form       |
-| `⌥L` or `Alt+L`                           | Locks the vault                                |
-| `/`                                       | Moves the focus to the search                  |
-| `Esc`                                     | Closes a form                                  |
+| Keys           | Action                                         |
+| -------------- | ---------------------------------------------- |
+| `⌘K` or `/`    | Moves the focus to the search                  |
+| `↑` `↓`        | Selects an entry                               |
+| `Enter`        | Copies the password                            |
+| `Shift+Enter`  | Copies the login                               |
+| `N` or `⌥N`    | Adds an entry                                  |
+| `⌘E` or `E`    | Edits the selected entry                       |
+| `⌘O` or `⌥F`   | Opens the files of the selected entry          |
+| `⌘⌫` or `⌫`    | Deletes the selected entry                     |
+| `⌘Z`           | Undoes the deletion                            |
+| `⌘Enter`       | Saves the form                                 |
+| `⌥G`           | Generates a password in the form of an entry   |
+| `⌥1` `⌥2` `⌥3` | Generates a password of 8, 12 or 16 characters |
+| `⌥V`           | Shows or hides the password in this form       |
+| `⌥L`           | Locks the vault                                |
+| `⌘/` or `?`    | Shows the list of the keys                     |
+
+On other systems `⌘` is `Ctrl` and `⌥` is `Alt`. Keys without modifiers work outside the search. A deletion can be undone for a few seconds, and closing the page completes it.
 
 A generated password has lowercase and uppercase letters, digits and `_`, at least one of each. A double click selects it as a whole.
 

@@ -1,17 +1,11 @@
 /**
  * @see https://nextjs.org/docs/app/api-reference/functions/not-found
- * @see https://nextjs.org/docs/app/api-reference/components/link
  */
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Brand } from "@/components/Brand";
-import { CookieNotice } from "@/components/CookieNotice";
 import { Footer } from "@/components/Footer";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { SiteHeader } from "@/components/SiteHeader";
 import { isLegalSlug, LEGAL, legalPaths } from "@/lib/legal";
-import { LOCALES, type Locale } from "@/lib/locales";
-import { messages } from "@/lib/messages";
-import { TEXT_BUTTON } from "@/lib/styles";
+import type { Locale } from "@/lib/locales";
 
 /** Styles of the elements of a legal text. */
 const TEXT =
@@ -27,32 +21,15 @@ export function LegalPage({ locale, slug }: { locale: Locale; slug: string }) {
   if (!isLegalSlug(slug)) {
     notFound();
   }
-  const texts = messages[locale];
   const { title, Text } = LEGAL[slug][locale];
   return (
-    <div
-      lang={locale}
-      className="mx-auto flex min-h-svh w-full max-w-5xl flex-col px-6 py-6"
-    >
-      <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <span className="mr-auto">
-          <Brand locale={locale} />
-        </span>
-        <LanguageSwitcher
-          current={locale}
-          label={texts.languages}
-          paths={legalPaths(slug)}
-        />
-        <Link href={LOCALES[locale]} className={TEXT_BUTTON}>
-          {texts.home}
-        </Link>
-      </header>
-      <main className={`w-full max-w-3xl flex-1 self-center py-14 ${TEXT}`}>
+    <div className="mx-auto flex min-h-svh w-full max-w-page flex-col p-gutter">
+      <SiteHeader locale={locale} paths={legalPaths(slug)} />
+      <main className={`w-full max-w-text flex-1 py-16 ${TEXT}`}>
         <h1 className="text-4xl leading-tight text-balance">{title}</h1>
         <Text />
       </main>
       <Footer locale={locale} />
-      <CookieNotice locale={locale} />
     </div>
   );
 }

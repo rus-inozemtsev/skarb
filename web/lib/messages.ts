@@ -5,7 +5,6 @@ import type { Locale } from "@/lib/locales";
 /** Texts of the vault. */
 export interface VaultMessages {
   about: string;
-  downloadApp: string;
   hint: string;
   hintLabel: string;
   hintReveals: string;
@@ -27,7 +26,6 @@ export interface VaultMessages {
   createLead: string;
   createTitle: string;
   currentPassword: string;
-  deleteEntry: string;
   deleteVault: string;
   deleteVaultConfirm: string;
   edit: string;
@@ -65,7 +63,9 @@ export interface VaultMessages {
   working: string;
   attach: string;
   close: string;
-  deleteFile: string;
+  deleted: string;
+  keys: string;
+  undo: string;
   download: string;
   files: string;
   filesLead: string;
@@ -89,8 +89,7 @@ export interface Messages {
   openVault: string;
   signIn: string;
   download: string;
-  home: string;
-  tagline: string;
+  notFound: { title: string; text: string; home: string };
   cookies: { title: string; text: string; more: string; close: string };
   vault: VaultMessages;
 }
@@ -143,8 +142,11 @@ export const messages: Record<Locale, Messages> = {
     start: "Пачаць",
     signIn: "Увайсці",
     download: "Спампаваць для Mac",
-    home: "На галоўную",
-    tagline: "менеджар пароляў",
+    notFound: {
+      title: "Старонка не знойдзена",
+      text: "Такога адраса ў Skarb няма. Праверце яго або пачніце з галоўнай.",
+      home: "На галоўную",
+    },
     cookies: {
       title: "Паведамленне пра cookie",
       text: "Cookie патрэбныя толькі для ўваходу ў акаўнт. Для рэкламы і аналітыкі мы іх не ставім.",
@@ -152,7 +154,6 @@ export const messages: Record<Locale, Messages> = {
       close: "Зразумела",
     },
     vault: {
-      downloadApp: "Спампаваць для Mac",
       hint: "Падказка, неабавязкова",
       hintLabel: "Падказка",
       hintWarning:
@@ -162,7 +163,9 @@ export const messages: Record<Locale, Messages> = {
       about: "Пра Skarb",
       attach: "Прымацаваць файлы",
       close: "Закрыць",
-      deleteFile: "Выдаліць файл? Вярнуць яго будзе нельга.",
+      deleted: "Выдалена",
+      keys: "Клавішы",
+      undo: "Вярнуць",
       download: "Спампаваць",
       files: "Файлы",
       filesLead:
@@ -190,7 +193,6 @@ export const messages: Record<Locale, Messages> = {
         "Гэта асобны пароль, не той, з якім вы ўваходзіце ў акаўнт. Ім шыфруюцца ўсе запісы, і ён не адпраўляецца на сервер.",
       createTitle: "Прыдумайце майстар-пароль",
       currentPassword: "Цяперашні майстар-пароль",
-      deleteEntry: "Выдаліць запіс? Вярнуць яго будзе нельга.",
       deleteVault: "Выдаліць усё і пачаць нанова",
       deleteVaultConfirm:
         "Выдаліць усе паролі назаўсёды? Вярнуць іх будзе нельга.",
@@ -280,8 +282,11 @@ export const messages: Record<Locale, Messages> = {
     start: "Начать",
     signIn: "Войти",
     download: "Скачать для Mac",
-    home: "На главную",
-    tagline: "менеджер паролей",
+    notFound: {
+      title: "Страница не найдена",
+      text: "Такого адреса в Skarb нет. Проверьте его или начните с главной.",
+      home: "На главную",
+    },
     cookies: {
       title: "Сообщение о cookie",
       text: "Cookie нужны только для входа в аккаунт. Для рекламы и аналитики мы их не ставим.",
@@ -289,7 +294,6 @@ export const messages: Record<Locale, Messages> = {
       close: "Понятно",
     },
     vault: {
-      downloadApp: "Скачать для Mac",
       hint: "Подсказка, необязательно",
       hintLabel: "Подсказка",
       hintWarning:
@@ -299,7 +303,9 @@ export const messages: Record<Locale, Messages> = {
       about: "О Skarb",
       attach: "Приложить файлы",
       close: "Закрыть",
-      deleteFile: "Удалить файл? Вернуть его будет нельзя.",
+      deleted: "Удалено",
+      keys: "Клавиши",
+      undo: "Вернуть",
       download: "Скачать",
       files: "Файлы",
       filesLead:
@@ -327,7 +333,6 @@ export const messages: Record<Locale, Messages> = {
         "Это отдельный пароль, не тот, с которым вы входите в аккаунт. Им шифруются все записи, и он не отправляется на сервер.",
       createTitle: "Придумайте мастер-пароль",
       currentPassword: "Текущий мастер-пароль",
-      deleteEntry: "Удалить запись? Вернуть её будет нельзя.",
       deleteVault: "Удалить всё и начать заново",
       deleteVaultConfirm:
         "Удалить все пароли навсегда? Вернуть их будет нельзя.",
@@ -416,8 +421,11 @@ export const messages: Record<Locale, Messages> = {
     start: "Get started",
     signIn: "Sign in",
     download: "Download for Mac",
-    home: "Home",
-    tagline: "password manager",
+    notFound: {
+      title: "Page not found",
+      text: "There is no such address in Skarb. Check it or start from the home page.",
+      home: "Go to the home page",
+    },
     cookies: {
       title: "Cookie notice",
       text: "We use cookies only to keep you signed in. We set none for ads or analytics.",
@@ -425,7 +433,6 @@ export const messages: Record<Locale, Messages> = {
       close: "Got it",
     },
     vault: {
-      downloadApp: "Download for Mac",
       hint: "Hint, optional",
       hintLabel: "Hint",
       hintWarning:
@@ -436,7 +443,9 @@ export const messages: Record<Locale, Messages> = {
       about: "About Skarb",
       attach: "Attach files",
       close: "Close",
-      deleteFile: "Delete this file? You cannot undo this.",
+      deleted: "Deleted",
+      keys: "Keys",
+      undo: "Undo",
       download: "Download",
       files: "Files",
       filesLead:
@@ -464,7 +473,6 @@ export const messages: Record<Locale, Messages> = {
         "This is a separate password, not the one you sign in with. It encrypts all entries and is never sent to the server.",
       createTitle: "Choose a master password",
       currentPassword: "Current master password",
-      deleteEntry: "Delete this entry? You cannot undo this.",
       deleteVault: "Delete everything and start again",
       deleteVaultConfirm: "Delete all passwords forever? You cannot undo this.",
       edit: "Edit",

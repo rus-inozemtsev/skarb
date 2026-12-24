@@ -24,7 +24,7 @@ export function HintField({ texts, value, onChange }: HintFieldProps) {
           className={FIELD}
         />
       </label>
-      <p id="hint-warning" className="text-base text-muted">
+      <p id="hint-warning" className="text-muted">
         {texts.hintWarning}
       </p>
     </div>

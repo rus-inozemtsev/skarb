@@ -1,18 +1,22 @@
+/**
+ * @see https://react.dev/reference/react-dom/flushSync
+ */
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
+import { flushSync } from "react-dom";
 import { AccountMenu } from "@/components/AccountMenu";
 import { Brand } from "@/components/Brand";
 import { CreateVault } from "@/components/CreateVault";
 import { Entries } from "@/components/Entries";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { PasswordDialog } from "@/components/PasswordDialog";
 import { UnlockVault } from "@/components/UnlockVault";
-import { send } from "@/lib/api";
-import { ABOUT_PATHS, type Locale } from "@/lib/locales";
+import { describeKeys } from "@/lib/keys";
+import { DOWNLOAD_URL } from "@/lib/links";
+import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { useShortcuts } from "@/lib/shortcuts";
-import { TEXT_BUTTON } from "@/lib/styles";
+import { QUIET_BUTTON } from "@/lib/styles";
 import type { Account, Vault } from "@/lib/types";
 
 /** Properties of the vault page. */
@@ -21,7 +25,6 @@ interface VaultPageProps {
   account: Account;
   initialVault: Vault | null;
   accountUrl: string;
-  footer: ReactNode;
 }
 
 /** Vault of the user: its creation, the locked vault or the entries. */
@@ -30,7 +33,6 @@ export function VaultPage({
   account,
   initialVault,
   accountUrl,
-  footer,
 }: VaultPageProps) {
   const texts = messages[locale].vault;
   const [vault, setVault] = useState(initialVault);
@@ -45,36 +47,37 @@ export function VaultPage({
 
   useShortcuts(key ? { KeyL: lock } : {});
 
-  const signOut = async () => {
-    lock();
-    await send("POST", "/api/sign-out").catch(() => null);
-    window.location.reload();
-  };
-
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-3xl flex-col px-6 py-6">
-      <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
+    <div className="mx-auto flex min-h-svh w-full max-w-page flex-col p-gutter text-sm">
+      <header className="flex h-10 items-center gap-1 sm:gap-3">
         <span className="mr-auto">
           <Brand locale={locale} />
         </span>
-        <LanguageSwitcher current={locale} label={messages[locale].languages} />
-        <div className="ml-auto flex items-center gap-6">
-          {key && (
-            <button type="button" onClick={lock} className={TEXT_BUTTON}>
-              {texts.lock}
-            </button>
-          )}
-          <AccountMenu
-            account={account}
-            accountUrl={accountUrl}
-            aboutUrl={ABOUT_PATHS[locale]}
-            texts={texts}
-            onChangePassword={key ? () => setIsChanging(true) : undefined}
-            onSignOut={signOut}
-          />
-        </div>
+        {key && (
+          <button
+            type="button"
+            onClick={lock}
+            title={describeKeys("⌥L")}
+            className={QUIET_BUTTON}
+          >
+            {texts.lock}
+          </button>
+        )}
+        <a
+          href={DOWNLOAD_URL}
+          className="border-b border-foreground/25 outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30 max-sm:hidden"
+        >
+          {messages[locale].download}
+        </a>
+        <AccountMenu
+          locale={locale}
+          account={account}
+          accountUrl={accountUrl}
+          onChangePassword={key ? () => setIsChanging(true) : undefined}
+          onSignOut={() => flushSync(lock)}
+        />
       </header>
-      <main className="flex-1 py-12">
+      <main className="mx-auto w-full max-w-text flex-1 py-10">
         {!vault ? (
           <CreateVault
             texts={texts}
@@ -94,7 +97,6 @@ export function VaultPage({
           <Entries texts={texts} vaultKey={key} onLock={lock} />
         )}
       </main>
-      {footer}
       {vault && key && isChanging && (
         <PasswordDialog
           texts={texts}

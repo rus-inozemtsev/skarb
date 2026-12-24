@@ -12,6 +12,7 @@ import type {
   Entry,
   Item,
 } from "@/lib/types";
+import type { Removal } from "@/lib/use-undo";
 
 /** Decrypted entries, their files and the number of entries and files that could not be decrypted. */
 interface Entries {
@@ -90,9 +91,25 @@ export function useEntries(key: CryptoKey) {
     replace(id, { ...entry, id, revision });
   };
 
-  const remove = async (id: string) => {
-    await send("DELETE", `/api/items/${id}`);
-    replace(id, null);
+  /** Returns entries and files to the list. */
+  const restore = (items: Item[], files: AttachedFile[]) =>
+    setEntries(
+      (current) =>
+        current && {
+          ...current,
+          items: [...current.items, ...items],
+          files: [...current.files, ...files],
+        },
+    );
+
+  /** Hides an entry with its files and returns the actions that delete it or bring it back. */
+  const remove = (item: Item): Removal => {
+    const files = entries?.files.filter(({ itemId }) => itemId === item.id);
+    replace(item.id, null);
+    return {
+      send: () => send("DELETE", `/api/items/${item.id}`),
+      restore: () => restore([item], files ?? []),
+    };
   };
 
   const attach = async (itemId: string, file: File) => {
@@ -100,9 +117,13 @@ export function useEntries(key: CryptoKey) {
     changeFiles((files) => [...files, attached]);
   };
 
-  const detach = async (id: string) => {
-    await send("DELETE", `/api/files/${id}`);
-    changeFiles((files) => files.filter((file) => file.id !== id));
+  /** Hides a file and returns the actions that delete it or bring it back. */
+  const detach = (file: AttachedFile): Removal => {
+    changeFiles((files) => files.filter(({ id }) => id !== file.id));
+    return {
+      send: () => send("DELETE", `/api/files/${file.id}`),
+      restore: () => restore([], [file]),
+    };
   };
 
   return {

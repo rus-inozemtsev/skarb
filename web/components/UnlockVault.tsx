@@ -5,7 +5,7 @@ import { PasswordField } from "@/components/PasswordField";
 import { send } from "@/lib/api";
 import { openVault } from "@/lib/crypto";
 import type { VaultMessages } from "@/lib/messages";
-import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
+import { ACTION_BUTTON, DANGER_BUTTON, QUIET_BUTTON } from "@/lib/styles";
 import type { Vault } from "@/lib/types";
 import { useTask } from "@/lib/use-task";
 
@@ -38,7 +38,7 @@ export function UnlockVault({
   };
 
   return (
-    <div className="mx-auto flex max-w-md flex-col gap-10">
+    <div className="mx-auto flex max-w-sm flex-col gap-10">
       <form
         className="flex flex-col gap-5"
         onSubmit={(event) => {
@@ -46,7 +46,7 @@ export function UnlockVault({
           void run(async () => onUnlock(await openVault(vault, password)));
         }}
       >
-        <h1 className="text-3xl">{texts.unlockTitle}</h1>
+        <h1 className="text-2xl">{texts.unlockTitle}</h1>
         <PasswordField
           label={texts.masterPassword}
           value={password}
@@ -61,7 +61,7 @@ export function UnlockVault({
               <button
                 type="button"
                 onClick={() => setIsHintVisible(true)}
-                className={TEXT_BUTTON}
+                className={`-ml-2.5 ${QUIET_BUTTON}`}
               >
                 {texts.showHint}
               </button>
@@ -76,19 +76,19 @@ export function UnlockVault({
         <button
           type="submit"
           disabled={isBusy}
-          className={`self-start ${PRIMARY_BUTTON}`}
+          className={`self-start ${ACTION_BUTTON}`}
         >
           {isBusy ? texts.working : texts.unlock}
         </button>
       </form>
-      <details className="text-base text-muted">
+      <details className="text-muted">
         <summary className="cursor-pointer">{texts.forgot}</summary>
         <p className="my-3">{texts.forgotText}</p>
         <button
           type="button"
           disabled={isBusy}
           onClick={deleteVault}
-          className={`text-danger ${TEXT_BUTTON}`}
+          className={DANGER_BUTTON}
         >
           {texts.deleteVault}
         </button>

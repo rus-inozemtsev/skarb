@@ -4,10 +4,10 @@
  */
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { formatSize } from "@/lib/files";
 import { errorText, type VaultMessages } from "@/lib/messages";
-import { DROP_TARGET, PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
+import { DROP_TARGET, ACTION_BUTTON, QUIET_BUTTON } from "@/lib/styles";
 import type { AttachedFile, Item } from "@/lib/types";
 
 /** Properties of the window with the files of an entry. */
@@ -23,8 +23,10 @@ interface FilesDialogProps {
   dropError: string | null;
   onAttach: (files: File[]) => Promise<void>;
   onSave: (file: AttachedFile) => Promise<void>;
-  onDetach: (file: AttachedFile) => Promise<void>;
+  onDetach: (file: AttachedFile) => void;
   onClose: () => void;
+  /** Message about the last deletion. */
+  undoNotice: ReactNode;
 }
 
 /** Window that shows, adds, saves and deletes the files of an entry. */
@@ -39,6 +41,7 @@ export function FilesDialog({
   onSave,
   onDetach,
   onClose,
+  undoNotice,
 }: FilesDialogProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -69,10 +72,8 @@ export function FilesDialog({
   };
 
   const detach = (file: AttachedFile) => {
-    if (window.confirm(`${file.name}. ${texts.deleteFile}`)) {
-      void run(() => onDetach(file));
-      attachButton.current?.focus();
-    }
+    onDetach(file);
+    attachButton.current?.focus();
   };
 
   return (
@@ -81,10 +82,10 @@ export function FilesDialog({
       onClose={onClose}
       aria-labelledby="files-title"
       data-drop-entry={item.id}
-      className={`m-auto w-full max-w-md rounded-2xl border border-line bg-surface p-6 text-foreground backdrop:bg-black/70 ${isTarget ? DROP_TARGET : ""}`}
+      className={`m-auto w-[calc(100%-2rem)] max-w-dialog rounded-panel border border-line bg-surface p-6 text-sm text-foreground backdrop:bg-black/70 ${isTarget ? DROP_TARGET : ""}`}
     >
       <div className="flex flex-col gap-5">
-        <h2 id="files-title" className="text-2xl wrap-anywhere">
+        <h2 id="files-title" className="text-lg wrap-anywhere">
           {texts.files}: {item.name}
         </h2>
         {files.length > 0 ? (
@@ -92,28 +93,28 @@ export function FilesDialog({
             {files.map((file) => (
               <li
                 key={file.id}
-                className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-b border-line py-3"
+                className="flex flex-wrap items-center gap-y-1 border-b border-line py-2"
               >
                 <p className="mr-auto min-w-0 wrap-anywhere">
                   {file.name}{" "}
-                  <span className="text-base text-muted">
-                    {formatSize(file.size)}
-                  </span>
+                  <span className="text-muted">{formatSize(file.size)}</span>
                 </p>
-                <button
-                  type="button"
-                  onClick={() => run(() => onSave(file))}
-                  className={TEXT_BUTTON}
-                >
-                  {texts.download}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => detach(file)}
-                  className={`text-muted ${TEXT_BUTTON}`}
-                >
-                  {texts.remove}
-                </button>
+                <span className="flex">
+                  <button
+                    type="button"
+                    onClick={() => run(() => onSave(file))}
+                    className={QUIET_BUTTON}
+                  >
+                    {texts.download}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => detach(file)}
+                    className={QUIET_BUTTON}
+                  >
+                    {texts.remove}
+                  </button>
+                </span>
               </li>
             ))}
           </ul>
@@ -139,26 +140,27 @@ export function FilesDialog({
             event.target.value = "";
           }}
         />
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-3">
           <button
             ref={attachButton}
             type="button"
             autoFocus
             aria-disabled={isPending}
             onClick={() => !isPending && input.current?.click()}
-            className={PRIMARY_BUTTON}
+            className={ACTION_BUTTON}
           >
             {texts.attach}
           </button>
           <button
             type="button"
             onClick={() => dialog.current?.close()}
-            className={TEXT_BUTTON}
+            className={QUIET_BUTTON}
           >
             {texts.close}
           </button>
         </div>
       </div>
+      {undoNotice}
     </dialog>
   );
 }

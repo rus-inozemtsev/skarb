@@ -1,3 +1,6 @@
+/**
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/RequestInit#keepalive
+ */
 import type { EncryptedFile } from "@/lib/types";
 
 /** Error answer of the API. */
@@ -40,6 +43,7 @@ export async function send<T>(
 ): Promise<T> {
   const response = await request(path, {
     method,
+    keepalive: method === "DELETE",
     headers: { "content-type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
   });

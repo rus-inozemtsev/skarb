@@ -1,5 +1,6 @@
+import { IconButton } from "@/components/IconButton";
 import type { VaultMessages } from "@/lib/messages";
-import { DROP_TARGET, TEXT_BUTTON } from "@/lib/styles";
+import { DROP_TARGET, QUIET_BUTTON } from "@/lib/styles";
 import type { Item } from "@/lib/types";
 
 /** Schemes of the addresses that can be opened. */
@@ -48,10 +49,10 @@ export function EntryRow({
           row?.scrollIntoView({ block: "nearest" });
         }
       }}
-      className={`-mx-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-b border-line px-3 py-3 ${isSelected ? "pointer-fine:bg-hover" : ""} ${isTarget ? DROP_TARGET : ""}`}
+      className={`-mx-3 flex items-center gap-x-1 border-b border-line px-3 py-2.5 max-sm:flex-wrap ${isSelected ? "pointer-fine:bg-hover" : ""} ${isTarget ? DROP_TARGET : ""}`}
       data-drop-entry={item.id}
     >
-      <div className="mr-auto min-w-0 max-w-full">
+      <div className="mr-auto min-w-0 max-sm:w-full">
         <p className="truncate font-semibold">
           {website ? (
             <a
@@ -67,40 +68,37 @@ export function EntryRow({
             item.name
           )}
         </p>
-        <p className="truncate text-base text-muted">{item.login}</p>
+        <p className="truncate text-muted">{item.login}</p>
       </div>
       {item.password && (
-        <button type="button" onClick={onCopyPassword} className={TEXT_BUTTON}>
+        <button type="button" onClick={onCopyPassword} className={QUIET_BUTTON}>
           {texts.copyPassword}
         </button>
       )}
-      {item.login && (
-        <button type="button" onClick={onCopyLogin} className={TEXT_BUTTON}>
-          {texts.copyLogin}
-        </button>
-      )}
-      <button
-        type="button"
-        onClick={onOpenFiles}
-        className={`${fileCount > 0 ? "" : "text-muted"} ${TEXT_BUTTON}`}
-      >
-        {texts.files}
-        {fileCount > 0 && ` ${fileCount}`}
-      </button>
-      <button
-        type="button"
-        onClick={onEdit}
-        className={`text-muted ${TEXT_BUTTON}`}
-      >
-        {texts.edit}
-      </button>
-      <button
-        type="button"
-        onClick={onRemove}
-        className={`text-muted ${TEXT_BUTTON}`}
-      >
-        {texts.remove}
-      </button>
+      <span className="flex">
+        {item.login && (
+          <IconButton
+            icon="user"
+            label={texts.copyLogin}
+            keys="⇧↩"
+            onClick={onCopyLogin}
+          />
+        )}
+        <IconButton
+          icon="clip"
+          label={texts.files}
+          keys="⌘O"
+          onClick={onOpenFiles}
+          count={fileCount}
+        />
+        <IconButton icon="edit" label={texts.edit} keys="⌘E" onClick={onEdit} />
+        <IconButton
+          icon="trash"
+          label={texts.remove}
+          keys="⌘⌫"
+          onClick={onRemove}
+        />
+      </span>
     </li>
   );
 }

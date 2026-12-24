@@ -1,13 +1,28 @@
 /**
  * @see https://nextjs.org/docs/app/api-reference/functions/generate-metadata
  * @see https://nextjs.org/docs/app/api-reference/functions/connection
+ * @see https://nextjs.org/docs/app/getting-started/images#local-images
  */
 import type { Metadata } from "next";
+import type { StaticImageData } from "next/image";
 import { connection } from "next/server";
 import { publicUrl } from "@/lib/env";
 import { isLegalSlug, LEGAL, legalPaths } from "@/lib/legal";
 import { LOCALES, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
+import previewBe from "@/images/preview-be.png";
+import previewEn from "@/images/preview-en.png";
+import previewRu from "@/images/preview-ru.png";
+
+/** Color of the browser interface around the page. */
+export const THEME_COLOR = "oklch(14.7% 0.004 49.25)";
+
+/** Preview pictures of the website by language. */
+const PREVIEWS: Record<Locale, StaticImageData> = {
+  en: previewEn,
+  be: previewBe,
+  ru: previewRu,
+};
 
 /** Title and description of a page. */
 interface PageTexts {
@@ -29,6 +44,7 @@ async function pageMetadata(
 ): Promise<Metadata> {
   await connection();
   const url = paths[locale];
+  const { src, width, height } = PREVIEWS[locale];
   return {
     metadataBase: publicUrl(),
     title,
@@ -37,7 +53,15 @@ async function pageMetadata(
       canonical: url,
       languages: { ...paths, "x-default": paths.en },
     },
-    openGraph: { type: "website", siteName: "Skarb", url, title, description },
+    openGraph: {
+      type: "website",
+      siteName: "Skarb",
+      url,
+      title,
+      description,
+      images: [{ url: src, width, height }],
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 

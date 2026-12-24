@@ -12,7 +12,7 @@ import {
   useRef,
 } from "react";
 import { errorText, type VaultMessages } from "@/lib/messages";
-import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
+import { ACTION_BUTTON, QUIET_BUTTON } from "@/lib/styles";
 
 /** Properties of the dialog. */
 interface DialogProps {
@@ -56,7 +56,7 @@ export function Dialog({
       ref={ref}
       onClose={onClose}
       aria-label={title}
-      className="m-auto w-full max-w-md rounded-2xl border border-line bg-surface p-6 text-foreground backdrop:bg-black/70"
+      className="m-auto w-[calc(100%-2rem)] max-w-dialog rounded-panel border border-line bg-surface p-6 text-sm text-foreground backdrop:bg-black/70"
     >
       <form
         className="flex flex-col gap-5"
@@ -72,21 +72,21 @@ export function Dialog({
           startTransition(() => submit(data));
         }}
       >
-        <h2 className="text-2xl">{title}</h2>
+        <h2 className="text-lg">{title}</h2>
         {children}
         {error && (
           <p role="alert" className="text-danger">
             {error}
           </p>
         )}
-        <div className="flex items-center gap-5">
-          <button type="submit" disabled={isPending} className={PRIMARY_BUTTON}>
+        <div className="flex items-center gap-3">
+          <button type="submit" disabled={isPending} className={ACTION_BUTTON}>
             {texts.save}
           </button>
           <button
             type="button"
             onClick={() => ref.current?.close()}
-            className={TEXT_BUTTON}
+            className={QUIET_BUTTON}
           >
             {texts.cancel}
           </button>

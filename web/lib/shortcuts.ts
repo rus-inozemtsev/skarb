@@ -7,13 +7,6 @@ import { useEffect, useEffectEvent } from "react";
 /** Actions of the page by the codes of the keys that run them together with Alt. */
 type Shortcuts = Partial<Record<string, () => void>>;
 
-/** Returns the names of the modifier keys on the platform of the user. */
-export function modifierNames(): { alt: string; control: string } {
-  return /Mac|iP/.test(navigator.platform)
-    ? { alt: "⌥", control: "⌘" }
-    : { alt: "Alt+", control: "Ctrl+" };
-}
-
 /**
  * Runs actions by key combinations with Alt.
  *
