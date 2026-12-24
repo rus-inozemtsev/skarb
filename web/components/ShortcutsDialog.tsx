@@ -50,7 +50,11 @@ export function ShortcutsDialog({ texts, onClose }: ShortcutsDialogProps) {
       className="ui-dialog ui-dialog-wide"
     >
       <h2 className="ui-dialog-title">{texts.keys}</h2>
-      <dl className="ui-keys">
+      <dl
+        tabIndex={0}
+        autoFocus
+        className="ui-keys -mx-2 max-h-[calc(100dvh-13rem)] overflow-y-auto rounded-control px-2 py-1 outline-none focus-visible:ring-3 focus-visible:ring-foreground/30"
+      >
         {rows.map(([shortcuts, action]) => (
           <div key={action}>
             <dt>
@@ -66,7 +70,7 @@ export function ShortcutsDialog({ texts, onClose }: ShortcutsDialogProps) {
       </dl>
       <form method="dialog" className="ui-dialog-buttons">
         <button type="submit" className={ACTION_BUTTON}>
-          {texts.close}
+          {texts.done}
         </button>
       </form>
     </dialog>

@@ -15,11 +15,7 @@ export function UndoNotice({ texts, onUndo }: UndoNoticeProps) {
   return (
     <div role="status" data-undo className={NOTICE}>
       {texts.deleted}
-      <button
-        type="button"
-        onClick={onUndo}
-        className={`font-semibold text-foreground ${QUIET_BUTTON}`}
-      >
+      <button type="button" onClick={onUndo} className={QUIET_BUTTON}>
         {texts.undo}
         <kbd className={`pointer-coarse:hidden ${KEY}`}>
           {describeKeys("⌘Z")}
