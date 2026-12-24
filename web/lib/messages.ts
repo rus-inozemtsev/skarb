@@ -89,6 +89,7 @@ export interface Messages {
   start: string;
   openVault: string;
   signIn: string;
+  docs: string;
   download: string;
   notFound: { title: string; text: string; home: string };
   cookies: { title: string; text: string; more: string; close: string };
@@ -150,6 +151,7 @@ export const messages: Record<Locale, Messages> = {
     openVault: "Адкрыць мае паролі",
     start: "Пачаць",
     signIn: "Увайсці",
+    docs: "Дакументацыя",
     download: "Спампаваць для Mac",
     notFound: {
       title: "Старонка не знойдзена",
@@ -298,6 +300,7 @@ export const messages: Record<Locale, Messages> = {
     openVault: "Открыть мои пароли",
     start: "Начать",
     signIn: "Войти",
+    docs: "Документация",
     download: "Скачать для Mac",
     notFound: {
       title: "Страница не найдена",
@@ -445,6 +448,7 @@ export const messages: Record<Locale, Messages> = {
     openVault: "Open my passwords",
     start: "Get started",
     signIn: "Sign in",
+    docs: "Docs",
     download: "Download for Mac",
     notFound: {
       title: "Page not found",

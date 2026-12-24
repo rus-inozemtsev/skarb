@@ -2,6 +2,7 @@ import { AccountMenu } from "@/components/AccountMenu";
 import { Brand } from "@/components/Brand";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { accountUrl, authPageUrl } from "@/lib/env";
+import { DOCS_URLS } from "@/lib/links";
 import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { findAccount } from "@/lib/session";
@@ -21,7 +22,7 @@ interface SiteHeaderProps {
  * - shows the languages and the link to the sign-in to other visitors
  */
 export async function SiteHeader({ locale, paths }: SiteHeaderProps) {
-  const { languages, signIn } = messages[locale];
+  const { docs, languages, signIn } = messages[locale];
   const account = await findAccount();
   return (
     <header className="flex h-10 items-center gap-3 text-base sm:gap-6">
@@ -37,6 +38,12 @@ export async function SiteHeader({ locale, paths }: SiteHeaderProps) {
         />
       ) : (
         <>
+          <a
+            href={DOCS_URLS[locale]}
+            className={`max-sm:hidden ${TEXT_BUTTON}`}
+          >
+            {docs}
+          </a>
           <LanguageSwitcher current={locale} label={languages} paths={paths} />
           <a href={authPageUrl(locale, "/sign-in")} className={TEXT_BUTTON}>
             {signIn}

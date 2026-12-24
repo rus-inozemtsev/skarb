@@ -10,7 +10,7 @@ import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { send } from "@/lib/api";
-import { DOWNLOAD_URL } from "@/lib/links";
+import { DOCS_URLS, DOWNLOAD_URL } from "@/lib/links";
 import { ABOUT_PATHS, LOCALES, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { QUIET_BUTTON } from "@/lib/styles";
@@ -42,7 +42,7 @@ export function AccountMenu({
   onChangePassword,
   onSignOut,
 }: AccountMenuProps) {
-  const { download, languages, vault: texts } = messages[locale];
+  const { docs, download, languages, vault: texts } = messages[locale];
   const name = account.name?.trim() || account.email || texts.account;
   const ref = useRef<HTMLDetailsElement>(null);
 
@@ -101,6 +101,9 @@ export function AccountMenu({
         )}
         <a href={DOWNLOAD_URL} className={ITEM}>
           {download}
+        </a>
+        <a href={DOCS_URLS[locale]} className={ITEM}>
+          {docs}
         </a>
         <Link href={ABOUT_PATHS[locale]} className={ITEM}>
           {texts.about}
