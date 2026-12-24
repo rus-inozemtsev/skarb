@@ -4,25 +4,15 @@
  * @see https://nextjs.org/docs/app/getting-started/images#local-images
  */
 import type { Metadata, Viewport } from "next";
-import type { StaticImageData } from "next/image";
 import { connection } from "next/server";
 import { publicUrl } from "@/lib/env";
 import { isLegalSlug, LEGAL, legalPaths } from "@/lib/legal";
 import { LOCALES, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import previewBe from "@/images/preview-be.png";
-import previewEn from "@/images/preview-en.png";
-import previewRu from "@/images/preview-ru.png";
+import preview from "@/images/preview.png";
 
 /** Color of the browser interface around the page. */
 export const THEME_COLOR = "#0c0a09";
-
-/** Preview pictures of the website by language. */
-const PREVIEWS: Record<Locale, StaticImageData> = {
-  en: previewEn,
-  be: previewBe,
-  ru: previewRu,
-};
 
 /** Title and description of a page. */
 interface PageTexts {
@@ -44,7 +34,7 @@ async function pageMetadata(
 ): Promise<Metadata> {
   await connection();
   const url = paths[locale];
-  const { src, width, height } = PREVIEWS[locale];
+  const { src, width, height } = preview;
   return {
     metadataBase: publicUrl(),
     title,
@@ -59,7 +49,7 @@ async function pageMetadata(
       url,
       title,
       description,
-      images: [{ url: src, width, height }],
+      images: [{ url: src, width, height, alt: "Skarb by Plotno" }],
     },
     twitter: { card: "summary_large_image" },
   };
