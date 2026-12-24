@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { decryptEntry, encryptEntry } from "@/lib/crypto";
 import { attachFile, decryptFiles } from "@/lib/files";
-import { rememberDeletion } from "@/lib/own-deletions";
+import { forgetDeletion, rememberDeletion } from "@/lib/own-deletions";
 import { CONFLICT_MARK } from "@/lib/reconcile";
 import { restoreEntry, restoreFile } from "@/lib/restore";
 import type { AttachedFile, Entry, Item, LocalItem, Store } from "@/lib/types";
@@ -134,6 +134,7 @@ async function restore(
   id: string,
 ): Promise<void> {
   await changeStore(async (store) => action(store, id, await listContents()));
+  forgetDeletion(id);
 }
 
 /**

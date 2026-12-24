@@ -8,6 +8,11 @@ export function rememberDeletion(id: string) {
   ids.add(id);
 }
 
+/** Forgets a deletion that the user has undone. */
+export function forgetDeletion(id: string) {
+  ids.delete(id);
+}
+
 /** Selects the delayed deletions of this tab. Other tabs can still undo their own ones. */
 export function ownDeletions({
   deleted,
