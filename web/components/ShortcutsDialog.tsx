@@ -36,9 +36,9 @@ export function ShortcutsDialog({ texts, onClose }: ShortcutsDialogProps) {
     [["⇧↩"], texts.copyLogin],
     [["⌥G", "⌥1", "⌥2", "⌥3"], texts.generate],
     [["⌥V"], texts.show],
+    [["⌥L"], texts.lock],
     [["↑", "↓"], texts.select],
     [["Esc"], texts.closeOrClear],
-    [["⌥L"], texts.lock],
     [["⌘/", "?"], texts.keys],
   ];
 

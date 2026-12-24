@@ -19,17 +19,17 @@ export function Brand({ locale }: { locale: Locale }) {
       <Link
         href={LOCALES[locale]}
         prefetch={false}
-        className="inline-flex items-center gap-2.5 text-xl font-semibold tracking-tight"
+        className="inline-flex items-center gap-2.5 rounded-sm text-xl font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-foreground/30"
       >
         <Pot className="size-8 text-brand-stitch" />
         Skarb
       </Link>
       <a
         href={STUDIO_URLS[locale]}
-        className="group -mx-3 -mt-2 -mb-3.5 px-3 py-4 text-xs leading-none text-muted hover:text-foreground"
+        className="group -mx-3 -mt-2 -mb-3.5 px-3 py-4 text-xs leading-none text-muted outline-none hover:text-foreground max-xs:hidden"
       >
         by{" "}
-        <span className="border-b border-foreground/25 group-hover:border-brand-text">
+        <span className="border-b border-foreground/25 group-hover:border-brand-text group-focus-visible:ring-3 group-focus-visible:ring-foreground/30">
           plotno
         </span>
       </a>

@@ -60,7 +60,7 @@ export function EntryRow({
               target="_blank"
               rel="noopener noreferrer"
               title={texts.open}
-              className="hover:underline"
+              className="rounded-sm outline-none hover:underline focus-visible:ring-3 focus-visible:ring-foreground/30 focus-visible:ring-inset"
             >
               {item.name}
             </a>

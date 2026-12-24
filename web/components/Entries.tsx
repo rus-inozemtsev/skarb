@@ -241,9 +241,17 @@ export function Entries({ store, vaultKey }: EntriesProps) {
           ))}
         </ul>
       ) : (
-        <p className="text-muted">
-          {isLoading ? texts.working : query ? texts.notFound : texts.empty}
-        </p>
+        <div className="flex flex-col items-start gap-4">
+          <p className="text-muted">
+            {isLoading ? texts.working : query ? texts.notFound : texts.empty}
+          </p>
+          {!isLoading && !query && (
+            <button type="button" onClick={add} className={ACTION_BUTTON}>
+              {texts.add}
+              <kbd className={`pointer-coarse:hidden ${KEY}`}>N</kbd>
+            </button>
+          )}
+        </div>
       )}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <button

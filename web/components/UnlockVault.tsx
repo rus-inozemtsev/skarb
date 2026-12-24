@@ -75,7 +75,9 @@ export function UnlockVault() {
         </button>
       </form>
       <details className="text-muted">
-        <summary className="cursor-pointer">{texts.forgot}</summary>
+        <summary className="cursor-pointer rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-foreground/30">
+          {texts.forgot}
+        </summary>
         <p className="my-3">{texts.forgotText}</p>
         <button
           type="button"

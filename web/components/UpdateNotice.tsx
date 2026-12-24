@@ -9,7 +9,11 @@ import {
 } from "@/lib/service-worker";
 import { NOTICE, QUIET_BUTTON } from "@/lib/styles";
 
-/** Runs the service worker and shows a button when its new version is ready. */
+/**
+ * Runs the service worker and shows a button when its new version is ready.
+ *
+ * - stays hidden while the message about a deletion is visible
+ */
 export function UpdateNotice() {
   const { locale, texts } = useVault();
   const [worker, setWorker] = useState<ServiceWorker | null>(null);
@@ -21,7 +25,10 @@ export function UpdateNotice() {
 
   return (
     worker && (
-      <div role="status" className={NOTICE}>
+      <div
+        role="status"
+        className={`[:root:has([data-undo])_&]:hidden ${NOTICE}`}
+      >
         {texts.newVersion}
         <button
           type="button"

@@ -202,12 +202,12 @@ export const messages: Record<Locale, Messages> = {
         "У гэтым браўзеры яшчэ няма копіі вашага сховішча. Падключыцеся да інтэрнэту і паспрабуйце зноў.",
       offline: "Няма сувязі. Для гэтага патрэбны інтэрнэт.",
       offlineTitle: "Няма сувязі",
-      retry: "Паспрабаваць зноў",
+      retry: "Паспрабаваць яшчэ раз",
       savedHere:
         "Няма сувязі. Змены застаюцца ў гэтым браўзеры зашыфраванымі і будуць адпраўлены пазней.",
       signInAgain: "Увайдзіце, каб сінхранізаваць",
       syncing: "Сінхранізуем…",
-      syncNow: "Сінхранізаваць",
+      syncNow: "Сінхранізаваць зараз",
       synced: "Сінхранізавана:",
       unsent:
         "Некаторыя змены не трапілі ў ваш акаўнт. Калі выйсці зараз, яны знікнуць.",
@@ -234,7 +234,7 @@ export const messages: Record<Locale, Messages> = {
       storageFull:
         "Месца скончылася: усе файлы разам могуць займаць да 200 МБ.",
       account: "Акаўнт",
-      add: "Дадаць",
+      add: "Стварыць",
       addEntry: "Новы запіс",
       address: "Адрас сайта",
       all: "Паролі",
@@ -256,7 +256,7 @@ export const messages: Record<Locale, Messages> = {
       deleteVaultConfirm:
         "Выдаліць усе паролі назаўсёды? Вярнуць іх будзе нельга.",
       edit: "Змяніць",
-      empty: "Тут пакуль пуста.",
+      empty: "Тут будуць вашы паролі.",
       failed: "Не атрымалася. Паспрабуйце яшчэ раз.",
       forgot: "Забылі майстар-пароль?",
       forgotText:
@@ -383,12 +383,12 @@ export const messages: Record<Locale, Messages> = {
         "В этом браузере ещё нет копии вашего хранилища. Подключитесь к интернету и попробуйте снова.",
       offline: "Нет связи. Для этого нужен интернет.",
       offlineTitle: "Нет связи",
-      retry: "Попробовать снова",
+      retry: "Попробовать ещё раз",
       savedHere:
         "Нет связи. Изменения остаются в этом браузере зашифрованными и отправятся позже.",
       signInAgain: "Войдите, чтобы синхронизировать",
       syncing: "Синхронизируем…",
-      syncNow: "Синхронизировать",
+      syncNow: "Синхронизировать сейчас",
       synced: "Синхронизировано:",
       unsent:
         "Некоторые изменения не попали в ваш аккаунт. Если выйти сейчас, они пропадут.",
@@ -415,7 +415,7 @@ export const messages: Record<Locale, Messages> = {
       storageFull:
         "Место закончилось: все файлы вместе могут занимать до 200 МБ.",
       account: "Аккаунт",
-      add: "Добавить",
+      add: "Создать",
       addEntry: "Новая запись",
       address: "Адрес сайта",
       all: "Пароли",
@@ -437,7 +437,7 @@ export const messages: Record<Locale, Messages> = {
       deleteVaultConfirm:
         "Удалить все пароли навсегда? Вернуть их будет нельзя.",
       edit: "Изменить",
-      empty: "Здесь пока пусто.",
+      empty: "Здесь будут ваши пароли.",
       failed: "Не получилось. Попробуйте ещё раз.",
       forgot: "Забыли мастер-пароль?",
       forgotText:
@@ -596,7 +596,7 @@ export const messages: Record<Locale, Messages> = {
       storageFull:
         "There is no space left: all files together can take up to 200 MB.",
       account: "Account",
-      add: "Add",
+      add: "Create",
       addEntry: "New entry",
       address: "Website address",
       all: "Passwords",
@@ -617,7 +617,7 @@ export const messages: Record<Locale, Messages> = {
       deleteVault: "Delete everything and start again",
       deleteVaultConfirm: "Delete all passwords forever? You cannot undo this.",
       edit: "Edit",
-      empty: "Nothing here yet.",
+      empty: "Your passwords will be here.",
       failed: "Something went wrong. Please try again.",
       forgot: "Forgot the master password?",
       forgotText:

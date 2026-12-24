@@ -13,7 +13,7 @@ interface UndoNoticeProps {
 /** Message at the bottom of the window with a button that returns the deleted entry or file. */
 export function UndoNotice({ texts, onUndo }: UndoNoticeProps) {
   return (
-    <div role="status" className={NOTICE}>
+    <div role="status" data-undo className={NOTICE}>
       {texts.deleted}
       <button
         type="button"
