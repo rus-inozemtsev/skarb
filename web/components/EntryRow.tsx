@@ -1,6 +1,6 @@
 import { IconButton } from "@/components/IconButton";
 import type { VaultMessages } from "@/lib/messages";
-import { DROP_TARGET, QUIET_BUTTON } from "@/lib/styles";
+import { QUIET_BUTTON, ROW } from "@/lib/styles";
 import type { Item } from "@/lib/types";
 
 /** Schemes of the addresses that can be opened. */
@@ -49,7 +49,7 @@ export function EntryRow({
           row?.scrollIntoView({ block: "nearest" });
         }
       }}
-      className={`-mx-3 flex items-center gap-x-1 border-b border-line px-3 py-2.5 max-sm:flex-wrap max-sm:gap-x-0 ${isSelected ? "pointer-fine:bg-hover" : ""} ${isTarget ? DROP_TARGET : ""}`}
+      className={`${ROW} ${isSelected ? "pointer-fine:before:bg-hover" : ""} ${isTarget ? "before:outline-2 before:-outline-offset-2 before:outline-foreground before:outline-dashed" : ""}`}
       data-drop-entry={item.id}
     >
       <div className="mr-auto min-w-0 max-sm:w-full">

@@ -59,6 +59,11 @@ interface VaultProviderProps {
   children: ReactNode;
 }
 
+/** Asks the browser not to delete the copy of the vault when the disk is full. */
+function keepData() {
+  navigator.storage?.persist?.().catch(() => false);
+}
+
 /** Returns the state of the vault. */
 export function useVault(): VaultContext {
   const context = use(Context);
@@ -124,10 +129,11 @@ export function VaultProvider({
 
   const open = (vault: Vault, next: CryptoKey) => {
     setOpened({ key: next, wrappedKeys: [vault.wrappedKey] });
-    navigator.storage?.persist?.().catch(() => false);
+    keepData();
   };
 
   const replace = async (vault: Vault, next: CryptoKey) => {
+    keepData();
     const previous = opened?.wrappedKeys ?? [];
     setOpened({ key: next, wrappedKeys: [...previous, vault.wrappedKey] });
     if (account) {

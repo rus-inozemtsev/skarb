@@ -10,6 +10,10 @@ export const BRAND_BUTTON =
 export const TEXT_BUTTON =
   "border-b border-foreground/25 text-base outline-none hover:border-brand-text focus-visible:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30";
 
+/** Styles of an entry in the list. The lines have the width of the search, and the background is wider. */
+export const ROW =
+  "relative isolate flex items-center gap-x-1 border-b border-line py-2.5 before:absolute before:-inset-x-3 before:inset-y-0 before:-z-10 max-sm:flex-wrap max-sm:gap-x-0";
+
 /** Styles of a link in the header and in the messages of the vault. */
 export const TEXT_LINK =
   "border-b border-foreground/25 outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-foreground/30";

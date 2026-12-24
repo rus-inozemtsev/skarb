@@ -8,7 +8,7 @@ import { type ReactNode, useEffect, useRef } from "react";
 import { useVault } from "@/components/VaultProvider";
 import { QUIET_BUTTON } from "@/lib/styles";
 
-/** Name of the signed-in user that opens a menu. */
+/** Name of the signed-in user that opens a menu. It is hidden while the user is unknown. */
 export function AccountMenu({ children }: { children: ReactNode }) {
   const { texts, account } = useVault();
   const name = account?.name?.trim() || account?.email || texts.account;
@@ -33,6 +33,9 @@ export function AccountMenu({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  if (!account) {
+    return null;
+  }
   return (
     <details ref={ref} className="relative text-sm">
       <summary
