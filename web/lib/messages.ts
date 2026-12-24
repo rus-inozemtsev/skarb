@@ -122,7 +122,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "code",
         title: "Адкрыты код",
-        text: "Код праграмы і сервера апублікаваны на GitHub па ліцэнзіі PolyForm Strict 1.0.0. Вы можаце праверыць, як усё шыфруецца.",
+        text: "Код праграмы і сервера апублікаваны на GitHub па ліцэнзіі PolyForm Strict 1.0.0 з дадатковымі дазволамі. Вы можаце праверыць, як усё шыфруецца.",
       },
       {
         illustration: "keyboard",
@@ -301,7 +301,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "code",
         title: "Открытый код",
-        text: "Код приложения и сервера опубликован на GitHub по лицензии PolyForm Strict 1.0.0. Вы можете проверить, как всё шифруется.",
+        text: "Код приложения и сервера опубликован на GitHub по лицензии PolyForm Strict 1.0.0 с дополнительными разрешениями. Вы можете проверить, как всё шифруется.",
       },
       {
         illustration: "keyboard",
@@ -478,7 +478,7 @@ export const messages: Record<Locale, Messages> = {
       {
         illustration: "code",
         title: "Open source",
-        text: "The code of the app and of the server is on GitHub under the PolyForm Strict 1.0.0 license. You can check how everything is encrypted.",
+        text: "The code of the app and of the server is on GitHub under the PolyForm Strict 1.0.0 license with additional permissions. You can check how everything is encrypted.",
       },
       {
         illustration: "keyboard",

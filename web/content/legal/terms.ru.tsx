@@ -16,6 +16,10 @@ export function TermsRu() {
         открыт по{" "}
         <a href="https://polyformproject.org/licenses/strict/1.0.0">
           лицензии PolyForm Strict 1.0.0
+        </a>{" "}
+        с{" "}
+        <a href="https://github.com/rus-inozemtsev/skarb/blob/main/ADDITIONAL-PERMISSIONS.md">
+          дополнительными разрешениями
         </a>
         .
       </p>

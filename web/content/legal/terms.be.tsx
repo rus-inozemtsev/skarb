@@ -16,6 +16,10 @@ export function TermsBe() {
         адкрыты паводле{" "}
         <a href="https://polyformproject.org/licenses/strict/1.0.0">
           ліцэнзіі PolyForm Strict 1.0.0
+        </a>{" "}
+        з{" "}
+        <a href="https://github.com/rus-inozemtsev/skarb/blob/main/ADDITIONAL-PERMISSIONS.md">
+          дадатковымі дазволамі
         </a>
         .
       </p>
