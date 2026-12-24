@@ -4,6 +4,8 @@
 @import "tailwindcss";
 @import "./plotno.css";
 
+/** Pages without the bar with the main actions at the bottom. */
+@custom-variant website (&:where(:root:not(:has([data-bottom-bar])) *));
 @custom-variant signed-in (&:where([data-signed-in] *));
 
 @theme {

@@ -70,8 +70,10 @@ interface CookieNoticeProps {
 }
 
 /**
- * Message about cookies over the page.
+ * Message about cookies.
  *
+ * - stands at the end of a page on a narrow screen
+ * - lies over the page on a wide screen and above the bar of the open vault
  * - appears in the browser if the visitor has not closed it earlier
  * - shows the text with a link to the privacy policy and the close button
  */
@@ -89,7 +91,7 @@ export function CookieNotice({ texts, privacyPath }: CookieNoticeProps) {
     <aside
       ref={trackSpace}
       aria-label={texts.title}
-      className="fixed inset-x-4 bottom-[calc(1rem+var(--bottom-bar))] z-30 flex flex-col items-start gap-3 rounded-panel border border-line bg-surface p-4 text-base shadow-lg sm:left-auto sm:max-w-sm"
+      className="fixed inset-x-4 bottom-[calc(1rem+var(--bottom-bar))] z-30 flex flex-col items-start gap-3 rounded-panel border border-line bg-background p-4 text-base shadow-lg sm:left-auto sm:max-w-sm max-sm:website:static max-sm:website:mx-4 max-sm:website:mb-4 max-sm:website:shadow-none"
     >
       <p className="leading-snug">
         {texts.text}{" "}

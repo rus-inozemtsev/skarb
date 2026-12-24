@@ -28,7 +28,7 @@ export const BAR_BUTTON =
 
 /** Styles of a message at the bottom of the window. It stays above the bar and the message about cookies. */
 export const NOTICE =
-  "fixed bottom-[calc(1rem+var(--bottom-bar)+var(--cookie-notice-space,0px))] left-1/2 z-40 flex w-max max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-2 rounded-panel border border-line bg-surface py-1.5 pr-1.5 pl-4 text-sm shadow-lg lg:bottom-4";
+  "fixed bottom-[calc(1rem+var(--bottom-bar)+var(--cookie-notice-space,0px))] left-1/2 z-40 flex w-max max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-2 rounded-panel border border-line bg-surface py-1.5 pr-1.5 pl-4 text-sm shadow-lg max-sm:website:bottom-4 lg:bottom-4";
 
 /** Styles of a window with a form. It covers the whole screen of a phone. */
 export const DIALOG =
