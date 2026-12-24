@@ -6,6 +6,7 @@
 
 import { type ReactNode, useEffect, useRef } from "react";
 import { useVault } from "@/components/VaultProvider";
+import { initials } from "@/lib/initials";
 import { QUIET_BUTTON } from "@/lib/styles";
 
 /** Name of the signed-in user that opens a menu. It is hidden while the user is unknown. */
@@ -40,17 +41,15 @@ export function AccountMenu({ children }: { children: ReactNode }) {
     <details ref={ref} className="relative text-sm">
       <summary
         tabIndex={0}
-        className={`max-w-56 cursor-pointer list-none [&::-webkit-details-marker]:hidden ${QUIET_BUTTON}`}
+        title={name}
+        className={`max-w-56 list-none px-1 max-sm:-mr-1 [&::-webkit-details-marker]:hidden ${QUIET_BUTTON}`}
       >
-        <span
-          aria-hidden="true"
-          className="grid size-6 shrink-0 place-items-center rounded-full bg-foreground text-xs font-semibold text-background uppercase"
-        >
-          {name[0]}
+        <span aria-hidden="true" className="ui-avatar ui-avatar-own">
+          {initials(account?.name, account?.email)}
         </span>
         <span className="truncate max-sm:sr-only">{name}</span>
       </summary>
-      <div className="absolute right-0 z-20 mt-1 w-max min-w-48 rounded-panel border border-line bg-surface p-1.5 shadow-lg">
+      <div className="ui-menu absolute right-0 z-20 mt-1 w-max min-w-48">
         {children}
       </div>
     </details>

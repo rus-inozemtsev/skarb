@@ -66,17 +66,15 @@ export function InstallItem() {
       <button type="button" onClick={install} className={MENU_ITEM}>
         {texts.install}
       </button>
-      <dialog
-        ref={tip}
-        aria-label={texts.install}
-        className="m-auto w-[calc(100%-2rem)] max-w-dialog rounded-panel border border-line bg-surface p-6 text-sm text-foreground backdrop:bg-black/70"
-      >
-        <form method="dialog" className="flex flex-col items-start gap-4">
-          <h2 className="text-lg">{texts.install}</h2>
+      <dialog ref={tip} aria-label={texts.install} className="ui-dialog">
+        <form method="dialog">
+          <h2 className="ui-dialog-title">{texts.install}</h2>
           <p>{way === "ios" ? texts.installIos : texts.installSafari}</p>
-          <button type="submit" className={ACTION_BUTTON}>
-            {texts.close}
-          </button>
+          <div className="ui-dialog-buttons">
+            <button type="submit" className={ACTION_BUTTON}>
+              {texts.close}
+            </button>
+          </div>
         </form>
       </dialog>
     </>

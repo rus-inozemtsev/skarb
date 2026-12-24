@@ -57,17 +57,17 @@ export function CreateVault() {
         onChange={setRepeated}
       />
       <HintField texts={texts} value={hint} onChange={setHint} />
-      <label className="flex items-baseline gap-3">
+      <label className="flex items-start gap-2">
         <input
           type="checkbox"
           tabIndex={0}
           required
-          className="accent-foreground"
+          className="ui-checkbox translate-y-0.5"
         />
         <span>{texts.understand}</span>
       </label>
       {error && (
-        <p role="alert" className="text-danger">
+        <p role="alert" className="ui-error">
           {error}
         </p>
       )}

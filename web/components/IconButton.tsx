@@ -28,7 +28,7 @@ export function IconButton({
       onClick={onClick}
       title={`${label} ${describeKeys(keys)}`}
       aria-label={count > 0 ? `${label} ${count}` : label}
-      className={QUIET_BUTTON}
+      className={`${QUIET_BUTTON} ${count > 0 ? "" : "ui-button-icon"}`}
     >
       <Icon name={icon} />
       {count > 0 && <span className="-ml-1 tabular-nums">{count}</span>}

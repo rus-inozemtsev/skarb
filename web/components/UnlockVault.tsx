@@ -54,7 +54,7 @@ export function UnlockVault() {
               <button
                 type="button"
                 onClick={() => setIsHintVisible(true)}
-                className={`-ml-2.5 ${QUIET_BUTTON}`}
+                className={`-ml-3 ${QUIET_BUTTON}`}
               >
                 {texts.showHint}
               </button>
@@ -62,7 +62,7 @@ export function UnlockVault() {
           </p>
         )}
         {error && (
-          <p role="alert" className="text-danger">
+          <p role="alert" className="ui-error">
             {error}
           </p>
         )}

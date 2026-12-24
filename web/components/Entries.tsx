@@ -210,7 +210,7 @@ export function Entries({ store, vaultKey }: EntriesProps) {
         </button>
       </div>
       {damaged > 0 && (
-        <p role="alert" className="text-danger">
+        <p role="alert" className="ui-error">
           {texts.unreadable} {damaged}
         </p>
       )}
@@ -249,7 +249,7 @@ export function Entries({ store, vaultKey }: EntriesProps) {
         <button
           type="button"
           onClick={openHelp}
-          className={`-ml-2.5 pointer-coarse:hidden ${QUIET_BUTTON}`}
+          className={`-ml-3 pointer-coarse:hidden ${QUIET_BUTTON}`}
         >
           {texts.keys}
           <kbd className={KEY}>{describeKeys("⌘/")}</kbd>

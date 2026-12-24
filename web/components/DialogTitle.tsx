@@ -19,16 +19,16 @@ export function DialogTitle({
   children,
 }: DialogTitleProps) {
   return (
-    <div className="mb-1 flex items-center gap-1">
+    <div className="mb-6 flex items-center gap-1">
       <button
         type="button"
         aria-label={backLabel}
         onClick={onBack}
-        className={`-ml-2.5 md:hidden ${QUIET_BUTTON}`}
+        className={`-ml-3 ui-button-icon md:hidden ${QUIET_BUTTON}`}
       >
         <Icon name="back" />
       </button>
-      <h2 id={id} className="text-lg wrap-anywhere">
+      <h2 id={id} className="ui-dialog-title mb-0 wrap-anywhere">
         {children}
       </h2>
     </div>

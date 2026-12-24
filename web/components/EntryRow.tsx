@@ -74,7 +74,7 @@ export function EntryRow({
         <button
           type="button"
           onClick={onCopyPassword}
-          className={`max-sm:-ml-2.5 ${QUIET_BUTTON}`}
+          className={`max-sm:-ml-3 ${QUIET_BUTTON}`}
         >
           {texts.copyPassword}
         </button>

@@ -71,7 +71,7 @@ export function SignOutItem() {
           {texts.signOut}
         </button>
         {error && (
-          <p role="alert" className="max-w-48 px-3 py-1.5 text-danger">
+          <p role="alert" className="ui-error max-w-48 px-3 py-1.5">
             {error}
           </p>
         )}

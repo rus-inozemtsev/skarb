@@ -2,7 +2,7 @@
 
 import { Icon, type IconName } from "@/components/Icon";
 import { useVault } from "@/components/VaultProvider";
-import { BAR_BUTTON } from "@/lib/styles";
+import { ACTION_BUTTON, QUIET_BUTTON } from "@/lib/styles";
 
 /** Properties of the bar. */
 interface BottomBarProps {
@@ -27,7 +27,7 @@ export function BottomBar({ onSearch, onAdd }: BottomBarProps) {
           key={icon}
           type="button"
           onClick={action}
-          className={`text-muted ${BAR_BUTTON}`}
+          className={`h-touch ${QUIET_BUTTON}`}
         >
           <Icon name={icon} />
           {label}
@@ -36,7 +36,7 @@ export function BottomBar({ onSearch, onAdd }: BottomBarProps) {
       <button
         type="button"
         onClick={onAdd}
-        className={`ml-auto bg-foreground font-semibold text-background ${BAR_BUTTON}`}
+        className={`ml-auto h-touch ${ACTION_BUTTON}`}
       >
         <Icon name="plus" />
         {texts.add}

@@ -86,14 +86,14 @@ export function FilesDialog({
       data-drop-entry={item.id}
       className={`${DIALOG} ${isTarget ? DROP_TARGET : ""}`}
     >
+      <DialogTitle
+        id="files-title"
+        backLabel={texts.close}
+        onBack={() => dialog.current?.close()}
+      >
+        {texts.files}: {item.name}
+      </DialogTitle>
       <div className="flex flex-col gap-4">
-        <DialogTitle
-          id="files-title"
-          backLabel={texts.close}
-          onBack={() => dialog.current?.close()}
-        >
-          {texts.files}: {item.name}
-        </DialogTitle>
         {files.length > 0 ? (
           <ul className="border-t border-line">
             {files.map((file) => (
@@ -131,7 +131,7 @@ export function FilesDialog({
           {isPending && texts.working}
         </p>
         {(error ?? dropError) && (
-          <p role="alert" className="text-danger">
+          <p role="alert" className="ui-error">
             {error ?? dropError}
           </p>
         )}
@@ -146,25 +146,25 @@ export function FilesDialog({
             event.target.value = "";
           }}
         />
-        <div className="mt-2 flex items-center gap-3">
-          <button
-            ref={attachButton}
-            type="button"
-            autoFocus
-            aria-disabled={isPending}
-            onClick={() => !isPending && input.current?.click()}
-            className={ACTION_BUTTON}
-          >
-            {texts.attach}
-          </button>
-          <button
-            type="button"
-            onClick={() => dialog.current?.close()}
-            className={QUIET_BUTTON}
-          >
-            {texts.close}
-          </button>
-        </div>
+      </div>
+      <div className="ui-dialog-buttons">
+        <button
+          ref={attachButton}
+          type="button"
+          autoFocus
+          aria-disabled={isPending}
+          onClick={() => !isPending && input.current?.click()}
+          className={ACTION_BUTTON}
+        >
+          {texts.attach}
+        </button>
+        <button
+          type="button"
+          onClick={() => dialog.current?.close()}
+          className={QUIET_BUTTON}
+        >
+          {texts.close}
+        </button>
       </div>
       {undoNotice}
     </dialog>

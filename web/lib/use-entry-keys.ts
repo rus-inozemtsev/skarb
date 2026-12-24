@@ -59,6 +59,9 @@ export function useEntryKeys(keys: EntryKeys) {
     if (isBlocked || target?.closest("dialog, details")) {
       return undefined;
     }
+    if (event.ctrlKey && event.altKey && event.code === "KeyN") {
+      return keys.onAdd;
+    }
     if (isMain && !event.shiftKey) {
       const actions: Record<string, () => unknown> = {
         KeyK: keys.onFocusSearch,

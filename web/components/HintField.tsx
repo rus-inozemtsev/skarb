@@ -13,8 +13,8 @@ interface HintFieldProps {
 export function HintField({ texts, value, onChange }: HintFieldProps) {
   return (
     <div className="space-y-1.5">
-      <label className="block space-y-1.5">
-        <span className="block">{texts.hint}</span>
+      <label className="ui-label">
+        <span>{texts.hint}</span>
         <input
           autoComplete="off"
           aria-describedby="hint-warning"

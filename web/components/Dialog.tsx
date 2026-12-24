@@ -71,7 +71,6 @@ export function Dialog({
   return (
     <dialog ref={ref} onClose={onClose} aria-label={title} className={DIALOG}>
       <form
-        className="flex flex-col gap-4"
         onKeyDown={(event) => {
           if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
             event.preventDefault();
@@ -90,13 +89,15 @@ export function Dialog({
         >
           {title}
         </DialogTitle>
-        {children}
-        {error && (
-          <p role="alert" className="text-danger">
-            {error}
-          </p>
-        )}
-        <div className="mt-2 flex items-center gap-3">
+        <div className="flex flex-col gap-4">
+          {children}
+          {error && (
+            <p role="alert" className="ui-error">
+              {error}
+            </p>
+          )}
+        </div>
+        <div className="ui-dialog-buttons">
           <button
             type="submit"
             disabled={isPending}

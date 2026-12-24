@@ -64,6 +64,7 @@ export interface VaultMessages {
   close: string;
   deleted: string;
   keys: string;
+  closeOrClear: string;
   undo: string;
   download: string;
   files: string;
@@ -222,6 +223,7 @@ export const messages: Record<Locale, Messages> = {
       close: "Закрыць",
       deleted: "Выдалена",
       keys: "Клавішы",
+      closeOrClear: "Закрыць або ачысціць пошук",
       undo: "Вярнуць",
       download: "Спампаваць",
       files: "Файлы",
@@ -402,6 +404,7 @@ export const messages: Record<Locale, Messages> = {
       close: "Закрыть",
       deleted: "Удалено",
       keys: "Клавиши",
+      closeOrClear: "Закрыть или очистить поиск",
       undo: "Вернуть",
       download: "Скачать",
       files: "Файлы",
@@ -582,6 +585,7 @@ export const messages: Record<Locale, Messages> = {
       close: "Close",
       deleted: "Deleted",
       keys: "Keys",
+      closeOrClear: "Close or clear the search",
       undo: "Undo",
       download: "Download",
       files: "Files",

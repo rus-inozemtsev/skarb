@@ -26,17 +26,18 @@ export function ShortcutsDialog({ texts, onClose }: ShortcutsDialogProps) {
 
   const rows: [string[], string][] = [
     [["⌘K", "/"], texts.search],
-    [["↑", "↓"], texts.select],
-    [["↩"], texts.copyPassword],
-    [["⇧↩"], texts.copyLogin],
-    [["N", "⌥N"], texts.add],
+    [["N", "⌃⌥N"], texts.add],
     [["⌘E", "E"], texts.edit],
-    [["⌘O", "⌥F"], texts.files],
+    [["⌘↩"], texts.save],
     [["⌘⌫", "⌫"], texts.remove],
     [["⌘Z"], texts.undo],
-    [["⌘↩"], texts.save],
+    [["⌘O"], texts.files],
+    [["↩"], texts.copyPassword],
+    [["⇧↩"], texts.copyLogin],
     [["⌥G", "⌥1", "⌥2", "⌥3"], texts.generate],
     [["⌥V"], texts.show],
+    [["↑", "↓"], texts.select],
+    [["Esc"], texts.closeOrClear],
     [["⌥L"], texts.lock],
     [["⌘/", "?"], texts.keys],
   ];
@@ -46,13 +47,13 @@ export function ShortcutsDialog({ texts, onClose }: ShortcutsDialogProps) {
       ref={ref}
       onClose={onClose}
       aria-label={texts.keys}
-      className="m-auto w-[calc(100%-2rem)] max-w-dialog-wide rounded-panel border border-line bg-surface p-6 text-sm text-foreground backdrop:bg-black/70"
+      className="ui-dialog ui-dialog-wide"
     >
-      <h2 className="text-lg">{texts.keys}</h2>
-      <dl className="my-5 grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-2.5">
+      <h2 className="ui-dialog-title">{texts.keys}</h2>
+      <dl className="ui-keys">
         {rows.map(([shortcuts, action]) => (
-          <div key={action} className="contents">
-            <dt className="flex gap-1">
+          <div key={action}>
+            <dt>
               {shortcuts.map((shortcut) => (
                 <kbd key={shortcut} className={KEY}>
                   {describeKeys(shortcut)}
@@ -63,7 +64,7 @@ export function ShortcutsDialog({ texts, onClose }: ShortcutsDialogProps) {
           </div>
         ))}
       </dl>
-      <form method="dialog">
+      <form method="dialog" className="ui-dialog-buttons">
         <button type="submit" className={ACTION_BUTTON}>
           {texts.close}
         </button>

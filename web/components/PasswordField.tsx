@@ -21,8 +21,8 @@ export function PasswordField({
   isFocused,
 }: PasswordFieldProps) {
   return (
-    <label className="block space-y-1.5">
-      <span className="block">{label}</span>
+    <label className="ui-label">
+      <span>{label}</span>
       <input
         type="password"
         required

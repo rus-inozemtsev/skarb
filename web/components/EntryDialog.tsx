@@ -12,7 +12,12 @@ import {
 import type { VaultMessages } from "@/lib/messages";
 import { describeKeys } from "@/lib/keys";
 import { useShortcuts } from "@/lib/shortcuts";
-import { FIELD, QUIET_BUTTON, TEXT_AREA } from "@/lib/styles";
+import {
+  ACTION_BUTTON,
+  FIELD,
+  QUIET_BUTTON,
+  SECONDARY_BUTTON,
+} from "@/lib/styles";
 import type { Entry, Item } from "@/lib/types";
 
 /** Properties of the entry form. */
@@ -66,8 +71,8 @@ export function EntryDialog({
         })
       }
     >
-      <label className="block space-y-1.5">
-        <span className="block">{texts.name}</span>
+      <label className="ui-label">
+        <span>{texts.name}</span>
         <input
           name="name"
           required
@@ -78,8 +83,8 @@ export function EntryDialog({
           className={FIELD}
         />
       </label>
-      <label className="block space-y-1.5">
-        <span className="block">{texts.address}</span>
+      <label className="ui-label">
+        <span>{texts.address}</span>
         <input
           name="url"
           type="url"
@@ -90,8 +95,8 @@ export function EntryDialog({
           className={FIELD}
         />
       </label>
-      <label className="block space-y-1.5">
-        <span className="block">{texts.login}</span>
+      <label className="ui-label">
+        <span>{texts.login}</span>
         <input
           name="login"
           maxLength={500}
@@ -103,8 +108,8 @@ export function EntryDialog({
         />
       </label>
       <div className="space-y-1.5">
-        <label className="block space-y-1.5">
-          <span className="block">{texts.password}</span>
+        <label className="ui-label">
+          <span>{texts.password}</span>
           <input
             type={isVisible ? "text" : "password"}
             maxLength={1000}
@@ -116,7 +121,7 @@ export function EntryDialog({
             className={`${FIELD} ${isVisible ? "font-mono" : ""}`}
           />
         </label>
-        <div className="flex flex-wrap items-center gap-x-1 gap-y-2">
+        <div className="-ml-3 flex flex-wrap items-center gap-x-1 gap-y-2">
           <button
             type="button"
             onClick={() => setIsVisible(!isVisible)}
@@ -141,7 +146,7 @@ export function EntryDialog({
                 aria-pressed={option === length}
                 onClick={() => generate(option)}
                 title={describeKeys(`⌥${index + 1}`)}
-                className={`h-control min-w-10 rounded-control border px-2 outline-none focus-visible:ring-3 focus-visible:ring-foreground/30 pointer-coarse:h-touch ${option === length ? "border-foreground bg-foreground text-background" : "border-field hover:bg-hover"}`}
+                className={`min-w-10 px-2 ${option === length ? ACTION_BUTTON : SECONDARY_BUTTON}`}
               >
                 {option}
               </button>
@@ -149,15 +154,15 @@ export function EntryDialog({
           </div>
         </div>
       </div>
-      <label className="block space-y-1.5">
-        <span className="block">{texts.notes}</span>
+      <label className="ui-label">
+        <span>{texts.notes}</span>
         <textarea
           name="notes"
           rows={3}
           maxLength={5000}
           autoComplete="off"
           defaultValue={item?.notes}
-          className={TEXT_AREA}
+          className={FIELD}
         />
       </label>
     </Dialog>
