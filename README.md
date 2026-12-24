@@ -28,6 +28,8 @@ The user has a master password that is separate from the password of the account
 
 All encryptions use AES-256-GCM with a random 12-byte nonce. The stored value is `nonce || ciphertext || tag`, in Base64 except for the contents of files. The additional data is `skarb/v1/key` for the vault key, `skarb/v1/item/<id>` for an entry, `skarb/v1/file/<entry id>/<id>` for the contents of a file and `skarb/v1/file-info/<entry id>/<id>` for its name and size. So the server cannot pass off one entry or file as another, or move a file to another entry.
 
+The hint of the master password is optional and is **not** encrypted on the client, because it is needed before the vault opens. The clients reject a hint that contains a part of the password. The API returns it only to the signed-in user and stores it encrypted with AES-256-GCM with a key made from `HINT_SECRET`. A stolen database alone does not reveal it, but the owner of the server can read it.
+
 A change of the master password encrypts the same vault key again. The entries and the files stay as they are.
 
 The code is in [`web/lib/crypto.ts`](web/lib/crypto.ts). It uses the Web Crypto API and [hash-wasm](https://github.com/Daninet/hash-wasm) for Argon2id.
@@ -35,12 +37,14 @@ The code is in [`web/lib/crypto.ts`](web/lib/crypto.ts). It uses the Web Crypto 
 ### What the server knows
 
 - the identifier of the user, the salt and the encrypted vault key
+- the hint of the master password, if there is one
 - the number of entries, their approximate sizes and the time of their changes
 - for each file, its entry, the exact size and the time of the upload
 
 ### What the encryption does not protect from
 
 - **A forgotten master password.** Nobody can recover it. The user can only delete the vault and create a new one.
+- **A hint that gives the password away.** The owner of the server can read the hint.
 - **A weak master password.** The owner of a stolen database can try passwords, and Argon2id only makes each attempt expensive.
 - **Changed code of the website.** The owner of the server can send a page that steals the master password. The Mac app does not load code from the server.
 - **Loss of data.** The server can delete entries or return an earlier version of them.
@@ -60,9 +64,9 @@ Accounts belong to [plotno-auth](https://github.com/rus-inozemtsev/plotno-auth).
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `GET /api/me`              | Name and email of the user                                                                                                                                                                       |
 | `POST /api/sign-out`       | Ends the session on all sites of `*.plotno.by`                                                                                                                                                   |
-| `GET /api/vault`           | Encrypted key of the vault: `scheme`, `salt`, `wrappedKey`, or `null`                                                                                                                            |
+| `GET /api/vault`           | Encrypted key of the vault: `scheme`, `salt`, `wrappedKey`, `hint`, or `null`                                                                                                                            |
 | `POST /api/vault`          | Creates the vault. Answers 409 if it exists                                                                                                                                                      |
-| `PUT /api/vault`           | Replaces the encrypted key. Answers 409 if `previousKey` is not the current one                                                                                                                  |
+| `PUT /api/vault`           | Replaces the encrypted key and the hint. Answers 409 if `previousKey` is not the current one                                                                                                                  |
 | `DELETE /api/vault`        | Deletes the vault with all entries and files                                                                                                                                                     |
 | `GET /api/items`           | All encrypted entries: `id`, `data`, `revision`                                                                                                                                                  |
 | `PUT /api/items/:id`       | Creates an entry with `revision` 0, or replaces the given revision. Answers 409 if the revision differs                                                                                          |
@@ -78,20 +82,23 @@ A file never changes after the upload. Repeating the same upload is safe. The li
 
 Every main function is available without a mouse. In the vault the search field has the focus.
 
-| Key                      | Action                                       |
-| ------------------------ | -------------------------------------------- |
-| `↑` `↓`                  | Selects an entry                             |
-| `Enter`                  | Copies the password of the selected entry    |
-| `Shift+Enter`            | Copies its login                             |
-| `⌘Enter` or `Ctrl+Enter` | Edits it; in a form, saves the form          |
-| `⌥N` or `Alt+N`          | Adds an entry                                |
-| `⌥F` or `Alt+F`          | Opens the files of the selected entry        |
-| `⌥D` or `Alt+D`          | Deletes the selected entry after a question  |
-| `⌥G` or `Alt+G`          | Generates a password in the form of an entry |
-| `⌥V` or `Alt+V`          | Shows or hides the password in this form     |
-| `⌥L` or `Alt+L`          | Locks the vault                              |
-| `/`                      | Moves the focus to the search                |
-| `Esc`                    | Closes a form                                |
+| Key                                       | Action                                         |
+| ----------------------------------------- | ---------------------------------------------- |
+| `↑` `↓`                                   | Selects an entry                               |
+| `Enter`                                   | Copies the password of the selected entry      |
+| `Shift+Enter`                             | Copies its login                               |
+| `⌘Enter` or `Ctrl+Enter`                  | Edits it; in a form, saves the form            |
+| `⌥N` or `Alt+N`                           | Adds an entry                                  |
+| `⌥F` or `Alt+F`                           | Opens the files of the selected entry          |
+| `⌥D` or `Alt+D`                           | Deletes the selected entry after a question    |
+| `⌥G` or `Alt+G`                           | Generates a password in the form of an entry   |
+| `⌥1` `⌥2` `⌥3` or `Alt+1` `Alt+2` `Alt+3` | Generates a password of 8, 12 or 16 characters |
+| `⌥V` or `Alt+V`                           | Shows or hides the password in this form       |
+| `⌥L` or `Alt+L`                           | Locks the vault                                |
+| `/`                                       | Moves the focus to the search                  |
+| `Esc`                                     | Closes a form                                  |
+
+A generated password has lowercase and uppercase letters, digits and `_`, at least one of each. A double click selects it as a whole.
 
 ## Run locally
 

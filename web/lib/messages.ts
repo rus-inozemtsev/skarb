@@ -4,6 +4,13 @@ import type { Locale } from "@/lib/locales";
 
 /** Texts of the vault. */
 export interface VaultMessages {
+  about: string;
+  downloadApp: string;
+  hint: string;
+  hintLabel: string;
+  hintReveals: string;
+  hintWarning: string;
+  showHint: string;
   account: string;
   add: string;
   addEntry: string;
@@ -29,6 +36,7 @@ export interface VaultMessages {
   forgot: string;
   forgotText: string;
   generate: string;
+  length: string;
   hide: string;
   lock: string;
   login: string;
@@ -78,6 +86,7 @@ export interface Messages {
   ornament: string;
   features: { title: string; text: string }[];
   start: string;
+  openVault: string;
   signIn: string;
   download: string;
   home: string;
@@ -130,6 +139,7 @@ export const messages: Record<Locale, Messages> = {
         text: "Праграма для Mac сама знаходзіць новую версію і ўсталёўвае яе, калі вы пагодзіцеся.",
       },
     ],
+    openVault: "Адкрыць мае паролі",
     start: "Пачаць",
     signIn: "Увайсці",
     download: "Спампаваць для Mac",
@@ -142,6 +152,14 @@ export const messages: Record<Locale, Messages> = {
       close: "Зразумела",
     },
     vault: {
+      downloadApp: "Спампаваць для Mac",
+      hint: "Падказка, неабавязкова",
+      hintLabel: "Падказка",
+      hintWarning:
+        "Падказка не абаронена майстар-паролем: уладальнік сервера можа яе прачытаць. Напішыце намёк, зразумелы толькі вам, і ні ў якім разе не сам пароль.",
+      hintReveals: "У падказцы ёсць частка пароля. Прыдумайце іншую.",
+      showHint: "Паказаць падказку",
+      about: "Пра Skarb",
       attach: "Прымацаваць файлы",
       close: "Закрыць",
       deleteFile: "Выдаліць файл? Вярнуць яго будзе нельга.",
@@ -183,6 +201,7 @@ export const messages: Record<Locale, Messages> = {
       forgotText:
         "Аднавіць яго немагчыма: сервер яго не ведае. Можна толькі выдаліць усе запісы і стварыць новае сховішча.",
       generate: "Згенераваць",
+      length: "Даўжыня пароля",
       hide: "Схаваць",
       lock: "Заблакаваць",
       login: "Лагін",
@@ -257,6 +276,7 @@ export const messages: Record<Locale, Messages> = {
         text: "Приложение для Mac само находит новую версию и ставит её, когда вы согласитесь.",
       },
     ],
+    openVault: "Открыть мои пароли",
     start: "Начать",
     signIn: "Войти",
     download: "Скачать для Mac",
@@ -269,6 +289,14 @@ export const messages: Record<Locale, Messages> = {
       close: "Понятно",
     },
     vault: {
+      downloadApp: "Скачать для Mac",
+      hint: "Подсказка, необязательно",
+      hintLabel: "Подсказка",
+      hintWarning:
+        "Подсказка не защищена мастер-паролем: владелец сервера может её прочитать. Напишите намёк, понятный только вам, и ни в коем случае не сам пароль.",
+      hintReveals: "В подсказке есть часть пароля. Придумайте другую.",
+      showHint: "Показать подсказку",
+      about: "О Skarb",
       attach: "Приложить файлы",
       close: "Закрыть",
       deleteFile: "Удалить файл? Вернуть его будет нельзя.",
@@ -310,6 +338,7 @@ export const messages: Record<Locale, Messages> = {
       forgotText:
         "Восстановить его невозможно: сервер его не знает. Можно только удалить все записи и создать новое хранилище.",
       generate: "Сгенерировать",
+      length: "Длина пароля",
       hide: "Скрыть",
       lock: "Заблокировать",
       login: "Логин",
@@ -383,6 +412,7 @@ export const messages: Record<Locale, Messages> = {
         text: "The Mac app finds a new version by itself and installs it when you agree.",
       },
     ],
+    openVault: "Open my passwords",
     start: "Get started",
     signIn: "Sign in",
     download: "Download for Mac",
@@ -395,6 +425,15 @@ export const messages: Record<Locale, Messages> = {
       close: "Got it",
     },
     vault: {
+      downloadApp: "Download for Mac",
+      hint: "Hint, optional",
+      hintLabel: "Hint",
+      hintWarning:
+        "The hint is not protected by the master password: the owner of the server can read it. Write something that only you will understand, and never the password itself.",
+      hintReveals:
+        "The hint contains a part of the password. Choose another one.",
+      showHint: "Show hint",
+      about: "About Skarb",
       attach: "Attach files",
       close: "Close",
       deleteFile: "Delete this file? You cannot undo this.",
@@ -435,6 +474,7 @@ export const messages: Record<Locale, Messages> = {
       forgotText:
         "It cannot be recovered: the server does not know it. You can only delete all entries and create a new vault.",
       generate: "Generate",
+      length: "Password length",
       hide: "Hide",
       lock: "Lock",
       login: "Login",
@@ -477,6 +517,8 @@ export function errorText(texts: VaultMessages, error: unknown): string {
   switch (error instanceof ApiError ? error.code : "") {
     case "file_too_large":
       return texts.fileTooLarge;
+    case "hint_reveals":
+      return texts.hintReveals;
     case "not_a_file":
       return texts.folder;
     case "storage_full":

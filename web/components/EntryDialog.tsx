@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 import { Dialog } from "@/components/Dialog";
-import { generatePassword } from "@/lib/generator";
+import {
+  generatePassword,
+  type Length,
+  LENGTHS,
+  loadLength,
+  saveLength,
+} from "@/lib/generator";
 import type { VaultMessages } from "@/lib/messages";
 import { modifierNames, useShortcuts } from "@/lib/shortcuts";
 import { FIELD, TEXT_BUTTON } from "@/lib/styles";
@@ -27,12 +33,20 @@ export function EntryDialog({
   const [password, setPassword] = useState(item?.password ?? "");
   const [isVisible, setIsVisible] = useState(false);
 
-  const generate = () => {
-    setPassword(generatePassword());
+  const [length, setLength] = useState(loadLength);
+
+  /** Remembers the length and puts a new password of this length into the form. */
+  const generate = (next: Length) => {
+    setLength(next);
+    saveLength(next);
+    setPassword(generatePassword(next));
     setIsVisible(true);
   };
   useShortcuts({
-    KeyG: generate,
+    KeyG: () => generate(length),
+    Digit1: () => generate(LENGTHS[0]),
+    Digit2: () => generate(LENGTHS[1]),
+    Digit3: () => generate(LENGTHS[2]),
     KeyV: () => setIsVisible((current) => !current),
   });
   const { alt } = modifierNames();
@@ -102,7 +116,7 @@ export function EntryDialog({
             className={`${FIELD} ${isVisible ? "font-mono text-base" : ""}`}
           />
         </label>
-        <div className="flex gap-5">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <button
             type="button"
             onClick={() => setIsVisible(!isVisible)}
@@ -113,12 +127,26 @@ export function EntryDialog({
           </button>
           <button
             type="button"
-            onClick={generate}
+            onClick={() => generate(length)}
             title={`${alt}G`}
             className={TEXT_BUTTON}
           >
             {texts.generate}
           </button>
+          <div role="group" aria-label={texts.length} className="flex gap-1">
+            {LENGTHS.map((option, index) => (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={option === length}
+                onClick={() => generate(option)}
+                title={`${alt}${index + 1}`}
+                className={`min-w-10 rounded-lg border px-2 py-1 ${option === length ? "border-foreground bg-foreground text-background" : "border-field hover:bg-hover"}`}
+              >
+                {option}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
       <label className="block space-y-1.5">
