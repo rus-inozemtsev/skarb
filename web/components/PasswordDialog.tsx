@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { Dialog } from "@/components/Dialog";
+import { HintField } from "@/components/HintField";
 import { PasswordField } from "@/components/PasswordField";
-import { send } from "@/lib/api";
+import { ApiError, send } from "@/lib/api";
 import { changePassword } from "@/lib/crypto";
+import { revealsPassword } from "@/lib/hint";
 import type { VaultMessages } from "@/lib/messages";
 import { MIN_PASSWORD_LENGTH } from "@/lib/password-rules";
 import type { Vault } from "@/lib/types";
@@ -26,9 +28,13 @@ export function PasswordDialog({
 }: PasswordDialogProps) {
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
+  const [hint, setHint] = useState("");
 
   const save = async () => {
-    const changed = await changePassword(vault, current, next);
+    if (revealsPassword(hint, next)) {
+      throw new ApiError("hint_reveals");
+    }
+    const changed = await changePassword(vault, current, next, hint);
     await send("PUT", "/api/vault", {
       ...changed,
       previousKey: vault.wrappedKey,
@@ -54,6 +60,7 @@ export function PasswordDialog({
         onChange={setNext}
         minLength={MIN_PASSWORD_LENGTH}
       />
+      <HintField texts={texts} value={hint} onChange={setHint} />
       <label className="flex items-baseline gap-3">
         <input
           type="checkbox"

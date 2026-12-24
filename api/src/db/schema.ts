@@ -19,6 +19,8 @@ export const vaults = pgTable("vaults", {
   scheme: integer("scheme").notNull(),
   salt: text("salt").notNull(),
   wrappedKey: text("wrapped_key").notNull(),
+  /** Hint of the master password, encrypted with the secret of the service. */
+  hint: text("hint"),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),

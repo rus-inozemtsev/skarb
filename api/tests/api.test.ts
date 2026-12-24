@@ -4,6 +4,7 @@
  * @see https://github.com/panva/jose/blob/main/docs/jwt/sign/classes/SignJWT.md
  */
 import { afterAll, beforeAll, expect, test } from "bun:test";
+import { eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/bun-sql/migrator";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
 
@@ -40,9 +41,12 @@ const authServer = Bun.serve({
 process.env.AUTH_API_URL = authServer.url.href;
 process.env.AUTH_ISSUER = ISSUER;
 process.env.PUBLIC_URL = ORIGIN;
+process.env.HINT_SECRET = "test";
 
 const { app } = await import("../src/app");
 const { db } = await import("../src/db/client");
+const { vaults } = await import("../src/db/schema");
+const { decryptHint } = await import("../src/hint");
 const { createBucket, fileKey, getObject } = await import("../src/storage");
 
 /** Sends a request to the application on behalf of a user of the website. */
@@ -129,7 +133,10 @@ test("creates one vault and replaces its key only from the known state", async (
   const next = { ...vault("b"), previousKey: first.wrappedKey };
   expect((await call(user, "PUT", "/vault", next)).status).toBe(200);
   expect((await call(user, "PUT", "/vault", next)).status).toBe(409);
-  expect((await call(user, "GET", "/vault")).body.vault).toEqual(vault("b"));
+  expect((await call(user, "GET", "/vault")).body.vault).toEqual({
+    ...vault("b"),
+    hint: null,
+  });
 });
 
 test("accepts only encoded data of a vault that exists", async () => {
@@ -279,4 +286,24 @@ test("returns the user and passes on the cookies of the sign-out", async () => {
     origin: "https://other.test",
   });
   expect(foreign.status).toBe(401);
+});
+
+test("returns the hint of the master password only to its user and encrypts it in the database", async () => {
+  const user = `h${Date.now()}`;
+  const hint = "Першы кот";
+  await call(user, "POST", "/vault", { ...vault("a"), hint });
+  expect((await call(user, "GET", "/vault")).body.vault.hint).toBe(hint);
+  expect((await call(`${user}x`, "GET", "/vault")).body.vault).toBeNull();
+  const [row] = await db
+    .select({ hint: vaults.hint })
+    .from(vaults)
+    .where(eq(vaults.userId, user));
+  expect(row.hint).not.toContain(hint);
+  expect(await decryptHint(user, row.hint ?? "")).toBe(hint);
+  expect(await decryptHint("other", row.hint ?? "")).toBeNull();
+  const next = { ...vault("b"), previousKey: vault("a").wrappedKey };
+  await call(user, "PUT", "/vault", next);
+  expect((await call(user, "GET", "/vault")).body.vault.hint).toBeNull();
+  const long = { ...vault("a"), hint: "x".repeat(201) };
+  expect((await call(`${user}y`, "POST", "/vault", long)).status).toBe(422);
 });

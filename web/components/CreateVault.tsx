@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { HintField } from "@/components/HintField";
 import { PasswordField } from "@/components/PasswordField";
 import { send } from "@/lib/api";
 import { createVault } from "@/lib/crypto";
+import { revealsPassword } from "@/lib/hint";
 import type { VaultMessages } from "@/lib/messages";
 import { MIN_PASSWORD_LENGTH } from "@/lib/password-rules";
 import { PRIMARY_BUTTON } from "@/lib/styles";
@@ -20,11 +22,12 @@ interface CreateVaultProps {
 export function CreateVault({ texts, onCreate }: CreateVaultProps) {
   const [password, setPassword] = useState("");
   const [repeated, setRepeated] = useState("");
+  const [hint, setHint] = useState("");
   const { error, setError, isBusy, run } = useTask(texts);
 
   const create = () =>
     run(async () => {
-      const created = await createVault(password);
+      const created = await createVault(password, hint);
       await send("POST", "/api/vault", created.vault);
       onCreate(created);
     });
@@ -34,10 +37,12 @@ export function CreateVault({ texts, onCreate }: CreateVaultProps) {
       className="mx-auto flex max-w-md flex-col gap-5"
       onSubmit={(event) => {
         event.preventDefault();
-        if (password === repeated) {
-          void create();
-        } else {
+        if (password !== repeated) {
           setError(texts.mismatch);
+        } else if (revealsPassword(hint, password)) {
+          setError(texts.hintReveals);
+        } else {
+          void create();
         }
       }}
     >
@@ -55,6 +60,7 @@ export function CreateVault({ texts, onCreate }: CreateVaultProps) {
         value={repeated}
         onChange={setRepeated}
       />
+      <HintField texts={texts} value={hint} onChange={setHint} />
       <label className="flex items-baseline gap-3">
         <input
           type="checkbox"

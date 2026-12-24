@@ -25,6 +25,7 @@ export function UnlockVault({
   onDelete,
 }: UnlockVaultProps) {
   const [password, setPassword] = useState("");
+  const [isHintVisible, setIsHintVisible] = useState(false);
   const { error, isBusy, run } = useTask(texts);
 
   const deleteVault = () => {
@@ -52,6 +53,21 @@ export function UnlockVault({
           onChange={setPassword}
           isFocused
         />
+        {vault.hint && (
+          <p className="wrap-anywhere">
+            {isHintVisible ? (
+              `${texts.hintLabel}: ${vault.hint}`
+            ) : (
+              <button
+                type="button"
+                onClick={() => setIsHintVisible(true)}
+                className={TEXT_BUTTON}
+              >
+                {texts.showHint}
+              </button>
+            )}
+          </p>
+        )}
         {error && (
           <p role="alert" className="text-danger">
             {error}

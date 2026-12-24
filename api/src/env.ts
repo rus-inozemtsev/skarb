@@ -27,6 +27,8 @@ export const env = {
   authIssuer: required("AUTH_ISSUER"),
   /** Public origin of Skarb. It is the audience of the access tokens. */
   publicUrl: new URL(required("PUBLIC_URL")).origin,
+  /** Secret that encrypts the hints of the master passwords in the database. */
+  hintSecret: required("HINT_SECRET"),
   /** Object storage with the encrypted files. */
   s3: {
     /** Address of the storage. */

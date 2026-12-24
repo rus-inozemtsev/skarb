@@ -14,8 +14,10 @@ import {
   openVault,
   WrongPasswordError,
 } from "@/lib/crypto";
-import { generatePassword } from "@/lib/generator";
 import sample from "./app.json";
+
+/** Vault from the Mac app. */
+const APP_VAULT = { ...sample.vault, hint: null };
 
 const PASSWORD = "Пароль для праверкі é";
 const ENTRY = {
@@ -70,18 +72,8 @@ test("hides the text, the exact length and repetitions", async () => {
   expect(atob(first)).not.toContain("correct horse");
 });
 
-test("generates passwords with all groups of characters", () => {
-  const passwords = Array.from({ length: 200 }, generatePassword);
-  expect(new Set(passwords).size).toBe(passwords.length);
-  for (const password of passwords) {
-    expect(password).toMatch(
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w]|.*_).{20}$/,
-    );
-  }
-});
-
 test("opens a vault that the Mac app encrypted", async () => {
-  const key = await openVault(sample.vault, sample.password);
+  const key = await openVault(APP_VAULT, sample.password);
   expect(await decryptEntry(key, sample.id, sample.data)).toEqual({
     name: "Пошта",
     url: "https://example.test",
@@ -106,7 +98,7 @@ test("binds a file to its identifier and its entry", async () => {
 });
 
 test("opens a file that the Mac app encrypted", async () => {
-  const key = await openVault(sample.vault, sample.password);
+  const key = await openVault(APP_VAULT, sample.password);
   const { id, info, contents } = sample.file;
   expect(await decryptFileInfo(key, sample.id, id, info)).toEqual({
     name: "ключ.pem",

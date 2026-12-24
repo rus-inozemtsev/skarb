@@ -167,14 +167,19 @@ function fromJson<T>(bytes: Bytes): T {
   return JSON.parse(new TextDecoder().decode(bytes)) as T;
 }
 
-/** Encrypts the bytes of a vault key with a master password. */
-async function wrapKey(bytes: Bytes, password: string): Promise<Vault> {
+/** Encrypts the bytes of a vault key with a master password. The hint stays readable. */
+async function wrapKey(
+  bytes: Bytes,
+  password: string,
+  hint: string,
+): Promise<Vault> {
   const salt = randomBytes(SALT_BYTES);
   const key = await deriveKey(password, salt);
   return {
     scheme: SCHEME,
     salt: toBase64(salt),
     wrappedKey: await encrypt(key, KEY_CONTEXT, bytes),
+    hint: hint.trim() || null,
   };
 }
 
@@ -199,10 +204,11 @@ async function unwrapKey(vault: Vault, password: string): Promise<Bytes> {
 /** Creates a vault with a random key and returns it with the key. */
 export async function createVault(
   password: string,
+  hint = "",
 ): Promise<{ vault: Vault; key: CryptoKey }> {
   const bytes = randomBytes(KEY_BYTES);
   return {
-    vault: await wrapKey(bytes, password),
+    vault: await wrapKey(bytes, password, hint),
     key: await importKey(bytes),
   };
 }
@@ -220,8 +226,9 @@ export async function changePassword(
   vault: Vault,
   current: string,
   next: string,
+  hint = "",
 ): Promise<Vault> {
-  return wrapKey(await unwrapKey(vault, current), next);
+  return wrapKey(await unwrapKey(vault, current), next, hint);
 }
 
 /**

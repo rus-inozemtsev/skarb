@@ -13,11 +13,18 @@ export function PrivacyEn() {
         <li>
           Names, addresses, logins, passwords, notes and files with their names
           are encrypted on your device: by the browser on the website and by the
-          app on a Mac. Only ciphertext is sent.
+          app on a Mac. Only their ciphertext is sent.
         </li>
         <li>
           The master password and the key made from it never leave your device.
           If you forget the master password, we cannot restore your entries.
+        </li>
+        <li>
+          You can add a hint for the master password. The hint is the only field
+          that is not encrypted on your device: you need it before the vault
+          opens. The server encrypts it in the database with its own key and
+          returns it only to you after you sign in. We are technically able to
+          read it, so do not write the password in it.
         </li>
         <li>
           The code of the website comes from our server, so on the website you
@@ -55,7 +62,7 @@ export function PrivacyEn() {
       <ul>
         <li>
           For the vault: the identifier of your account, the encrypted key, the
-          salt and the time of creation.
+          salt, the hint if you added one, and the time of creation.
         </li>
         <li>
           For each entry: a random identifier, the ciphertext, the number of the

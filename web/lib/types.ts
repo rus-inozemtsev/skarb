@@ -9,6 +9,8 @@ export interface Vault {
   scheme: number;
   salt: string;
   wrappedKey: string;
+  /** Hint of the master password. The server can read it. */
+  hint: string | null;
 }
 
 /** Entry as the server stores it. */
