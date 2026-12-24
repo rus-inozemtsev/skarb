@@ -13,6 +13,14 @@ const ISSUER = "https://auth.test/api/auth";
 
 const { publicKey, privateKey } = await generateKeyPair("EdDSA");
 
+/** Languages that the users chose in the auth API. */
+const languages = new Map<string, string>();
+
+/** Returns the user of a session. */
+function findUser(request: Request): string | undefined {
+  return request.headers.get("cookie")?.match(/session=(\w+)/)?.[1];
+}
+
 /** Auth API that knows one session and one public key. */
 const authServer = Bun.serve({
   port: 0,
@@ -22,10 +30,16 @@ const authServer = Bun.serve({
         keys: [{ ...(await exportJWK(publicKey)), kid: "k", alg: "EdDSA" }],
       }),
     "/api/auth/get-session": (request) => {
-      const user = request.headers.get("cookie")?.match(/session=(\w+)/)?.[1];
+      const id = findUser(request);
+      const language = id && languages.get(id);
       return Response.json(
-        user ? { user: { id: user, name: "Ann", email: "a@a.test" } } : null,
+        id ? { user: { id, name: "Ann", email: "a@a.test", language } } : null,
       );
+    },
+    "/api/auth/update-user": async (request) => {
+      const { language } = await request.json();
+      languages.set(findUser(request) ?? "", language);
+      return Response.json({ status: true });
     },
     "/api/auth/sign-out": (request) =>
       new Response("{}", {
@@ -122,6 +136,22 @@ test("rejects a cookie on a change from another origin", async () => {
   expect((await call("a", "POST", "/vault", vault(), headers)).status).toBe(
     401,
   );
+});
+
+test("returns the account and saves its language", async () => {
+  const account = { id: "lang", name: "Ann", email: "a@a.test" };
+  expect((await call("lang", "GET", "/me")).body).toEqual({
+    ...account,
+    language: null,
+  });
+  const change = (language: string) =>
+    call("lang", "PUT", "/me/language", { language });
+  expect((await change("be")).status).toBe(204);
+  expect((await change("xx")).status).toBe(422);
+  expect((await call("lang", "GET", "/me")).body).toEqual({
+    ...account,
+    language: "be",
+  });
 });
 
 test("creates one vault and replaces its key only from the known state", async () => {
@@ -270,9 +300,7 @@ test("deletes a vault with its entries", async () => {
   expect((await call(user, "GET", "/items")).body.items).toHaveLength(0);
 });
 
-test("returns the user and passes on the cookies of the sign-out", async () => {
-  const me = await call("a", "GET", "/me");
-  expect(me.body).toEqual({ name: "Ann", email: "a@a.test" });
+test("passes on the cookies of the sign-out", async () => {
   const response = await app.handle(
     new Request(`${ORIGIN}/api/sign-out`, {
       method: "POST",
