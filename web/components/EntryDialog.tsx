@@ -116,7 +116,7 @@ export function EntryDialog({
             className={`${FIELD} ${isVisible ? "font-mono" : ""}`}
           />
         </label>
-        <div className="-ml-3 flex flex-wrap items-center gap-x-1 gap-y-2">
+        <div className="-ml-3 flex flex-wrap items-center gap-x-3 gap-y-2">
           <button
             type="button"
             onClick={() => setIsVisible(!isVisible)}
