@@ -184,6 +184,7 @@ export function Entries({ store, vaultKey }: EntriesProps) {
     onCopyPassword: () => selected?.password && copyPassword(selected),
   });
 
+  const isEmpty = !isLoading && !query && found.length === 0;
   const undoNotice = canUndo && <UndoNotice texts={texts} onUndo={undo} />;
 
   return (
@@ -200,14 +201,16 @@ export function Entries({ store, vaultKey }: EntriesProps) {
           aria-label={texts.search}
           className={FIELD}
         />
-        <button
-          type="button"
-          disabled={isLoading}
-          onClick={add}
-          className={`max-md:hidden ${ACTION_BUTTON}`}
-        >
-          {texts.add}
-        </button>
+        {!isEmpty && (
+          <button
+            type="button"
+            disabled={isLoading}
+            onClick={add}
+            className={`max-md:hidden ${ACTION_BUTTON}`}
+          >
+            {texts.add}
+          </button>
+        )}
       </div>
       {damaged > 0 && (
         <p role="alert" className="ui-error">
@@ -245,8 +248,12 @@ export function Entries({ store, vaultKey }: EntriesProps) {
           <p className="text-muted">
             {isLoading ? texts.working : query ? texts.notFound : texts.empty}
           </p>
-          {!isLoading && !query && (
-            <button type="button" onClick={add} className={ACTION_BUTTON}>
+          {isEmpty && (
+            <button
+              type="button"
+              onClick={add}
+              className={`max-md:hidden ${ACTION_BUTTON}`}
+            >
               {texts.add}
               <kbd className={`pointer-coarse:hidden ${KEY}`}>N</kbd>
             </button>

@@ -9,7 +9,7 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import type { Messages } from "@/lib/messages";
-import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
+import { PAGE_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 
 /** Key of the local storage record about the closed notice. */
 const STORAGE_KEY = "cookie-notice";
@@ -105,7 +105,7 @@ export function CookieNotice({ texts, privacyPath }: CookieNoticeProps) {
           saveClosed();
           setIsClosed(true);
         }}
-        className={PRIMARY_BUTTON}
+        className={PAGE_BUTTON}
       >
         {texts.close}
       </button>

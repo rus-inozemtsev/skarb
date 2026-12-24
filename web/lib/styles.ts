@@ -1,5 +1,5 @@
-/** Styles of the main button. */
-export const PRIMARY_BUTTON = "ui-button ui-button-primary ui-page-size";
+/** Styles of a button with a border on the website. */
+export const PAGE_BUTTON = "ui-button ui-button-secondary ui-page-size";
 
 /** Styles of the main button of the landing page and of the "not found" page. */
 export const BRAND_BUTTON = "ui-button ui-button-brand ui-page-size";

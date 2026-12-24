@@ -8,7 +8,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { appPath, type Locale } from "@/lib/locales";
 import { DOWNLOAD_URL, EXTENSION_URL } from "@/lib/links";
 import { messages } from "@/lib/messages";
-import { BRAND_BUTTON, SECONDARY_BUTTON } from "@/lib/styles";
+import { BRAND_BUTTON, PAGE_BUTTON } from "@/lib/styles";
 
 /** Page that describes the product. */
 export function Landing({ locale }: { locale: Locale }) {
@@ -30,15 +30,12 @@ export function Landing({ locale }: { locale: Locale }) {
                   {texts.openVault}
                 </span>
               </a>
-              <a
-                href={DOWNLOAD_URL}
-                className={`max-sm:hidden ui-page-size ${SECONDARY_BUTTON}`}
-              >
+              <a href={DOWNLOAD_URL} className={`max-sm:hidden ${PAGE_BUTTON}`}>
                 {texts.download}
               </a>
               <a
                 href={EXTENSION_URL}
-                className={`max-sm:hidden ui-page-size ${SECONDARY_BUTTON}`}
+                className={`max-sm:hidden ${PAGE_BUTTON}`}
               >
                 {texts.downloadExtension}
               </a>
