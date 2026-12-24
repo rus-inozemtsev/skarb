@@ -10,8 +10,12 @@ export function TermsBe() {
       </p>
       <h2>Сэрвіс і яго код</h2>
       <p>
-        Skarb бясплатны. Код{" "}
-        <a href="https://github.com/rus-inozemtsev/skarb">сэрвіса</a> і{" "}
+        Усе функцыі Skarb бясплатныя. У акаўнце Plotno ёсць 500 МБ сховішча на
+        ўсе прадукты разам, больш месца можна атрымаць па{" "}
+        <a href="https://plotno.by/be/pricing">тарыфе</a>.
+      </p>
+      <p>
+        Код <a href="https://github.com/rus-inozemtsev/skarb">сэрвіса</a> і{" "}
         <a href="https://github.com/rus-inozemtsev/skarb-desktop">праграмы</a>{" "}
         адкрыты паводле{" "}
         <a href="https://polyformproject.org/licenses/strict/1.0.0">
@@ -43,7 +47,8 @@ export function TermsBe() {
       <h2>Вашы запісы і файлы</h2>
       <ul>
         <li>
-          Адзін файл можа займаць да 10 МБ, а ўсе файлы акаўнта разам да 200 МБ.
+          Адзін файл можа займаць да 10 МБ. З агульных 500 МБ файлы ў Skarb
+          цяпер могуць заняць да 200 МБ.
         </li>
         <li>
           Запісы і файлы застаюцца вашымі. Вы дазваляеце нам захоўваць іх у

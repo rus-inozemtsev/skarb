@@ -10,8 +10,12 @@ export function TermsRu() {
       </p>
       <h2>Сервис и его код</h2>
       <p>
-        Skarb бесплатный. Код{" "}
-        <a href="https://github.com/rus-inozemtsev/skarb">сервиса</a> и{" "}
+        Все функции Skarb бесплатные. В аккаунте Plotno есть 500 МБ хранилища на
+        все продукты вместе, больше места можно получить по{" "}
+        <a href="https://plotno.by/ru/pricing">тарифу</a>.
+      </p>
+      <p>
+        Код <a href="https://github.com/rus-inozemtsev/skarb">сервиса</a> и{" "}
         <a href="https://github.com/rus-inozemtsev/skarb-desktop">приложения</a>{" "}
         открыт по{" "}
         <a href="https://polyformproject.org/licenses/strict/1.0.0">
@@ -43,8 +47,8 @@ export function TermsRu() {
       <h2>Ваши записи и файлы</h2>
       <ul>
         <li>
-          Один файл может занимать до 10 МБ, а все файлы аккаунта вместе до 200
-          МБ.
+          Один файл может занимать до 10 МБ. Из общих 500 МБ файлы в Skarb
+          сейчас могут занять до 200 МБ.
         </li>
         <li>
           Записи и файлы остаются вашими. Вы разрешаете нам хранить их в

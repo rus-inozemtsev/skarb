@@ -9,7 +9,12 @@ export function TermsEn() {
       </p>
       <h2>The service and its code</h2>
       <p>
-        Skarb is free. The code of the{" "}
+        All features of Skarb are free. A Plotno account has 500 MB of storage
+        for all products together, and you can get more space with a{" "}
+        <a href="https://plotno.by/pricing">plan</a>.
+      </p>
+      <p>
+        The code of the{" "}
         <a href="https://github.com/rus-inozemtsev/skarb">service</a> and of the{" "}
         <a href="https://github.com/rus-inozemtsev/skarb-desktop">app</a> is
         open under the{" "}
@@ -42,8 +47,8 @@ export function TermsEn() {
       <h2>Your entries and files</h2>
       <ul>
         <li>
-          One file can take up to 10 MB, and all files of an account together up
-          to 200 MB.
+          One file can take up to 10 MB. Of the shared 500 MB, the files in
+          Skarb can now take up to 200 MB.
         </li>
         <li>
           The entries and the files stay yours. You allow us to store them
