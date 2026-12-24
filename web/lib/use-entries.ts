@@ -5,9 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { decryptEntry, encryptEntry } from "@/lib/crypto";
 import { attachFile, decryptFiles } from "@/lib/files";
 import { CONFLICT_MARK } from "@/lib/reconcile";
+import { restoreEntry, restoreFile } from "@/lib/restore";
 import type { AttachedFile, Entry, Item, LocalItem, Store } from "@/lib/types";
 import { UNDO_DURATION } from "@/lib/use-undo";
-import { changeStore } from "@/lib/vault-store";
+import { changeStore, listContents } from "@/lib/vault-store";
 
 /** Decrypted entries, their files and the number of entries and files that could not be decrypted. */
 interface Entries {
@@ -110,19 +111,6 @@ async function removeEntry(id: string): Promise<void> {
   }));
 }
 
-/** Returns a deleted entry with its files. */
-async function restoreEntry(id: string): Promise<void> {
-  await changeStore((store) => {
-    const restored = store.deleted.filter(({ item }) => item.id === id);
-    return {
-      ...store,
-      items: [...store.items, ...restored.map(({ item }) => item)],
-      files: [...store.files, ...restored.flatMap(({ files }) => files)],
-      deleted: store.deleted.filter(({ item }) => item.id !== id),
-    };
-  });
-}
-
 /** Moves a file to the deleted ones. */
 async function removeFile(id: string): Promise<void> {
   await changeStore((store) => ({
@@ -137,18 +125,12 @@ async function removeFile(id: string): Promise<void> {
   }));
 }
 
-/** Returns a deleted file. */
-async function restoreFile(id: string): Promise<void> {
-  await changeStore((store) => ({
-    ...store,
-    files: [
-      ...store.files,
-      ...store.deletedFiles
-        .filter(({ file }) => file.id === id)
-        .map(({ file }) => file),
-    ],
-    deletedFiles: store.deletedFiles.filter(({ file }) => file.id !== id),
-  }));
+/** Returns a deleted entry or file with the given function. */
+async function restore(
+  action: typeof restoreEntry | typeof restoreFile,
+  id: string,
+): Promise<void> {
+  await changeStore(async (store) => action(store, id, await listContents()));
 }
 
 /**
@@ -187,12 +169,12 @@ export function useEntries(store: Store, key: CryptoKey, onChange: () => void) {
     save: (previous: Item | undefined, entry: Entry) =>
       change(saveEntry(key, previous, entry)),
     remove: (id: string) => change(removeEntry(id)),
-    restore: (id: string) => change(restoreEntry(id)),
+    restore: (id: string) => change(restore(restoreEntry, id)),
     attach: (itemId: string, file: File) => {
       const usedSpace = files.reduce((sum, { size }) => sum + size, 0);
       return change(attachFile(key, itemId, file, usedSpace));
     },
     detach: (id: string) => change(removeFile(id)),
-    reattach: (id: string) => change(restoreFile(id)),
+    reattach: (id: string) => change(restore(restoreFile, id)),
   };
 }
