@@ -14,12 +14,21 @@ import {
 import { DialogTitle } from "@/components/DialogTitle";
 import { errorText } from "@/lib/errors";
 import type { VaultMessages } from "@/lib/messages";
-import { ACTION_BUTTON, DIALOG, QUIET_BUTTON } from "@/lib/styles";
+import {
+  ACTION_BUTTON,
+  DANGER_BUTTON,
+  DIALOG,
+  QUIET_BUTTON,
+} from "@/lib/styles";
 
 /** Properties of the dialog. */
 interface DialogProps {
   title: string;
   texts: VaultMessages;
+  /** Name of the main button. */
+  action?: string;
+  /** Paints the main button as a deletion and focuses the button that closes the window. */
+  isDangerous?: boolean;
   onSubmit: (data: FormData) => Promise<void>;
   onClose: () => void;
   children: ReactNode;
@@ -29,11 +38,14 @@ interface DialogProps {
 export function Dialog({
   title,
   texts,
+  action = texts.save,
+  isDangerous = false,
   onSubmit,
   onClose,
   children,
 }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const cancel = useRef<HTMLButtonElement>(null);
   const [error, submit, isPending] = useActionState<string | null, FormData>(
     async (_previous, data) => {
       try {
@@ -50,8 +62,11 @@ export function Dialog({
   useEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
+    if (isDangerous) {
+      cancel.current?.focus();
+    }
     return () => dialog?.close();
-  }, []);
+  }, [isDangerous]);
 
   return (
     <dialog ref={ref} onClose={onClose} aria-label={title} className={DIALOG}>
@@ -82,10 +97,15 @@ export function Dialog({
           </p>
         )}
         <div className="mt-2 flex items-center gap-3">
-          <button type="submit" disabled={isPending} className={ACTION_BUTTON}>
-            {texts.save}
+          <button
+            type="submit"
+            disabled={isPending}
+            className={isDangerous ? DANGER_BUTTON : ACTION_BUTTON}
+          >
+            {action}
           </button>
           <button
+            ref={cancel}
             type="button"
             onClick={() => ref.current?.close()}
             className={QUIET_BUTTON}

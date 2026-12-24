@@ -50,7 +50,7 @@ export function Landing({ locale }: { locale: Locale }) {
             </div>
           </div>
           <Pot
-            className="order-first size-28 rounded-[32px] bg-brand-tile p-4 text-brand-stitch md:order-none md:size-72 md:rounded-[48px] md:p-7"
+            className="order-first size-28 rounded-4xl bg-brand-tile p-4 text-brand-stitch md:order-none md:size-72 md:p-7"
             label={texts.ornament}
             isAnimated
           />

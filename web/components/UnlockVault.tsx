@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Dialog } from "@/components/Dialog";
 import { PasswordField } from "@/components/PasswordField";
 import { useVault } from "@/components/VaultProvider";
 import { send } from "@/lib/api";
@@ -14,6 +15,7 @@ export function UnlockVault() {
   const { texts, vault, open } = useVault();
   const [password, setPassword] = useState("");
   const [isHintVisible, setIsHintVisible] = useState(false);
+  const [isAsking, setIsAsking] = useState(false);
   const { error, isBusy, run } = useTask(texts);
 
   if (!vault) {
@@ -22,14 +24,10 @@ export function UnlockVault() {
 
   const unlock = async () => open(vault, await openVault(vault, password));
 
-  const deleteVault = () => {
-    if (window.confirm(texts.deleteVaultConfirm)) {
-      void run(async () => {
-        await send("DELETE", "/api/vault");
-        await clearStore();
-        window.location.reload();
-      });
-    }
+  const deleteVault = async () => {
+    await send("DELETE", "/api/vault");
+    await clearStore();
+    window.location.reload();
   };
 
   return (
@@ -82,12 +80,24 @@ export function UnlockVault() {
         <button
           type="button"
           disabled={isBusy}
-          onClick={deleteVault}
+          onClick={() => setIsAsking(true)}
           className={DANGER_BUTTON}
         >
           {texts.deleteVault}
         </button>
       </details>
+      {isAsking && (
+        <Dialog
+          title={texts.deleteVault}
+          texts={texts}
+          action={texts.remove}
+          isDangerous
+          onSubmit={deleteVault}
+          onClose={() => setIsAsking(false)}
+        >
+          <p>{texts.deleteVaultConfirm}</p>
+        </Dialog>
+      )}
     </div>
   );
 }

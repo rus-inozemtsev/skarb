@@ -209,7 +209,7 @@ export const messages: Record<Locale, Messages> = {
       syncNow: "Сінхранізаваць",
       synced: "Сінхранізавана:",
       unsent:
-        "Некаторыя змены не трапілі ў ваш акаўнт. Калі выйсці зараз, яны знікнуць. Выйсці?",
+        "Некаторыя змены не трапілі ў ваш акаўнт. Калі выйсці зараз, яны знікнуць.",
       update: "Абнавіць",
       hint: "Падказка, неабавязкова",
       hintLabel: "Падказка",
@@ -389,7 +389,7 @@ export const messages: Record<Locale, Messages> = {
       syncNow: "Синхронизировать",
       synced: "Синхронизировано:",
       unsent:
-        "Некоторые изменения не попали в ваш аккаунт. Если выйти сейчас, они пропадут. Выйти?",
+        "Некоторые изменения не попали в ваш аккаунт. Если выйти сейчас, они пропадут.",
       update: "Обновить",
       hint: "Подсказка, необязательно",
       hintLabel: "Подсказка",
@@ -568,7 +568,7 @@ export const messages: Record<Locale, Messages> = {
       syncNow: "Sync now",
       synced: "Synced:",
       unsent:
-        "Some changes have not reached your account. If you sign out now, they will be lost. Sign out?",
+        "Some changes have not reached your account. If you sign out now, they will be lost.",
       update: "Update",
       hint: "Hint, optional",
       hintLabel: "Hint",
