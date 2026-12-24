@@ -108,9 +108,24 @@ export const messages: Record<Locale, Messages> = {
     ornament: "Арнамент «Скарб»: гаршчок са скарбам з чырвоных крыжыкаў",
     features: [
       {
+        illustration: "code",
+        title: "Адкрыты код",
+        text: "Код праграмы і сервера апублікаваны на GitHub па ліцэнзіі Apache 2.0. Вы можаце праверыць, як усё шыфруецца.",
+      },
+      {
         illustration: "keyboard",
         title: "Усё з клавіятуры",
-        text: "Знайсці, скапіяваць, дадаць, змяніць і заблакаваць можна без мышы. На Mac акно адкрываецца праз ⌃⌥⌘P.",
+        text: "Знайсці, скапіяваць, дадаць і змяніць запіс можна без мышы. На Mac акно адкрываецца праз ⌃⌥⌘P, а спіс клавіш праз ?.",
+      },
+      {
+        illustration: "light",
+        title: "Мала важыць",
+        text: "Праграма для Mac спампоўваецца як файл на 5 МБ і займае 10 МБ на дыску.",
+      },
+      {
+        illustration: "fast",
+        title: "Працуе імгненна",
+        text: "Сярод тысячы запісаў праграма для Mac знаходзіць патрэбны за сотую долю секунды.",
       },
       {
         illustration: "entry",
@@ -124,18 +139,13 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         illustration: "computer",
-        title: "Працуе без інтэрнэту",
+        title: "Працуе без інтэрнэту і рэгістрацыі",
         text: "Праграма для Mac трымае зашыфраванае сховішча на вашым камп’ютары. Акаўнт патрэбны толькі для сінхранізацыі.",
       },
       {
-        illustration: "code",
-        title: "Адкрыты код",
-        text: "Код апублікаваны на GitHub па ліцэнзіі Apache 2.0, і вы можаце праверыць, як усё шыфруецца.",
-      },
-      {
-        illustration: "hourglass",
-        title: "Прыбірае за сабой",
-        text: "Скапіяваны пароль знікае з буфера праз 30 секунд, а сховішча блакуецца, калі вы адышлі.",
+        illustration: "devices",
+        title: "Сінхранізуецца, калі захочаце",
+        text: "Увайдзіце ў акаўнт, і тыя ж паролі будуць на іншым Mac і ў браўзеры. На сервер яны трапляюць ужо зашыфраванымі.",
       },
       {
         illustration: "file",
@@ -143,9 +153,9 @@ export const messages: Record<Locale, Messages> = {
         text: "Да запісу можна прымацаваць ключы SSH, сертыфікаты і іншыя файлы. Яны, як і іх назвы, шыфруюцца на вашай прыладзе.",
       },
       {
-        illustration: "update",
-        title: "Знаходзіць абнаўленні",
-        text: "Праграма для Mac сама знаходзіць новую версію і ўсталёўвае яе, калі вы пагодзіцеся.",
+        illustration: "hourglass",
+        title: "Прыбірае за сабой",
+        text: "Скапіяваны пароль знікае з буфера праз 30 секунд, а сховішча блакуецца, калі вы адышлі.",
       },
     ],
     openVault: "Адкрыць мае паролі",
@@ -257,9 +267,24 @@ export const messages: Record<Locale, Messages> = {
     ornament: "Орнамент «Скарб»: горшок с кладом из красных крестиков",
     features: [
       {
+        illustration: "code",
+        title: "Открытый код",
+        text: "Код приложения и сервера опубликован на GitHub по лицензии Apache 2.0. Вы можете проверить, как всё шифруется.",
+      },
+      {
         illustration: "keyboard",
         title: "Всё с клавиатуры",
-        text: "Найти, скопировать, добавить, изменить и заблокировать можно без мыши. На Mac окно открывается по ⌃⌥⌘P.",
+        text: "Найти, скопировать, добавить и изменить запись можно без мыши. На Mac окно открывается по ⌃⌥⌘P, а список клавиш по ?.",
+      },
+      {
+        illustration: "light",
+        title: "Мало весит",
+        text: "Приложение для Mac скачивается как файл на 5 МБ и занимает 10 МБ на диске.",
+      },
+      {
+        illustration: "fast",
+        title: "Работает мгновенно",
+        text: "Среди тысячи записей приложение для Mac находит нужную за сотую долю секунды.",
       },
       {
         illustration: "entry",
@@ -273,18 +298,13 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         illustration: "computer",
-        title: "Работает без интернета",
+        title: "Работает без интернета и регистрации",
         text: "Приложение для Mac держит зашифрованное хранилище на вашем компьютере. Аккаунт нужен только для синхронизации.",
       },
       {
-        illustration: "code",
-        title: "Открытый код",
-        text: "Код опубликован на GitHub по лицензии Apache 2.0, и вы можете проверить, как всё шифруется.",
-      },
-      {
-        illustration: "hourglass",
-        title: "Убирает за собой",
-        text: "Скопированный пароль исчезает из буфера через 30 секунд, а хранилище блокируется, когда вы отошли.",
+        illustration: "devices",
+        title: "Синхронизируется, если захотите",
+        text: "Войдите в аккаунт, и те же пароли будут на другом Mac и в браузере. На сервер они попадают уже зашифрованными.",
       },
       {
         illustration: "file",
@@ -292,9 +312,9 @@ export const messages: Record<Locale, Messages> = {
         text: "К записи можно приложить ключи SSH, сертификаты и другие файлы. Они, как и их имена, шифруются на вашем устройстве.",
       },
       {
-        illustration: "update",
-        title: "Находит обновления",
-        text: "Приложение для Mac само находит новую версию и ставит её, когда вы согласитесь.",
+        illustration: "hourglass",
+        title: "Убирает за собой",
+        text: "Скопированный пароль исчезает из буфера через 30 секунд, а хранилище блокируется, когда вы отошли.",
       },
     ],
     openVault: "Открыть мои пароли",
@@ -405,9 +425,24 @@ export const messages: Record<Locale, Messages> = {
     ornament: "The “Skarb” ornament: a pot of treasure in red cross-stitches",
     features: [
       {
+        illustration: "code",
+        title: "Open source",
+        text: "The code of the app and of the server is on GitHub under the Apache 2.0 license. You can check how everything is encrypted.",
+      },
+      {
         illustration: "keyboard",
         title: "Keyboard friendly",
-        text: "Find, copy, add, edit and lock without a mouse. On a Mac, ⌃⌥⌘P opens the window.",
+        text: "Find, copy, add and edit an entry without a mouse. On a Mac, ⌃⌥⌘P opens the window, and ? shows the list of keys.",
+      },
+      {
+        illustration: "light",
+        title: "Lightweight",
+        text: "The Mac app is a 5 MB download and takes 10 MB on the disk.",
+      },
+      {
+        illustration: "fast",
+        title: "Blazing fast",
+        text: "Among a thousand entries, the Mac app finds the right one in a hundredth of a second.",
       },
       {
         illustration: "entry",
@@ -421,18 +456,13 @@ export const messages: Record<Locale, Messages> = {
       },
       {
         illustration: "computer",
-        title: "Works offline",
+        title: "Works offline, without an account",
         text: "The Mac app keeps the encrypted vault on your computer. An account is needed only to sync.",
       },
       {
-        illustration: "code",
-        title: "Open source",
-        text: "The code is on GitHub under the Apache 2.0 license, and you can check how everything is encrypted.",
-      },
-      {
-        illustration: "hourglass",
-        title: "Cleans up after itself",
-        text: "A copied password leaves the clipboard in 30 seconds, and the vault locks when you step away.",
+        illustration: "devices",
+        title: "Syncs if you want it to",
+        text: "Sign in, and the same passwords are on another Mac and in the browser. They are already encrypted when they reach the server.",
       },
       {
         illustration: "file",
@@ -440,9 +470,9 @@ export const messages: Record<Locale, Messages> = {
         text: "Attach SSH keys, certificates and other files to an entry. They are encrypted on your device together with their names.",
       },
       {
-        illustration: "update",
-        title: "Finds updates",
-        text: "The Mac app finds a new version by itself and installs it when you agree.",
+        illustration: "hourglass",
+        title: "Cleans up after itself",
+        text: "A copied password leaves the clipboard in 30 seconds, and the vault locks when you step away.",
       },
     ],
     openVault: "Open my passwords",
