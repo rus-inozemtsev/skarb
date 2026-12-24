@@ -58,6 +58,28 @@ export function PrivacyEn() {
           computer.
         </li>
       </ul>
+      <h2>The copy in the browser</h2>
+      <ul>
+        <li>
+          After you sign in, the website keeps a copy of the vault in this
+          browser, so that it opens and changes without a connection. The
+          entries, and the files that you attached or downloaded, are kept there
+          only as ciphertext.
+        </li>
+        <li>
+          Next to them the copy has the salt, the encrypted key, the hint, your
+          name and your email. They are not encrypted, so a person with access
+          to your computer profile can read them.
+        </li>
+        <li>
+          The key of the open vault stays only in the memory of the page. It is
+          gone when the vault locks or the page closes.
+        </li>
+        <li>
+          Signing out deletes the copy from this browser. Before that the
+          website sends your last changes and warns you if it could not.
+        </li>
+      </ul>
       <h2>What the server stores for an account</h2>
       <ul>
         <li>
@@ -82,8 +104,9 @@ export function PrivacyEn() {
       </p>
       <ul>
         <li>
-          It stores your name, your email, a hash of the account password, and
-          for each sign-in its time, the IP address and the browser details.
+          It stores your name, your email, your language, a hash of the account
+          password, and for each sign-in its time, the IP address and the
+          browser details.
         </li>
         <li>
           Letters that confirm the email or reset the password are sent through
@@ -99,10 +122,17 @@ export function PrivacyEn() {
           in. They work on plotno.by and its subdomains. Signing out ends the
           session.
         </li>
+        <li>
+          The language that you choose is kept in the cookie “language” on
+          plotno.by for a year, and in your account if you are signed in.
+        </li>
         <li>We set no cookies for ads or analytics.</li>
         <li>
-          The local storage of your browser keeps one record: that you have
-          closed the message about cookies. You can delete it in the browser
+          The local storage of your browser keeps two records: that you have
+          closed the message about cookies, and that you use the vault in this
+          browser. The second one is deleted when you sign out. The browser also
+          keeps the pages and the code of the vault with its language, so that
+          it opens without a connection. You can delete all this in the browser
           settings.
         </li>
         <li>

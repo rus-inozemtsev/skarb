@@ -46,10 +46,27 @@ The code is in [`web/lib/crypto.ts`](web/lib/crypto.ts). It uses the Web Crypto 
 - **A forgotten master password.** Nobody can recover it. The user can only delete the vault and create a new one.
 - **A hint that gives the password away.** The owner of the server can read the hint.
 - **A weak master password.** The owner of a stolen database can try passwords, and Argon2id only makes each attempt expensive.
-- **Changed code of the website.** The owner of the server can send a page that steals the master password. The Mac app does not load code from the server.
+- **Changed code of the website.** The browser loads the code from the server, so the owner of the server, or a person who breaks into it, can send a page that steals the master password. The installed web app is the same website and has the same weakness. The Mac app does not load code from the server.
 - **Loss of data.** The server can delete entries or return an earlier version of them.
 - **A change of the master password after a leak.** A copy of the database that was made earlier still opens with the previous master password.
 - **Malware on the device of the user.**
+
+### The website without a connection
+
+After the sign-in the website keeps a copy of the vault in IndexedDB. The rules of the exchange are the same as in the Mac app: an entry that was changed on both sides stays in both versions.
+
+- The entries and the files are kept as the same ciphertext that the server has. The salt, the encrypted key, the hint, the name and the email are kept as they are.
+- The vault key is a `CryptoKey` that cannot be exported. It lives only in the memory of the page and disappears when the vault locks.
+- The service worker keeps only the code and the pages without data of a user. It never keeps answers of the API.
+- The sign-out sends the last changes and deletes the copy. If something was not sent, the website asks first.
+
+The website is weaker than the Mac app in these points:
+
+- The code comes from the server, as described above. A content security policy with a nonce allows only the scripts of the website and connections only to it, but it does not protect from the server itself.
+- Extensions of the browser with access to the page can read an open vault.
+- A person with access to the profile of the browser can copy the encrypted data and try master passwords.
+- The browser can delete the copy when the disk is full. Changes that were not sent are lost with it. The website asks the browser to keep the data, but the browser may refuse.
+- The website works only with an account, and the vault opens without a connection only in a browser where it was opened before.
 
 ## Sign-in
 
@@ -62,7 +79,8 @@ Accounts belong to [plotno-auth](https://github.com/rus-inozemtsev/plotno-auth).
 
 | Request                    | Action                                                                                                                                                                                           |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `GET /api/me`              | Name and email of the user                                                                                                                                                                       |
+| `GET /api/me`              | `id`, `name`, `email` and `language` of the user                                                                                                                                                                       |
+| `PUT /api/me/language`     | Saves the language in the account |
 | `POST /api/sign-out`       | Ends the session on all sites of `*.plotno.by`                                                                                                                                                   |
 | `GET /api/vault`           | Encrypted key of the vault: `scheme`, `salt`, `wrappedKey`, `hint`, or `null`                                                                                                                    |
 | `POST /api/vault`          | Creates the vault. Answers 409 if it exists                                                                                                                                                      |
