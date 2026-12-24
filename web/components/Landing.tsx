@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Illustration } from "@/components/Illustration";
 import { Pot } from "@/components/Pot";
 import { SiteHeader } from "@/components/SiteHeader";
-import { appPath, type Locale } from "@/lib/locales";
+import type { Locale } from "@/lib/locales";
 import { DOWNLOAD_URL, EXTENSION_URL } from "@/lib/links";
 import { messages } from "@/lib/messages";
 import { BRAND_BUTTON, PAGE_BUTTON } from "@/lib/styles";
@@ -23,20 +23,11 @@ export function Landing({ locale }: { locale: Locale }) {
               {texts.headline}
             </h1>
             <p className="mt-4 max-w-xl text-xl">{texts.lead}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href={appPath(locale)} className={BRAND_BUTTON}>
-                <span className="signed-in:hidden">{texts.start}</span>
-                <span className="hidden signed-in:inline">
-                  {texts.openVault}
-                </span>
-              </a>
-              <a href={DOWNLOAD_URL} className={`max-sm:hidden ${PAGE_BUTTON}`}>
+            <div className="mt-8 flex flex-wrap items-center gap-3 max-md:hidden">
+              <a href={DOWNLOAD_URL} className={BRAND_BUTTON}>
                 {texts.download}
               </a>
-              <a
-                href={EXTENSION_URL}
-                className={`max-sm:hidden ${PAGE_BUTTON}`}
-              >
+              <a href={EXTENSION_URL} className={PAGE_BUTTON}>
                 {texts.downloadExtension}
               </a>
             </div>

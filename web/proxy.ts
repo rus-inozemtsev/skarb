@@ -7,7 +7,6 @@ import { type NextRequest, NextResponse } from "next/server";
 import { publicUrl } from "@/lib/env";
 import { LANGUAGE_COOKIE, languageCookie } from "@/lib/language-cookie";
 import { APP_PATH, isLocale, LANGUAGE_PARAMETER } from "@/lib/locales";
-import { NONCE_HEADER } from "@/lib/nonce";
 
 /** Permissions for scripts that only the development server needs. */
 const DEV_SCRIPTS =
@@ -61,7 +60,7 @@ function removeLanguage({ nextUrl, cookies }: NextRequest) {
  * Handles requests before the pages.
  *
  * - removes the language from the address of the vault
- * - adds the content security policy and passes its nonce to the page
+ * - adds the content security policy, from which Next.js takes the nonce for the scripts
  */
 export function proxy(request: NextRequest) {
   const redirect = removeLanguage(request);
@@ -72,7 +71,6 @@ export function proxy(request: NextRequest) {
   const policy = buildPolicy(nonce);
   const headers = new Headers(request.headers);
   headers.set("content-security-policy", policy);
-  headers.set(NONCE_HEADER, nonce);
   const response = NextResponse.next({ request: { headers } });
   response.headers.set("content-security-policy", policy);
   return response;

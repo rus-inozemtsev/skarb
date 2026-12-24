@@ -100,9 +100,9 @@ export interface Messages {
   languages: string;
   ornament: string;
   features: { illustration: IllustrationName; title: string; text: string }[];
-  start: string;
-  openVault: string;
-  signIn: string;
+  /** Short name of the button that opens the vault, for a narrow screen. */
+  open: string;
+  openInBrowser: string;
   docs: string;
   download: string;
   downloadExtension: string;
@@ -173,9 +173,8 @@ export const messages: Record<Locale, Messages> = {
         text: "Скапіяваны пароль знікае з буфера праз 30 секунд, а сховішча блакуецца, калі вы адышлі.",
       },
     ],
-    openVault: "Адкрыць",
-    start: "Пачаць",
-    signIn: "Увайсці",
+    open: "Адкрыць",
+    openInBrowser: "Адкрыць у браўзеры",
     docs: "Дакументацыя",
     download: "Спампаваць для Mac",
     downloadExtension: "Спампаваць пашырэнне для Chrome",
@@ -355,9 +354,8 @@ export const messages: Record<Locale, Messages> = {
         text: "Скопированный пароль исчезает из буфера через 30 секунд, а хранилище блокируется, когда вы отошли.",
       },
     ],
-    openVault: "Открыть",
-    start: "Начать",
-    signIn: "Войти",
+    open: "Открыть",
+    openInBrowser: "Открыть в браузере",
     docs: "Документация",
     download: "Скачать для Mac",
     downloadExtension: "Скачать расширение для Chrome",
@@ -535,9 +533,8 @@ export const messages: Record<Locale, Messages> = {
         text: "A copied password leaves the clipboard in 30 seconds, and the vault locks when you step away.",
       },
     ],
-    openVault: "Open",
-    start: "Get started",
-    signIn: "Sign in",
+    open: "Open",
+    openInBrowser: "Open in the browser",
     docs: "Docs",
     download: "Download for Mac",
     downloadExtension: "Download the extension for Chrome",

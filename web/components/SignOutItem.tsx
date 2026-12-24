@@ -13,7 +13,6 @@ import { MENU_ITEM } from "@/lib/styles";
 import { flushDeletions } from "@/lib/sync";
 import { isSignedOut } from "@/lib/use-sync";
 import { clearStore, hasUnsent, readStore } from "@/lib/vault-store";
-import { forgetVisitor } from "@/lib/visitor";
 
 /** Ends the session of the user. A session that has already ended is not an error. */
 async function endSession(): Promise<void> {
@@ -45,7 +44,6 @@ export function SignOutItem() {
     await endSession();
     lock();
     await clearStore();
-    forgetVisitor();
     window.location.assign(LOCALES[locale]);
   };
 

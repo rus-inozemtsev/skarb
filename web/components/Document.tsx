@@ -1,16 +1,14 @@
 /**
  * @see https://nextjs.org/docs/app/api-reference/components/font#local-fonts
- * @see https://nextjs.org/docs/app/guides/preventing-flash-before-hydration
- * @see https://nextjs.org/docs/app/guides/content-security-policy#reading-the-nonce
+ * @see https://nextjs.org/docs/app/guides/content-security-policy
+ * @see https://nextjs.org/docs/app/api-reference/functions/connection
  */
 import localFont from "next/font/local";
-import { headers } from "next/headers";
+import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { CookieNotice } from "@/components/CookieNotice";
 import { type Locale, localPath } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import { NONCE_HEADER } from "@/lib/nonce";
-import { VISITOR_SCRIPT } from "@/lib/visitor";
 import "@/app/globals.css";
 
 const commissioner = localFont({
@@ -30,26 +28,18 @@ interface DocumentProps {
 /**
  * HTML document in one language.
  *
- * - runs the script that recognizes the visitor before the first paint
+ * - waits for a request, because the nonce of the scripts differs in every response
  * - shows the page and the message about cookies
  */
 export async function Document({ locale, children }: DocumentProps) {
-  const nonce = (await headers()).get(NONCE_HEADER) ?? undefined;
+  await connection();
   return (
     <html
       lang={locale}
       data-theme="dark"
       data-product="skarb"
       className={`${commissioner.variable} antialiased`}
-      suppressHydrationWarning
     >
-      <head>
-        <script
-          nonce={nonce}
-          dangerouslySetInnerHTML={{ __html: VISITOR_SCRIPT }}
-          suppressHydrationWarning
-        />
-      </head>
       <body>
         {children}
         <CookieNotice

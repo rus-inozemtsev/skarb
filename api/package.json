@@ -1,6 +1,6 @@
 {
   "name": "skarb-api",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "private": true,
   "scripts": {
     "dev": "bun run --watch src/index.ts",

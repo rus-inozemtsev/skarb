@@ -143,11 +143,10 @@ export function PrivacyEn() {
         <li>We set no cookies for ads or analytics.</li>
         <li>
           The local storage of your browser keeps two records: that you have
-          closed the message about cookies, and that you use the vault in this
-          browser. The second one is deleted when you sign out. The browser also
-          keeps the pages and the code of the vault with its language, so that
-          it opens without a connection. You can delete all this in the browser
-          settings.
+          closed the message about cookies, and the length of a new password
+          that you chose. The browser also keeps the pages and the code of the
+          vault with its language, so that it opens without a connection. You
+          can delete all this in the browser settings.
         </li>
         <li>
           The website works through Cloudflare. It receives your IP address and

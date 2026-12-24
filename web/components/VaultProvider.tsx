@@ -17,7 +17,6 @@ import type { VaultMessages } from "@/lib/messages";
 import type { Account, Session, Store, Vault } from "@/lib/types";
 import { type SyncState, useSync } from "@/lib/use-sync";
 import { clearStore, openStore, readStore, subscribe } from "@/lib/vault-store";
-import { rememberVisitor } from "@/lib/visitor";
 
 /** State of the vault and its actions. */
 interface VaultContext {
@@ -106,9 +105,6 @@ export function VaultProvider({
     );
   });
   const prepare = useEffectEvent(async () => {
-    if (session) {
-      rememberVisitor();
-    }
     if (session?.vault) {
       await openStore({ account: session.account, vault: session.vault });
     } else if (session) {

@@ -1,9 +1,12 @@
+/**
+ * @see https://tailwindcss.com/docs/responsive-design
+ */
 import { Brand } from "@/components/Brand";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { DOCS_URLS } from "@/lib/links";
 import { appPath, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
-import { TEXT_BUTTON } from "@/lib/styles";
+import { BRAND_BUTTON, PAGE_BUTTON } from "@/lib/styles";
 
 /** Properties of the header. */
 interface SiteHeaderProps {
@@ -12,26 +15,31 @@ interface SiteHeaderProps {
   paths?: Record<Locale, string>;
 }
 
-/** Header of the pages of the website. A visitor who uses the vault in this browser sees no link to the sign-in. */
+/**
+ * Header of the pages of the website.
+ *
+ * - shows the name, the link to the documentation, the languages and the button that opens the vault
+ * - moves the documentation and the languages to the second row on a narrow screen
+ */
 export function SiteHeader({ locale, paths }: SiteHeaderProps) {
-  const { docs, languages, signIn } = messages[locale];
+  const { docs, languages, open, openInBrowser } = messages[locale];
   return (
-    <header className="flex h-10 items-center gap-3 text-base sm:gap-6">
-      <span className="mr-auto">
-        <Brand locale={locale} />
-      </span>
-      <a
-        href={DOCS_URLS[locale]}
-        className={`lowercase max-sm:hidden ${TEXT_BUTTON}`}
-      >
-        {docs}
+    <header className="flex flex-wrap items-center gap-y-4 text-base">
+      <Brand locale={locale} />
+      <a href={appPath(locale)} className={`ml-auto md:hidden ${BRAND_BUTTON}`}>
+        {open}
       </a>
-      <LanguageSwitcher current={locale} label={languages} paths={paths} />
-      <a
-        href={appPath(locale)}
-        className={`lowercase signed-in:hidden ${TEXT_BUTTON}`}
-      >
-        {signIn}
+      <div className="flex items-center justify-between max-md:w-full md:ml-8 md:flex-1">
+        <a
+          href={DOCS_URLS[locale]}
+          className="lowercase underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-foreground/30"
+        >
+          {docs}
+        </a>
+        <LanguageSwitcher current={locale} label={languages} paths={paths} />
+      </div>
+      <a href={appPath(locale)} className={`ml-6 max-md:hidden ${PAGE_BUTTON}`}>
+        {openInBrowser}
       </a>
     </header>
   );
