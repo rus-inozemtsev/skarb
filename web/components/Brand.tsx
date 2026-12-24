@@ -20,7 +20,7 @@ export function Brand({ locale }: { locale: Locale }) {
         href={LOCALES[locale]}
         className="inline-flex items-center gap-2.5 text-xl font-semibold tracking-tight"
       >
-        <Pot className="size-8" />
+        <Pot className="size-8 text-brand-stitch" />
         Skarb
       </Link>
       <a
@@ -28,7 +28,7 @@ export function Brand({ locale }: { locale: Locale }) {
         className="group -mx-3 -mt-2 -mb-3.5 px-3 py-4 text-xs leading-none text-muted hover:text-foreground"
       >
         by{" "}
-        <span className="border-b border-foreground/25 group-hover:border-foreground">
+        <span className="border-b border-foreground/25 group-hover:border-brand-text">
           plotno
         </span>
       </a>

@@ -1,0 +1,142 @@
+/**
+ * Pictures of the advantages as cross-stitch patterns.
+ *
+ * Every pattern has the same number of rows and columns. The letter X marks a cross of the main
+ * color, the letter o marks a cross of the outline, and a dot marks an empty cell.
+ */
+export const ILLUSTRATIONS = {
+  /** Command sign from the keyboard. */
+  keyboard: [
+    ".ooo.....ooo.",
+    "o...o...o...o",
+    "o...o...o...o",
+    "o...o...o...o",
+    ".ooooooooooo.",
+    "....oXXXo....",
+    "....oX.Xo....",
+    "....oXXXo....",
+    ".ooooooooooo.",
+    "o...o...o...o",
+    "o...o...o...o",
+    "o...o...o...o",
+    ".ooo.....ooo.",
+  ],
+  /** Entry whose lines are covered with stitches. */
+  entry: [
+    ".............",
+    "ooooooooooooo",
+    "o...........o",
+    "o.X.X.X.X.X.o",
+    "o..X.X.X.X..o",
+    "o.X.X.X.X.X.o",
+    "o..X.X.X.X..o",
+    "o.X.X.X.X.X.o",
+    "o..X.X.X.X..o",
+    "o.X.X.X.X.X.o",
+    "o...........o",
+    "ooooooooooooo",
+    ".............",
+  ],
+  /** Single key. */
+  key: [
+    "......X......",
+    ".....X.X.....",
+    "....X.o.X....",
+    "...X.ooo.X...",
+    "....X.o.X....",
+    ".....X.X.....",
+    "......X......",
+    "......X......",
+    "......XXX....",
+    "......X......",
+    "......X......",
+    "......XXX....",
+    "......X......",
+  ],
+  /** Computer with the treasure inside. */
+  computer: [
+    ".............",
+    ".ooooooooooo.",
+    ".o.........o.",
+    ".o..XXXXX..o.",
+    ".o...XXX...o.",
+    ".o.XXX.XXX.o.",
+    ".o.XX...XX.o.",
+    ".o.XXX.XXX.o.",
+    ".o..XXXXX..o.",
+    ".o.........o.",
+    ".ooooooooooo.",
+    "ooooooooooooo",
+    ".............",
+  ],
+  /** Brackets of a program. */
+  code: [
+    ".............",
+    ".............",
+    ".......X.....",
+    "..oo...X.oo..",
+    ".oo....X..oo.",
+    "oo....X....oo",
+    "o.....X.....o",
+    "oo....X....oo",
+    ".oo..X....oo.",
+    "..oo.X...oo..",
+    ".....X.......",
+    ".............",
+    ".............",
+  ],
+  /** Hourglass. */
+  hourglass: [
+    ".ooooooooooo.",
+    "..o.......o..",
+    "..o.......o..",
+    "..oXXXXXXXo..",
+    "...oXXXXXo...",
+    "....oXXXo....",
+    ".....oXo.....",
+    "....o.X.o....",
+    "...o..X..o...",
+    "..o...X...o..",
+    "..o..XXX..o..",
+    "..o.XXXXX.o..",
+    ".ooooooooooo.",
+  ],
+  /** Document with a key. */
+  file: [
+    ".ooooooo.....",
+    ".o.....oo....",
+    ".o.....o.o...",
+    ".o.....o..o..",
+    ".o.....ooooo.",
+    ".o.........o.",
+    ".o.XXX.....o.",
+    ".o.X.XXXXX.o.",
+    ".o.XXX.X.X.o.",
+    ".o.........o.",
+    ".o.........o.",
+    ".o.........o.",
+    ".ooooooooooo.",
+  ],
+  /** Arrow that brings a new version. */
+  update: [
+    ".....XXX.....",
+    ".....XXX.....",
+    ".....XXX.....",
+    ".....XXX.....",
+    "..XXXXXXXXX..",
+    "...XXXXXXX...",
+    "....XXXXX....",
+    ".....XXX.....",
+    "o.....X.....o",
+    "o...........o",
+    "o...........o",
+    "o...........o",
+    "ooooooooooooo",
+  ],
+};
+
+/** Name of a picture. */
+export type IllustrationName = keyof typeof ILLUSTRATIONS;
+
+/** Number of rows and columns of every pattern. */
+export const GRID = 13;

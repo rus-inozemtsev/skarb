@@ -1,9 +1,10 @@
-import type { ReactNode } from "react";
+import { AccountMenu } from "@/components/AccountMenu";
 import { Brand } from "@/components/Brand";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { authPageUrl } from "@/lib/env";
+import { accountUrl, authPageUrl } from "@/lib/env";
 import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
+import { findAccount } from "@/lib/session";
 import { TEXT_BUTTON } from "@/lib/styles";
 
 /** Properties of the header. */
@@ -11,19 +12,30 @@ interface SiteHeaderProps {
   locale: Locale;
   /** Paths of the page in each language. */
   paths?: Record<Locale, string>;
-  /** Menu that takes the place of the languages and the link to the sign-in. */
-  menu?: ReactNode;
 }
 
-/** Header of the pages of the website. */
-export function SiteHeader({ locale, paths, menu }: SiteHeaderProps) {
+/**
+ * Header of the pages of the website.
+ *
+ * - shows the account menu to a signed-in visitor
+ * - shows the languages and the link to the sign-in to other visitors
+ */
+export async function SiteHeader({ locale, paths }: SiteHeaderProps) {
   const { languages, signIn } = messages[locale];
+  const account = await findAccount();
   return (
     <header className="flex h-10 items-center gap-3 text-base sm:gap-6">
       <span className="mr-auto">
         <Brand locale={locale} />
       </span>
-      {menu ?? (
+      {account ? (
+        <AccountMenu
+          locale={locale}
+          account={account}
+          accountUrl={accountUrl(locale)}
+          paths={paths}
+        />
+      ) : (
         <>
           <LanguageSwitcher current={locale} label={languages} paths={paths} />
           <a href={authPageUrl(locale, "/sign-in")} className={TEXT_BUTTON}>

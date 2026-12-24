@@ -1,5 +1,6 @@
 import { ApiError } from "@/lib/api";
 import { WrongPasswordError } from "@/lib/crypto";
+import type { IllustrationName } from "@/lib/illustrations";
 import type { Locale } from "@/lib/locales";
 
 /** Texts of the vault. */
@@ -84,7 +85,7 @@ export interface Messages {
   lead: string;
   languages: string;
   ornament: string;
-  features: { title: string; text: string }[];
+  features: { illustration: IllustrationName; title: string; text: string }[];
   start: string;
   openVault: string;
   signIn: string;
@@ -106,34 +107,42 @@ export const messages: Record<Locale, Messages> = {
     ornament: "Арнамент «Скарб»: гаршчок са скарбам з чырвоных крыжыкаў",
     features: [
       {
+        illustration: "keyboard",
         title: "Усё з клавіятуры",
         text: "Знайсці, скапіяваць, дадаць, змяніць і заблакаваць можна без мышы. На Mac акно адкрываецца праз ⌃⌥⌘P.",
       },
       {
+        illustration: "entry",
         title: "Шыфруецца ўвесь запіс",
         text: "Не толькі пароль, але і назва, адрас, лагін, нататкі і файлы. Нават уладальнік сервера не можа прачытаць вашы паролі.",
       },
       {
+        illustration: "key",
         title: "Адзін майстар-пароль",
         text: "Ён не пакідае вашу прыладу. Калі вы яго забудзеце, аднавіць паролі не зможа ніхто, нават мы.",
       },
       {
+        illustration: "computer",
         title: "Працуе без інтэрнэту",
         text: "Праграма для Mac трымае зашыфраванае сховішча на вашым камп’ютары. Акаўнт патрэбны толькі для сінхранізацыі.",
       },
       {
+        illustration: "code",
         title: "Адкрыты код",
         text: "Код апублікаваны на GitHub па ліцэнзіі Apache 2.0, і вы можаце праверыць, як усё шыфруецца.",
       },
       {
+        illustration: "hourglass",
         title: "Прыбірае за сабой",
         text: "Скапіяваны пароль знікае з буфера праз 30 секунд, а сховішча блакуецца, калі вы адышлі.",
       },
       {
+        illustration: "file",
         title: "Файлы побач з паролем",
         text: "Да запісу можна прымацаваць ключы SSH, сертыфікаты і іншыя файлы. Яны, як і іх назвы, шыфруюцца на вашай прыладзе.",
       },
       {
+        illustration: "update",
         title: "Знаходзіць абнаўленні",
         text: "Праграма для Mac сама знаходзіць новую версію і ўсталёўвае яе, калі вы пагодзіцеся.",
       },
@@ -246,34 +255,42 @@ export const messages: Record<Locale, Messages> = {
     ornament: "Орнамент «Скарб»: горшок с кладом из красных крестиков",
     features: [
       {
+        illustration: "keyboard",
         title: "Всё с клавиатуры",
         text: "Найти, скопировать, добавить, изменить и заблокировать можно без мыши. На Mac окно открывается по ⌃⌥⌘P.",
       },
       {
+        illustration: "entry",
         title: "Шифруется вся запись",
         text: "Не только пароль, но и название, адрес, логин, заметки и файлы. Даже владелец сервера не может прочитать ваши пароли.",
       },
       {
+        illustration: "key",
         title: "Один мастер-пароль",
         text: "Он не покидает ваше устройство. Если вы его забудете, восстановить пароли не сможет никто, даже мы.",
       },
       {
+        illustration: "computer",
         title: "Работает без интернета",
         text: "Приложение для Mac держит зашифрованное хранилище на вашем компьютере. Аккаунт нужен только для синхронизации.",
       },
       {
+        illustration: "code",
         title: "Открытый код",
         text: "Код опубликован на GitHub по лицензии Apache 2.0, и вы можете проверить, как всё шифруется.",
       },
       {
+        illustration: "hourglass",
         title: "Убирает за собой",
         text: "Скопированный пароль исчезает из буфера через 30 секунд, а хранилище блокируется, когда вы отошли.",
       },
       {
+        illustration: "file",
         title: "Файлы рядом с паролем",
         text: "К записи можно приложить ключи SSH, сертификаты и другие файлы. Они, как и их имена, шифруются на вашем устройстве.",
       },
       {
+        illustration: "update",
         title: "Находит обновления",
         text: "Приложение для Mac само находит новую версию и ставит её, когда вы согласитесь.",
       },
@@ -385,34 +402,42 @@ export const messages: Record<Locale, Messages> = {
     ornament: "The “Skarb” ornament: a pot of treasure in red cross-stitches",
     features: [
       {
+        illustration: "keyboard",
         title: "Keyboard friendly",
         text: "Find, copy, add, edit and lock without a mouse. On a Mac, ⌃⌥⌘P opens the window.",
       },
       {
+        illustration: "entry",
         title: "The whole entry is encrypted",
         text: "Not only the password but also the name, the address, the login, the notes and the files. Even the owner of the server cannot read your passwords.",
       },
       {
+        illustration: "key",
         title: "One master password",
         text: "It never leaves your device. If you forget it, nobody can recover your passwords, not even us.",
       },
       {
+        illustration: "computer",
         title: "Works offline",
         text: "The Mac app keeps the encrypted vault on your computer. An account is needed only to sync.",
       },
       {
+        illustration: "code",
         title: "Open source",
         text: "The code is on GitHub under the Apache 2.0 license, and you can check how everything is encrypted.",
       },
       {
+        illustration: "hourglass",
         title: "Cleans up after itself",
         text: "A copied password leaves the clipboard in 30 seconds, and the vault locks when you step away.",
       },
       {
+        illustration: "file",
         title: "Files next to passwords",
         text: "Attach SSH keys, certificates and other files to an entry. They are encrypted on your device together with their names.",
       },
       {
+        illustration: "update",
         title: "Finds updates",
         text: "The Mac app finds a new version by itself and installs it when you agree.",
       },

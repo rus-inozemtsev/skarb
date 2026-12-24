@@ -1,6 +1,8 @@
 /**
  * @see https://nextjs.org/docs/app/api-reference/functions/headers
+ * @see https://react.dev/reference/react/cache
  */
+import { cache } from "react";
 import { headers } from "next/headers";
 import { apiUrl } from "@/lib/env";
 import type { Account, Vault } from "@/lib/types";
@@ -31,6 +33,25 @@ async function request<T>(path: string, cookie: string): Promise<T | null> {
   }
   return response.json();
 }
+
+/**
+ * Returns the account of the visitor for the header of a page.
+ *
+ * - sends one request for all components of a page
+ * - returns null if the visitor is not signed in or the Skarb API is not available
+ */
+export const findAccount = cache(async (): Promise<Account | null> => {
+  const cookie = (await headers()).get("cookie");
+  if (!cookie) {
+    return null;
+  }
+  try {
+    return await request<Account>("/api/me", cookie);
+  } catch (error) {
+    console.error("The account for the header was not loaded", error);
+    return null;
+  }
+});
 
 /**
  * Returns the account and the encrypted vault of the visitor.

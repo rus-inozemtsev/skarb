@@ -27,6 +27,7 @@ export function Document({ locale, children }: DocumentProps) {
     <html
       lang={locale}
       data-theme="dark"
+      data-product="skarb"
       className={`${commissioner.variable} antialiased`}
     >
       <body>
