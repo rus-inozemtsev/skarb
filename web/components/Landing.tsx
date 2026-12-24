@@ -6,7 +6,7 @@ import { Illustration } from "@/components/Illustration";
 import { Pot } from "@/components/Pot";
 import { SiteHeader } from "@/components/SiteHeader";
 import { appPath, type Locale } from "@/lib/locales";
-import { DOWNLOAD_URL } from "@/lib/links";
+import { DOCS_URLS, DOWNLOAD_URL, EXTENSION_URL } from "@/lib/links";
 import { messages } from "@/lib/messages";
 import { BRAND_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 
@@ -35,6 +35,17 @@ export function Landing({ locale }: { locale: Locale }) {
                 className={`hidden sm:inline ${TEXT_BUTTON}`}
               >
                 {texts.download}
+              </a>
+            </div>
+            <div className="mt-4 hidden flex-wrap items-center gap-x-6 gap-y-3 sm:flex">
+              <a href={EXTENSION_URL} className={TEXT_BUTTON}>
+                {texts.downloadExtension}
+              </a>
+              <a
+                href={`${DOCS_URLS[locale]}/browser-extension#chrome`}
+                className={TEXT_BUTTON}
+              >
+                {texts.extensionGuide}
               </a>
             </div>
           </div>

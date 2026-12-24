@@ -58,6 +58,20 @@ export function PrivacyEn() {
           computer.
         </li>
       </ul>
+      <h2>The browser extension</h2>
+      <ul>
+        <li>
+          The extension reads a page only after you click its icon. It gets the
+          logins from the app on your computer and sends them neither to us nor
+          to GitHub.
+        </li>
+        <li>
+          If you installed the extension by hand, it asks GitHub for the latest
+          version when you open its window, at most once a day. GitHub sees your
+          IP address, but nothing about the page or your logins. The extension
+          for Safari is updated with the app and does not do this.
+        </li>
+      </ul>
       <h2>The copy in the browser</h2>
       <ul>
         <li>
