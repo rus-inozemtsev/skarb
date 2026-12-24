@@ -12,7 +12,7 @@ import {
 import type { VaultMessages } from "@/lib/messages";
 import { describeKeys } from "@/lib/keys";
 import { useShortcuts } from "@/lib/shortcuts";
-import { FIELD, QUIET_BUTTON, SECONDARY_BUTTON } from "@/lib/styles";
+import { FIELD, QUIET_BUTTON } from "@/lib/styles";
 import type { Entry, Item } from "@/lib/types";
 
 /** Properties of the entry form. */
@@ -141,7 +141,7 @@ export function EntryDialog({
                 aria-pressed={option === length}
                 onClick={() => generate(option)}
                 title={describeKeys(`⌥${index + 1}`)}
-                className={`min-w-10 px-2 ${SECONDARY_BUTTON} ${option === length ? "ui-selected" : ""}`}
+                className={`min-w-10 px-2 ${QUIET_BUTTON} ${option === length ? "ui-selected" : ""}`}
               >
                 {option}
               </button>
