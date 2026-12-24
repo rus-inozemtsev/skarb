@@ -2,37 +2,32 @@
 
 import { useState } from "react";
 import { PasswordField } from "@/components/PasswordField";
+import { useVault } from "@/components/VaultProvider";
 import { send } from "@/lib/api";
 import { openVault } from "@/lib/crypto";
-import type { VaultMessages } from "@/lib/messages";
 import { ACTION_BUTTON, DANGER_BUTTON, QUIET_BUTTON } from "@/lib/styles";
-import type { Vault } from "@/lib/types";
 import { useTask } from "@/lib/use-task";
-
-/** Properties of the form that opens a vault. */
-interface UnlockVaultProps {
-  texts: VaultMessages;
-  vault: Vault;
-  onUnlock: (key: CryptoKey) => void;
-  onDelete: () => void;
-}
+import { clearStore } from "@/lib/vault-store";
 
 /** Form that opens the vault with the master password, or deletes the vault. */
-export function UnlockVault({
-  texts,
-  vault,
-  onUnlock,
-  onDelete,
-}: UnlockVaultProps) {
+export function UnlockVault() {
+  const { texts, vault, open } = useVault();
   const [password, setPassword] = useState("");
   const [isHintVisible, setIsHintVisible] = useState(false);
   const { error, isBusy, run } = useTask(texts);
+
+  if (!vault) {
+    return null;
+  }
+
+  const unlock = async () => open(vault, await openVault(vault, password));
 
   const deleteVault = () => {
     if (window.confirm(texts.deleteVaultConfirm)) {
       void run(async () => {
         await send("DELETE", "/api/vault");
-        onDelete();
+        await clearStore();
+        window.location.reload();
       });
     }
   };
@@ -43,7 +38,7 @@ export function UnlockVault({
         className="flex flex-col gap-4"
         onSubmit={(event) => {
           event.preventDefault();
-          void run(async () => onUnlock(await openVault(vault, password)));
+          void run(unlock);
         }}
       >
         <h1 className="mb-2 text-2xl">{texts.unlockTitle}</h1>

@@ -5,13 +5,7 @@
 import { cache } from "react";
 import { headers } from "next/headers";
 import { apiUrl } from "@/lib/env";
-import type { Account, Vault } from "@/lib/types";
-
-/** Data of a signed-in visitor. */
-interface Session {
-  account: Account;
-  vault: Vault | null;
-}
+import type { Account, Session, Vault } from "@/lib/types";
 
 /**
  * Requests data of the visitor from the Skarb API.
@@ -35,37 +29,27 @@ async function request<T>(path: string, cookie: string): Promise<T | null> {
 }
 
 /**
- * Returns the account of the visitor for the header of a page.
- *
- * - sends one request for all components of a page
- * - returns null if the visitor is not signed in or the Skarb API is not available
- */
-export const findAccount = cache(async (): Promise<Account | null> => {
-  const cookie = (await headers()).get("cookie");
-  if (!cookie) {
-    return null;
-  }
-  try {
-    return await request<Account>("/api/me", cookie);
-  } catch (error) {
-    console.error("The account for the header was not loaded", error);
-    return null;
-  }
-});
-
-/**
  * Returns the account and the encrypted vault of the visitor.
  *
- * - returns null if the request has no cookies or the visitor is not signed in
+ * - loads them once for all components of a page
+ * - returns null if the visitor is not signed in
+ * - returns undefined if the Skarb API is not available
  */
-export async function getSession(): Promise<Session | null> {
-  const cookie = (await headers()).get("cookie");
-  if (!cookie) {
-    return null;
-  }
-  const [account, answer] = await Promise.all([
-    request<Account>("/api/me", cookie),
-    request<{ vault: Vault | null }>("/api/vault", cookie),
-  ]);
-  return account && answer && { account, vault: answer.vault };
-}
+export const findSession = cache(
+  async (): Promise<Session | null | undefined> => {
+    const cookie = (await headers()).get("cookie");
+    if (!cookie) {
+      return null;
+    }
+    try {
+      const [account, answer] = await Promise.all([
+        request<Account>("/api/me", cookie),
+        request<{ vault: Vault | null }>("/api/vault", cookie),
+      ]);
+      return account && answer && { account, vault: answer.vault };
+    } catch (error) {
+      console.error("The session was not loaded", error);
+      return undefined;
+    }
+  },
+);

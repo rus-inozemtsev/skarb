@@ -15,7 +15,7 @@ import type { Vault } from "@/lib/types";
 interface PasswordDialogProps {
   texts: VaultMessages;
   vault: Vault;
-  onChange: (vault: Vault) => void;
+  onChange: (vault: Vault) => Promise<void>;
   onClose: () => void;
 }
 
@@ -39,7 +39,7 @@ export function PasswordDialog({
       ...changed,
       previousKey: vault.wrappedKey,
     });
-    onChange(changed);
+    await onChange(changed);
   };
 
   return (

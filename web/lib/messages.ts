@@ -1,5 +1,3 @@
-import { ApiError } from "@/lib/api";
-import { WrongPasswordError } from "@/lib/crypto";
 import type { IllustrationName } from "@/lib/illustrations";
 import type { Locale } from "@/lib/locales";
 
@@ -73,7 +71,21 @@ export interface VaultMessages {
   fileTooLarge: string;
   folder: string;
   storageFull: string;
-
+  install: string;
+  installIos: string;
+  installSafari: string;
+  newVersion: string;
+  noCopy: string;
+  offline: string;
+  offlineTitle: string;
+  retry: string;
+  savedHere: string;
+  signInAgain: string;
+  syncing: string;
+  syncNow: string;
+  synced: string;
+  unsent: string;
+  update: string;
   wrongPassword: string;
 }
 
@@ -158,7 +170,7 @@ export const messages: Record<Locale, Messages> = {
         text: "Скапіяваны пароль знікае з буфера праз 30 секунд, а сховішча блакуецца, калі вы адышлі.",
       },
     ],
-    openVault: "Адкрыць мае паролі",
+    openVault: "Адкрыць",
     start: "Пачаць",
     signIn: "Увайсці",
     docs: "Дакументацыя",
@@ -170,11 +182,31 @@ export const messages: Record<Locale, Messages> = {
     },
     cookies: {
       title: "Паведамленне пра cookie",
-      text: "Cookie патрэбныя толькі для ўваходу ў акаўнт. Для рэкламы і аналітыкі мы іх не ставім.",
+      text: "Cookie патрэбныя толькі для ўваходу ў акаўнт і мовы. Для рэкламы і аналітыкі мы іх не ставім.",
       more: "Падрабязней",
       close: "Зразумела",
     },
     vault: {
+      install: "Усталяваць",
+      installIos:
+        "Націсніце кнопку са стрэлкай уверх (Share, «Поделиться»), потым «Add to Home Screen» («На экран „Домой“»). Праграма на экране трымае даныя асобна ад Safari, таму ўвайсці трэба будзе яшчэ раз.",
+      installSafari:
+        "У радку меню выберыце File («Файл»), потым Add to Dock («Добавить в Dock»).",
+      newVersion: "Ёсць новая версія",
+      noCopy:
+        "У гэтым браўзеры яшчэ няма копіі вашага сховішча. Падключыцеся да інтэрнэту і паспрабуйце зноў.",
+      offline: "Няма сувязі. Для гэтага патрэбны інтэрнэт.",
+      offlineTitle: "Няма сувязі",
+      retry: "Паспрабаваць зноў",
+      savedHere:
+        "Няма сувязі. Змены застаюцца ў гэтым браўзеры зашыфраванымі і будуць адпраўлены пазней.",
+      signInAgain: "Увайдзіце, каб сінхранізаваць",
+      syncing: "Сінхранізуем…",
+      syncNow: "Сінхранізаваць",
+      synced: "Сінхранізавана:",
+      unsent:
+        "Некаторыя змены не трапілі ў ваш акаўнт. Калі выйсці зараз, яны знікнуць. Выйсці?",
+      update: "Абнавіць",
       hint: "Падказка, неабавязкова",
       hintLabel: "Падказка",
       hintWarning:
@@ -317,7 +349,7 @@ export const messages: Record<Locale, Messages> = {
         text: "Скопированный пароль исчезает из буфера через 30 секунд, а хранилище блокируется, когда вы отошли.",
       },
     ],
-    openVault: "Открыть мои пароли",
+    openVault: "Открыть",
     start: "Начать",
     signIn: "Войти",
     docs: "Документация",
@@ -329,11 +361,30 @@ export const messages: Record<Locale, Messages> = {
     },
     cookies: {
       title: "Сообщение о cookie",
-      text: "Cookie нужны только для входа в аккаунт. Для рекламы и аналитики мы их не ставим.",
+      text: "Cookie нужны только для входа в аккаунт и языка. Для рекламы и аналитики мы их не ставим.",
       more: "Подробнее",
       close: "Понятно",
     },
     vault: {
+      install: "Установить",
+      installIos:
+        "Нажмите «Поделиться», затем «На экран „Домой“». Приложение на экране хранит данные отдельно от Safari, поэтому войти нужно будет ещё раз.",
+      installSafari: "В строке меню выберите «Файл», затем «Добавить в Dock».",
+      newVersion: "Есть новая версия",
+      noCopy:
+        "В этом браузере ещё нет копии вашего хранилища. Подключитесь к интернету и попробуйте снова.",
+      offline: "Нет связи. Для этого нужен интернет.",
+      offlineTitle: "Нет связи",
+      retry: "Попробовать снова",
+      savedHere:
+        "Нет связи. Изменения остаются в этом браузере зашифрованными и отправятся позже.",
+      signInAgain: "Войдите, чтобы синхронизировать",
+      syncing: "Синхронизируем…",
+      syncNow: "Синхронизировать",
+      synced: "Синхронизировано:",
+      unsent:
+        "Некоторые изменения не попали в ваш аккаунт. Если выйти сейчас, они пропадут. Выйти?",
+      update: "Обновить",
       hint: "Подсказка, необязательно",
       hintLabel: "Подсказка",
       hintWarning:
@@ -475,7 +526,7 @@ export const messages: Record<Locale, Messages> = {
         text: "A copied password leaves the clipboard in 30 seconds, and the vault locks when you step away.",
       },
     ],
-    openVault: "Open my passwords",
+    openVault: "Open",
     start: "Get started",
     signIn: "Sign in",
     docs: "Docs",
@@ -487,11 +538,30 @@ export const messages: Record<Locale, Messages> = {
     },
     cookies: {
       title: "Cookie notice",
-      text: "We use cookies only to keep you signed in. We set none for ads or analytics.",
+      text: "We use cookies only for signing in and for the language. We set none for ads or analytics.",
       more: "Learn more",
       close: "Got it",
     },
     vault: {
+      install: "Install",
+      installIos:
+        "Tap Share, then “Add to Home Screen”. The app on the Home Screen keeps its data apart from Safari, so you will sign in once more.",
+      installSafari: "In the menu bar choose “File”, then “Add to Dock”.",
+      newVersion: "A new version is available",
+      noCopy:
+        "This browser has no copy of your vault yet. Connect to the internet and try again.",
+      offline: "No connection. This needs the internet.",
+      offlineTitle: "No connection",
+      retry: "Try again",
+      savedHere:
+        "No connection. Changes stay encrypted in this browser and will be sent later.",
+      signInAgain: "Sign in to sync",
+      syncing: "Syncing…",
+      syncNow: "Sync now",
+      synced: "Synced:",
+      unsent:
+        "Some changes have not reached your account. If you sign out now, they will be lost. Sign out?",
+      update: "Update",
       hint: "Hint, optional",
       hintLabel: "Hint",
       hintWarning:
@@ -575,29 +645,3 @@ export const messages: Record<Locale, Messages> = {
     },
   },
 };
-
-/** Returns the text of an error for the user. */
-export function errorText(texts: VaultMessages, error: unknown): string {
-  if (error instanceof WrongPasswordError) {
-    return texts.wrongPassword;
-  }
-  switch (error instanceof ApiError ? error.code : "") {
-    case "file_too_large":
-      return texts.fileTooLarge;
-    case "hint_reveals":
-      return texts.hintReveals;
-    case "not_a_file":
-      return texts.folder;
-    case "storage_full":
-      return texts.storageFull;
-    case "vault_changed":
-    case "item_changed":
-      return texts.changed;
-    case "vault_exists":
-      return texts.vaultExists;
-    case "too_many_items":
-      return texts.tooMany;
-    default:
-      return texts.failed;
-  }
-}

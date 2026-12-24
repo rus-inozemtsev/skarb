@@ -8,8 +8,7 @@
 
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
-import { type Locale, localPath } from "@/lib/locales";
-import { messages } from "@/lib/messages";
+import type { Messages } from "@/lib/messages";
 import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 
 /** Key of the local storage record about the closed notice. */
@@ -63,13 +62,20 @@ function trackSpace(notice: HTMLElement) {
   };
 }
 
+/** Properties of the message about cookies. */
+interface CookieNoticeProps {
+  texts: Messages["cookies"];
+  /** Path of the privacy policy. */
+  privacyPath: string;
+}
+
 /**
  * Message about cookies over the page.
  *
  * - appears in the browser if the visitor has not closed it earlier
  * - shows the text with a link to the privacy policy and the close button
  */
-export function CookieNotice({ locale }: { locale: Locale }) {
+export function CookieNotice({ texts, privacyPath }: CookieNoticeProps) {
   const wasClosed = useSyncExternalStore(
     subscribe,
     isClosedEarlier,
@@ -79,19 +85,15 @@ export function CookieNotice({ locale }: { locale: Locale }) {
   if (wasClosed || isClosed) {
     return null;
   }
-  const texts = messages[locale].cookies;
   return (
     <aside
       ref={trackSpace}
       aria-label={texts.title}
-      className="fixed inset-x-4 bottom-4 z-30 flex flex-col items-start gap-3 rounded-panel border border-line bg-surface p-4 text-base shadow-lg sm:left-auto sm:max-w-sm"
+      className="fixed inset-x-4 bottom-[calc(1rem+var(--bottom-bar))] z-30 flex flex-col items-start gap-3 rounded-panel border border-line bg-surface p-4 text-base shadow-lg sm:left-auto sm:max-w-sm"
     >
       <p className="leading-snug">
         {texts.text}{" "}
-        <Link
-          href={localPath(locale, "/legal/privacy")}
-          className={TEXT_BUTTON}
-        >
+        <Link href={privacyPath} className={TEXT_BUTTON}>
           {texts.more}
         </Link>
       </p>

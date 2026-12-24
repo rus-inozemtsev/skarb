@@ -3,7 +3,7 @@
  * @see https://nextjs.org/docs/app/api-reference/functions/connection
  * @see https://nextjs.org/docs/app/getting-started/images#local-images
  */
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { StaticImageData } from "next/image";
 import { connection } from "next/server";
 import { publicUrl } from "@/lib/env";
@@ -15,7 +15,7 @@ import previewEn from "@/images/preview-en.png";
 import previewRu from "@/images/preview-ru.png";
 
 /** Color of the browser interface around the page. */
-export const THEME_COLOR = "oklch(14.7% 0.004 49.25)";
+export const THEME_COLOR = "#0c0a09";
 
 /** Preview pictures of the website by language. */
 const PREVIEWS: Record<Locale, StaticImageData> = {
@@ -89,3 +89,17 @@ export async function legalMetadata(
     legalPaths(slug),
   );
 }
+
+/** Metadata of the vault. */
+export const appMetadata: Metadata = {
+  title: "Skarb",
+  robots: { index: false },
+  appleWebApp: { capable: true, title: "Skarb", statusBarStyle: "black" },
+};
+
+/** Settings of the window of the vault. It covers the whole screen of a phone. */
+export const appViewport: Viewport = {
+  themeColor: THEME_COLOR,
+  colorScheme: "dark",
+  viewportFit: "cover",
+};

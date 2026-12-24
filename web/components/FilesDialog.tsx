@@ -6,8 +6,10 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { formatSize } from "@/lib/files";
-import { errorText, type VaultMessages } from "@/lib/messages";
-import { DROP_TARGET, ACTION_BUTTON, QUIET_BUTTON } from "@/lib/styles";
+import { DialogTitle } from "@/components/DialogTitle";
+import { errorText } from "@/lib/errors";
+import type { VaultMessages } from "@/lib/messages";
+import { ACTION_BUTTON, DIALOG, DROP_TARGET, QUIET_BUTTON } from "@/lib/styles";
 import type { AttachedFile, Item } from "@/lib/types";
 
 /** Properties of the window with the files of an entry. */
@@ -82,12 +84,16 @@ export function FilesDialog({
       onClose={onClose}
       aria-labelledby="files-title"
       data-drop-entry={item.id}
-      className={`m-auto w-[calc(100%-2rem)] max-w-dialog rounded-panel border border-line bg-surface p-6 text-sm text-foreground backdrop:bg-black/70 ${isTarget ? DROP_TARGET : ""}`}
+      className={`${DIALOG} ${isTarget ? DROP_TARGET : ""}`}
     >
       <div className="flex flex-col gap-4">
-        <h2 id="files-title" className="mb-1 text-lg wrap-anywhere">
+        <DialogTitle
+          id="files-title"
+          backLabel={texts.close}
+          onBack={() => dialog.current?.close()}
+        >
           {texts.files}: {item.name}
-        </h2>
+        </DialogTitle>
         {files.length > 0 ? (
           <ul className="border-t border-line">
             {files.map((file) => (

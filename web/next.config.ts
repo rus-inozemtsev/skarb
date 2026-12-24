@@ -11,6 +11,12 @@ const nextConfig: NextConfig = {
   output: "standalone",
   reactCompiler: true,
   redirects: async () => [
+    { source: "/about", destination: "/", permanent: true },
+    {
+      source: "/:locale(be|ru)/about",
+      destination: "/:locale",
+      permanent: true,
+    },
     { source: "/en", destination: "/", permanent: true },
     { source: "/en/:path*", destination: "/:path*", permanent: true },
   ],
@@ -21,6 +27,16 @@ const nextConfig: NextConfig = {
         { key: "X-Frame-Options", value: "DENY" },
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      ],
+    },
+    {
+      source: "/sw.js",
+      headers: [
+        { key: "Cache-Control", value: "private, no-cache" },
+        {
+          key: "Content-Security-Policy",
+          value: "default-src 'none'; connect-src 'self'",
+        },
       ],
     },
   ],

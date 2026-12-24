@@ -49,7 +49,7 @@ export function EntryRow({
           row?.scrollIntoView({ block: "nearest" });
         }
       }}
-      className={`-mx-3 flex items-center gap-x-1 border-b border-line px-3 py-2.5 max-sm:flex-wrap ${isSelected ? "pointer-fine:bg-hover" : ""} ${isTarget ? DROP_TARGET : ""}`}
+      className={`-mx-3 flex items-center gap-x-1 border-b border-line px-3 py-2.5 max-sm:flex-wrap max-sm:gap-x-0 ${isSelected ? "pointer-fine:bg-hover" : ""} ${isTarget ? DROP_TARGET : ""}`}
       data-drop-entry={item.id}
     >
       <div className="mr-auto min-w-0 max-sm:w-full">
@@ -71,7 +71,11 @@ export function EntryRow({
         <p className="truncate text-muted">{item.login}</p>
       </div>
       {item.password && (
-        <button type="button" onClick={onCopyPassword} className={QUIET_BUTTON}>
+        <button
+          type="button"
+          onClick={onCopyPassword}
+          className={`max-sm:-ml-2.5 ${QUIET_BUTTON}`}
+        >
           {texts.copyPassword}
         </button>
       )}

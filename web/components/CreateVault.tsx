@@ -3,23 +3,17 @@
 import { useState } from "react";
 import { HintField } from "@/components/HintField";
 import { PasswordField } from "@/components/PasswordField";
+import { useVault } from "@/components/VaultProvider";
 import { send } from "@/lib/api";
 import { createVault } from "@/lib/crypto";
 import { revealsPassword } from "@/lib/hint";
-import type { VaultMessages } from "@/lib/messages";
 import { MIN_PASSWORD_LENGTH } from "@/lib/password-rules";
 import { ACTION_BUTTON } from "@/lib/styles";
-import type { Vault } from "@/lib/types";
 import { useTask } from "@/lib/use-task";
 
-/** Properties of the form that creates a vault. */
-interface CreateVaultProps {
-  texts: VaultMessages;
-  onCreate: (created: { vault: Vault; key: CryptoKey }) => void;
-}
-
 /** Form that creates a vault with a master password. */
-export function CreateVault({ texts, onCreate }: CreateVaultProps) {
+export function CreateVault() {
+  const { texts, replace } = useVault();
   const [password, setPassword] = useState("");
   const [repeated, setRepeated] = useState("");
   const [hint, setHint] = useState("");
@@ -29,7 +23,7 @@ export function CreateVault({ texts, onCreate }: CreateVaultProps) {
     run(async () => {
       const created = await createVault(password, hint);
       await send("POST", "/api/vault", created.vault);
-      onCreate(created);
+      await replace(created.vault, created.key);
     });
 
   return (

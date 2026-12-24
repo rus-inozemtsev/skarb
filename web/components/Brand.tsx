@@ -18,6 +18,7 @@ export function Brand({ locale }: { locale: Locale }) {
     <span className="inline-flex items-center gap-2">
       <Link
         href={LOCALES[locale]}
+        prefetch={false}
         className="inline-flex items-center gap-2.5 text-xl font-semibold tracking-tight"
       >
         <Pot className="size-8 text-brand-stitch" />

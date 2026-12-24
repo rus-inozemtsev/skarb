@@ -3,7 +3,7 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItem/webkitGetAsEntry
  * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#style
  */
-import { ApiError, downloadFile, uploadFile } from "@/lib/api";
+import { ApiError, downloadFile } from "@/lib/api";
 import {
   decryptFile,
   decryptFileInfo,
@@ -11,9 +11,13 @@ import {
   encryptFileInfo,
 } from "@/lib/crypto";
 import type { AttachedFile, EncryptedFile } from "@/lib/types";
+import { changeStore, keepContents, readContents } from "@/lib/vault-store";
 
 /** Largest size of a file, in bytes. */
 const MAX_FILE_SIZE = 10_000_000;
+
+/** Largest size of all files of a vault together, in bytes. */
+const MAX_TOTAL_SIZE = 200_000_000;
 
 /** Units of the size of a file, each a thousand times larger than the previous one. */
 const UNITS = ["byte", "kilobyte", "megabyte"];
@@ -69,31 +73,51 @@ export function getDroppedFiles(event: DragEvent): File[] {
 }
 
 /**
- * Encrypts a file and adds it to an entry.
+ * Encrypts a file and adds it to an entry on this device.
  *
- * - rejects a file that is too large
+ * - rejects a file that is too large, alone or together with the other files
  * - encrypts the name, the size and the contents
- * - uploads the result
+ * - saves the result in the copy of the vault
  */
 export async function attachFile(
   key: CryptoKey,
   itemId: string,
   file: File,
-): Promise<AttachedFile> {
+  usedSpace: number,
+): Promise<void> {
   const { name, size } = file;
   if (size > MAX_FILE_SIZE) {
     throw new ApiError("file_too_large");
+  }
+  if (usedSpace + size > MAX_TOTAL_SIZE) {
+    throw new ApiError("storage_full");
   }
   const id = crypto.randomUUID();
   const bytes = new Uint8Array(await file.arrayBuffer());
   const info = await encryptFileInfo(key, itemId, id, { name, size });
   const contents = await encryptFile(key, itemId, id, bytes);
-  await uploadFile({ id, itemId, info }, contents);
-  return { id, itemId, name, size };
+  await changeStore(
+    (store) => ({
+      ...store,
+      files: [...store.files, { id, itemId, info, isNew: true }],
+    }),
+    { id, bytes: contents },
+  );
+}
+
+/** Returns the encrypted contents of a file. Downloads and keeps them if this device does not have them. */
+async function loadContents(id: string): Promise<Uint8Array<ArrayBuffer>> {
+  const saved = await readContents(id);
+  if (saved) {
+    return saved;
+  }
+  const bytes = await downloadFile(id);
+  await keepContents({ id, bytes });
+  return bytes;
 }
 
 /**
- * Downloads a file and saves it on the device.
+ * Saves a decrypted file on the device.
  *
  * - decrypts the contents
  * - passes them to the browser as a download of an unknown type
@@ -102,7 +126,7 @@ export async function saveFile(
   key: CryptoKey,
   { id, itemId, name }: AttachedFile,
 ): Promise<void> {
-  const bytes = await decryptFile(key, itemId, id, await downloadFile(id));
+  const bytes = await decryptFile(key, itemId, id, await loadContents(id));
   const url = URL.createObjectURL(
     new Blob([bytes], { type: "application/octet-stream" }),
   );

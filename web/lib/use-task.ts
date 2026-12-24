@@ -2,7 +2,8 @@
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame
  */
 import { useState } from "react";
-import { errorText, type VaultMessages } from "@/lib/messages";
+import { errorText } from "@/lib/errors";
+import type { VaultMessages } from "@/lib/messages";
 
 /** Waits until the browser has drawn the current state of the page. */
 function nextPaint(): Promise<void> {

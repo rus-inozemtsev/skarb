@@ -4,6 +4,8 @@
 @import "tailwindcss";
 @import "./plotno.css";
 
+@custom-variant signed-in (&:where([data-signed-in] *));
+
 @theme {
   --animate-stitch: stitch 350ms ease-out backwards;
 
@@ -18,6 +20,23 @@
 @layer base {
   body {
     @apply bg-background text-lg text-foreground;
+  }
+
+  :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-side: max(
+      env(safe-area-inset-left, 0px),
+      env(safe-area-inset-right, 0px)
+    );
+    --bottom-bar: 0px;
+  }
+
+  /** Space for the bar with the main actions on a phone. */
+  @media (width < 48rem) {
+    :root:has([data-bottom-bar]) {
+      --bottom-bar: calc(3.5rem + var(--safe-bottom));
+    }
   }
 
   h1,

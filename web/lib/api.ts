@@ -17,15 +17,11 @@ export class ApiError extends Error {
 /**
  * Sends a request to the API on the origin of the page.
  *
- * - reloads the page if the session has ended
  * - throws an error with the code from the answer
  * - returns the answer
  */
 async function request(path: string, init: RequestInit): Promise<Response> {
   const response = await fetch(path, init);
-  if (response.status === 401) {
-    window.location.reload();
-  }
   if (!response.ok) {
     const isJson = response.headers
       .get("content-type")

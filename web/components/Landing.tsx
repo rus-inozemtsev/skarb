@@ -5,27 +5,17 @@ import { Footer } from "@/components/Footer";
 import { Illustration } from "@/components/Illustration";
 import { Pot } from "@/components/Pot";
 import { SiteHeader } from "@/components/SiteHeader";
-import { authPageUrl } from "@/lib/env";
-import { LOCALES, type Locale } from "@/lib/locales";
+import { appPath, type Locale } from "@/lib/locales";
 import { DOWNLOAD_URL } from "@/lib/links";
 import { messages } from "@/lib/messages";
 import { BRAND_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 
-/** Properties of the landing page. */
-interface LandingProps {
-  locale: Locale;
-  /** Paths of the page in each language. */
-  paths?: Record<Locale, string>;
-  /** Whether the main button opens the vault instead of the sign-up. */
-  isSignedIn?: boolean;
-}
-
 /** Page that describes the product. */
-export function Landing({ locale, paths, isSignedIn }: LandingProps) {
+export function Landing({ locale }: { locale: Locale }) {
   const texts = messages[locale];
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-page flex-col p-gutter">
-      <SiteHeader locale={locale} paths={paths} />
+      <SiteHeader locale={locale} />
       <main className="flex flex-1 flex-col justify-center gap-16 py-16">
         <section className="grid items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
           <div>
@@ -34,13 +24,11 @@ export function Landing({ locale, paths, isSignedIn }: LandingProps) {
             </h1>
             <p className="mt-4 max-w-xl text-xl">{texts.lead}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a
-                href={
-                  isSignedIn ? LOCALES[locale] : authPageUrl(locale, "/sign-up")
-                }
-                className={BRAND_BUTTON}
-              >
-                {isSignedIn ? texts.openVault : texts.start}
+              <a href={appPath(locale)} className={BRAND_BUTTON}>
+                <span className="signed-in:hidden">{texts.start}</span>
+                <span className="hidden signed-in:inline">
+                  {texts.openVault}
+                </span>
               </a>
               <a
                 href={DOWNLOAD_URL}

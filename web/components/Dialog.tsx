@@ -11,8 +11,10 @@ import {
   useEffect,
   useRef,
 } from "react";
-import { errorText, type VaultMessages } from "@/lib/messages";
-import { ACTION_BUTTON, QUIET_BUTTON } from "@/lib/styles";
+import { DialogTitle } from "@/components/DialogTitle";
+import { errorText } from "@/lib/errors";
+import type { VaultMessages } from "@/lib/messages";
+import { ACTION_BUTTON, DIALOG, QUIET_BUTTON } from "@/lib/styles";
 
 /** Properties of the dialog. */
 interface DialogProps {
@@ -52,12 +54,7 @@ export function Dialog({
   }, []);
 
   return (
-    <dialog
-      ref={ref}
-      onClose={onClose}
-      aria-label={title}
-      className="m-auto w-[calc(100%-2rem)] max-w-dialog rounded-panel border border-line bg-surface p-6 text-sm text-foreground backdrop:bg-black/70"
-    >
+    <dialog ref={ref} onClose={onClose} aria-label={title} className={DIALOG}>
       <form
         className="flex flex-col gap-4"
         onKeyDown={(event) => {
@@ -72,7 +69,12 @@ export function Dialog({
           startTransition(() => submit(data));
         }}
       >
-        <h2 className="mb-1 text-lg">{title}</h2>
+        <DialogTitle
+          backLabel={texts.cancel}
+          onBack={() => ref.current?.close()}
+        >
+          {title}
+        </DialogTitle>
         {children}
         {error && (
           <p role="alert" className="text-danger">
