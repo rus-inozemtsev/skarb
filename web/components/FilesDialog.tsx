@@ -81,7 +81,7 @@ export function FilesDialog({
       onClose={onClose}
       aria-labelledby="files-title"
       data-drop-entry={item.id}
-      className={`m-auto w-full max-w-md rounded-2xl bg-background p-6 text-foreground backdrop:bg-foreground/30 ${isTarget ? DROP_TARGET : ""}`}
+      className={`m-auto w-full max-w-md rounded-2xl border border-line bg-surface p-6 text-foreground backdrop:bg-black/70 ${isTarget ? DROP_TARGET : ""}`}
     >
       <div className="flex flex-col gap-5">
         <h2 id="files-title" className="text-2xl wrap-anywhere">

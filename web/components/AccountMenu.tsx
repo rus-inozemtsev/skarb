@@ -5,6 +5,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { DOWNLOAD_URL } from "@/lib/links";
 import type { VaultMessages } from "@/lib/messages";
 import { TEXT_BUTTON } from "@/lib/styles";
 import type { Account } from "@/lib/types";
@@ -17,6 +18,8 @@ const ITEM =
 interface AccountMenuProps {
   account: Account;
   accountUrl: string;
+  /** Address of the page about the product. */
+  aboutUrl: string;
   texts: VaultMessages;
   /** Opens the form with the new master password. Without it the menu has no such item. */
   onChangePassword?: () => void;
@@ -27,6 +30,7 @@ interface AccountMenuProps {
 export function AccountMenu({
   account,
   accountUrl,
+  aboutUrl,
   texts,
   onChangePassword,
   onSignOut,
@@ -60,7 +64,7 @@ export function AccountMenu({
       >
         {account.name?.trim() || account.email || texts.account}
       </summary>
-      <div className="absolute right-0 z-10 mt-2 min-w-56 rounded-xl border border-line bg-background p-1.5 shadow-lg">
+      <div className="absolute right-0 z-10 mt-2 min-w-56 rounded-xl border border-line bg-surface p-1.5 shadow-lg">
         <a href={accountUrl} className={ITEM}>
           {texts.account}
         </a>
@@ -69,6 +73,12 @@ export function AccountMenu({
             {texts.changePassword}
           </button>
         )}
+        <a href={DOWNLOAD_URL} className={ITEM}>
+          {texts.downloadApp}
+        </a>
+        <a href={aboutUrl} className={ITEM}>
+          {texts.about}
+        </a>
         <button type="button" onClick={onSignOut} className={ITEM}>
           {texts.signOut}
         </button>

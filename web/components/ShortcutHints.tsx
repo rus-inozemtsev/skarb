@@ -19,7 +19,7 @@ export function ShortcutHints({ texts }: { texts: VaultMessages }) {
     <dl className="hidden flex-wrap gap-x-5 gap-y-1 text-sm text-muted pointer-fine:flex">
       {hints.map(([keys, text]) => (
         <div key={keys} className="flex gap-1.5">
-          <dt className="font-heading font-semibold">{keys}</dt>
+          <dt className="font-semibold">{keys}</dt>
           <dd>{text}</dd>
         </div>
       ))}

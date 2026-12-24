@@ -57,7 +57,7 @@ export function CookieNotice({ locale }: { locale: Locale }) {
   return (
     <aside
       aria-label={texts.title}
-      className="fixed inset-x-4 bottom-4 z-30 flex flex-col items-start gap-3 rounded-lg border border-line bg-background p-4 text-base shadow-lg sm:left-auto sm:max-w-sm"
+      className="fixed inset-x-4 bottom-4 z-30 flex flex-col items-start gap-3 rounded-lg border border-line bg-surface p-4 text-base shadow-lg sm:left-auto sm:max-w-sm"
     >
       <p className="leading-snug">
         {texts.text}{" "}

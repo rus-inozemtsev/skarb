@@ -52,7 +52,7 @@ export function EntryRow({
       data-drop-entry={item.id}
     >
       <div className="mr-auto min-w-0 max-w-full">
-        <p className="truncate font-heading font-semibold">
+        <p className="truncate font-semibold">
           {website ? (
             <a
               href={website}

@@ -6,13 +6,21 @@ import { Footer } from "@/components/Footer";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Pot } from "@/components/Pot";
 import { authPageUrl } from "@/lib/env";
-import type { Locale } from "@/lib/locales";
+import { LOCALES, type Locale } from "@/lib/locales";
 import { DOWNLOAD_URL } from "@/lib/links";
 import { messages } from "@/lib/messages";
 import { PRIMARY_BUTTON, TEXT_BUTTON } from "@/lib/styles";
 
-/** Page for visitors who are not signed in. */
-export function Landing({ locale }: { locale: Locale }) {
+/** Properties of the landing page. */
+interface LandingProps {
+  locale: Locale;
+  /** Paths of the page in each language. */
+  paths?: Record<Locale, string>;
+  isSignedIn?: boolean;
+}
+
+/** Page that describes the product. */
+export function Landing({ locale, paths, isSignedIn }: LandingProps) {
   const texts = messages[locale];
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col px-6 py-6">
@@ -20,10 +28,16 @@ export function Landing({ locale }: { locale: Locale }) {
         <span className="mr-auto">
           <Brand locale={locale} />
         </span>
-        <LanguageSwitcher current={locale} label={texts.languages} />
-        <a href={authPageUrl(locale, "/sign-in")} className={TEXT_BUTTON}>
-          {texts.signIn}
-        </a>
+        <LanguageSwitcher
+          current={locale}
+          label={texts.languages}
+          paths={paths}
+        />
+        {!isSignedIn && (
+          <a href={authPageUrl(locale, "/sign-in")} className={TEXT_BUTTON}>
+            {texts.signIn}
+          </a>
+        )}
       </header>
       <main className="flex flex-1 flex-col justify-center gap-16 py-14">
         <section className="grid items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
@@ -34,10 +48,12 @@ export function Landing({ locale }: { locale: Locale }) {
             <p className="max-w-xl text-xl">{texts.lead}</p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
-                href={authPageUrl(locale, "/sign-up")}
+                href={
+                  isSignedIn ? LOCALES[locale] : authPageUrl(locale, "/sign-up")
+                }
                 className={PRIMARY_BUTTON}
               >
-                {texts.start}
+                {isSignedIn ? texts.openVault : texts.start}
               </a>
               <a
                 href={DOWNLOAD_URL}

@@ -3,8 +3,8 @@
  */
 import Link from "next/link";
 import { LEGAL, LEGAL_SLUGS, legalPaths } from "@/lib/legal";
-import { SOURCE_URL } from "@/lib/links";
-import { LOCALES, type Locale } from "@/lib/locales";
+import { DOWNLOAD_URL, SOURCE_URL } from "@/lib/links";
+import { ABOUT_PATHS, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 
 /** Year when the product appeared. */
@@ -17,8 +17,8 @@ const LINK =
 /**
  * Footer of the website in one language.
  *
- * - shows the name of the product with a link to the home page
- * - shows links to the legal pages and to the source code
+ * - shows the name of the product with a link to the page about it
+ * - shows links to the legal pages, the app and the source code
  * - shows the years of the product after its first year
  */
 export function Footer({ locale }: { locale: Locale }) {
@@ -26,7 +26,7 @@ export function Footer({ locale }: { locale: Locale }) {
   return (
     <footer className="flex flex-col gap-4 text-base text-muted lg:flex-row lg:items-baseline lg:gap-5">
       <p>
-        <Link href={LOCALES[locale]} className={LINK}>
+        <Link href={ABOUT_PATHS[locale]} className={LINK}>
           Skarb, {messages[locale].tagline} {year}
         </Link>
       </p>
@@ -36,6 +36,9 @@ export function Footer({ locale }: { locale: Locale }) {
             {LEGAL[slug][locale].title}
           </Link>
         ))}
+        <a href={DOWNLOAD_URL} className={LINK}>
+          {messages[locale].download}
+        </a>
         <a href={SOURCE_URL} className={LINK}>
           GitHub
         </a>

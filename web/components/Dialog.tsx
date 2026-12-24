@@ -56,7 +56,7 @@ export function Dialog({
       ref={ref}
       onClose={onClose}
       aria-label={title}
-      className="m-auto w-full max-w-md rounded-2xl bg-background p-6 text-foreground backdrop:bg-foreground/30"
+      className="m-auto w-full max-w-md rounded-2xl border border-line bg-surface p-6 text-foreground backdrop:bg-black/70"
     >
       <form
         className="flex flex-col gap-5"

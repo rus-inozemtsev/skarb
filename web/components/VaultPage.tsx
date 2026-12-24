@@ -9,7 +9,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { PasswordDialog } from "@/components/PasswordDialog";
 import { UnlockVault } from "@/components/UnlockVault";
 import { send } from "@/lib/api";
-import type { Locale } from "@/lib/locales";
+import { ABOUT_PATHS, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { useShortcuts } from "@/lib/shortcuts";
 import { TEXT_BUTTON } from "@/lib/styles";
@@ -67,6 +67,7 @@ export function VaultPage({
           <AccountMenu
             account={account}
             accountUrl={accountUrl}
+            aboutUrl={ABOUT_PATHS[locale]}
             texts={texts}
             onChangePassword={key ? () => setIsChanging(true) : undefined}
             onSignOut={signOut}

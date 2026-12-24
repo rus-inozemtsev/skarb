@@ -12,7 +12,7 @@ const STUDIO_URLS: Record<Locale, string> = {
 export function Brand({ locale }: { locale: Locale }) {
   return (
     <span className="inline-flex items-center gap-2">
-      <span className="inline-flex items-center gap-2.5 font-heading text-xl font-semibold tracking-tight">
+      <span className="inline-flex items-center gap-2.5 text-xl font-semibold tracking-tight">
         <Pot className="size-8" />
         Skarb
       </span>

@@ -1,30 +1,28 @@
 /**
  * @see https://nextjs.org/docs/app/api-reference/file-conventions/layout
- * @see https://nextjs.org/docs/app/api-reference/components/font
+ * @see https://nextjs.org/docs/app/api-reference/components/font#local-fonts
  */
 import type { Viewport } from "next";
-import { Kurale, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const kurale = Kurale({
-  variable: "--font-kurale",
-  weight: "400",
-  subsets: ["cyrillic", "latin"],
+const commissioner = localFont({
+  src: "./fonts/commissioner.woff2",
+  variable: "--font-commissioner",
+  weight: "400 700",
+  style: "oblique 0deg 12deg",
+  display: "swap",
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["cyrillic", "latin"],
-});
-
-export const viewport: Viewport = { themeColor: "#fff7ed" };
+export const viewport: Viewport = {
+  themeColor: "#14100e",
+  colorScheme: "dark",
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${kurale.variable} ${manrope.variable} antialiased`}
-    >
+    <html lang="en" className={`${commissioner.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );
