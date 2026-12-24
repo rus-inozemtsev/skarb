@@ -477,7 +477,7 @@ export const messages: Record<Locale, Messages> = {
     features: [
       {
         illustration: "code",
-        title: "Open source",
+        title: "Source available",
         text: "The code of the app and of the server is on GitHub under the PolyForm Strict 1.0.0 license with additional permissions. You can check how everything is encrypted.",
       },
       {
