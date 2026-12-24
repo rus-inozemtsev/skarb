@@ -95,12 +95,8 @@
   --brand-section: oklch(97.7% 0.013 236.62); /* sky-50 */
   --brand-tile: oklch(82.8% 0.111 230.318); /* sky-300 */
   --brand-stitch: oklch(29.3% 0.066 243.157); /* sky-950 */
-  --brand-ground: oklch(29.3% 0.066 243.157); /* sky-950 */
-  --brand-ground-text: oklch(98% 0.016 73.684); /* orange-50 */
-  --brand-ground-muted: oklch(90.1% 0.058 230.902); /* sky-200 */
-  --brand-ground-mark: oklch(82.8% 0.111 230.318); /* sky-300 */
-  --brand-outline: oklch(37.4% 0.01 67.558); /* stone-700 */
-  --brand-picture: oklch(50% 0.134 242.749); /* sky-700 */
+  --brand-outline: oklch(29.3% 0.066 243.157); /* sky-950 */
+  --brand-picture: oklch(44.3% 0.11 240.79); /* sky-800 */
 }
 
 :root[data-product="znichka"] {

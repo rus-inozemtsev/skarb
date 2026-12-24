@@ -51,7 +51,7 @@ export function Landing({ locale, paths, isSignedIn }: LandingProps) {
             </div>
           </div>
           <Pot
-            className="order-first size-40 rounded-[32px] bg-brand-tile p-4 text-brand-stitch md:order-none md:size-72 md:rounded-[48px] md:p-7"
+            className="order-first size-28 rounded-[32px] bg-brand-tile p-4 text-brand-stitch md:order-none md:size-72 md:rounded-[48px] md:p-7"
             label={texts.ornament}
             isAnimated
           />
@@ -60,7 +60,7 @@ export function Landing({ locale, paths, isSignedIn }: LandingProps) {
           {texts.features.map(({ illustration, title, text }) => (
             <li
               key={illustration}
-              className="grid grid-cols-[auto_1fr] content-start gap-x-4 border-t-2 border-brand-line pt-4 sm:grid-rows-[auto_1fr] sm:gap-x-6"
+              className="grid grid-cols-[auto_1fr] content-start gap-x-4 border-t border-brand-line pt-4 sm:grid-rows-[auto_1fr] sm:gap-x-6"
             >
               <Illustration
                 name={illustration}
