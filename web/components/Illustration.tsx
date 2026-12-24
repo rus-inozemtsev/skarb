@@ -12,8 +12,8 @@ const ARM = 0.32;
 
 /** Letters of the patterns with the classes of their colors. */
 const COLORS = [
-  { mark: "o", className: "stroke-field" },
-  { mark: "X", className: "stroke-brand-stitch" },
+  { mark: "o", className: "stroke-brand-outline" },
+  { mark: "X", className: "stroke-brand-picture" },
 ];
 
 /** Returns the path of all crosses that a letter marks in a pattern. */
