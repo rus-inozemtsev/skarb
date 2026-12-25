@@ -1,9 +1,11 @@
 /**
  * @see https://elysiajs.com/essential/validation.html
+ * @see https://elysiajs.com/blog/elysia-20
  * @see https://orm.drizzle.team/docs/insert#on-conflict-do-nothing
  */
 import { and, eq } from "drizzle-orm";
-import { Elysia, type Static, t } from "elysia";
+import { Elysia, t } from "elysia";
+import type { Static } from "typebox";
 import { db } from "../db/client";
 import { files, vaults } from "../db/schema";
 import { decryptHint, encryptHint } from "../hint";
@@ -54,19 +56,16 @@ async function decryptVault(
 /** Routes of the vault with its encrypted key. */
 export const vaultRoutes = new Elysia({ prefix: "/vault" })
   .use(userPlugin)
-  .get(
-    "/",
-    async ({ userId }) => {
-      const [vault] = await db
-        .select(fields)
-        .from(vaults)
-        .where(eq(vaults.userId, userId));
-      return { vault: vault ? await decryptVault(userId, vault) : null };
-    },
-    { signedIn: true },
-  )
+  .get("/", { signedIn: true }, async ({ userId }) => {
+    const [vault] = await db
+      .select(fields)
+      .from(vaults)
+      .where(eq(vaults.userId, userId));
+    return { vault: vault ? await decryptVault(userId, vault) : null };
+  })
   .post(
     "/",
+    { signedIn: true, body: vaultSchema },
     async ({ userId, body, status }) => {
       const rows = await db
         .insert(vaults)
@@ -77,10 +76,16 @@ export const vaultRoutes = new Elysia({ prefix: "/vault" })
         ? status(201, { vault: await decryptVault(userId, rows[0]) })
         : status(409, { error: "vault_exists" });
     },
-    { signedIn: true, body: vaultSchema },
   )
   .put(
     "/",
+    {
+      signedIn: true,
+      body: t.Composite(
+        vaultSchema,
+        t.Object({ previousKey: wrappedKeySchema }),
+      ),
+    },
     async ({ userId, body, status }) => {
       const { previousKey, ...next } = body;
       const rows = await db
@@ -94,32 +99,21 @@ export const vaultRoutes = new Elysia({ prefix: "/vault" })
         ? { vault: await decryptVault(userId, rows[0]) }
         : status(409, { error: "vault_changed" });
     },
-    {
-      signedIn: true,
-      body: t.Composite([
-        vaultSchema,
-        t.Object({ previousKey: wrappedKeySchema }),
-      ]),
-    },
   )
-  .delete(
-    "/",
-    async ({ userId, status }) => {
-      const deleted = await db.transaction(async (tx) => {
-        await tx
-          .select({ userId: vaults.userId })
-          .from(vaults)
-          .where(eq(vaults.userId, userId))
-          .for("update");
-        const attached = await tx
-          .delete(files)
-          .where(eq(files.userId, userId))
-          .returning({ id: files.id });
-        await tx.delete(vaults).where(eq(vaults.userId, userId));
-        return attached;
-      });
-      await deleteObjects(deleted.map((file) => fileKey(userId, file.id)));
-      return status(204);
-    },
-    { signedIn: true },
-  );
+  .delete("/", { signedIn: true }, async ({ userId, status }) => {
+    const deleted = await db.transaction(async (tx) => {
+      await tx
+        .select({ userId: vaults.userId })
+        .from(vaults)
+        .where(eq(vaults.userId, userId))
+        .for("update");
+      const attached = await tx
+        .delete(files)
+        .where(eq(files.userId, userId))
+        .returning({ id: files.id });
+      await tx.delete(vaults).where(eq(vaults.userId, userId));
+      return attached;
+    });
+    await deleteObjects(deleted.map((file) => fileKey(userId, file.id)));
+    return status(204);
+  });

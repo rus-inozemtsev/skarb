@@ -31,18 +31,19 @@ function ownItem(userId: string, id: string) {
 /** Routes of the encrypted entries. */
 export const itemRoutes = new Elysia({ prefix: "/items" })
   .use(userPlugin)
-  .get(
-    "/",
-    async ({ userId }) => ({
-      items: await db
-        .select(fields)
-        .from(items)
-        .where(eq(items.userId, userId)),
-    }),
-    { signedIn: true },
-  )
+  .get("/", { signedIn: true }, async ({ userId }) => ({
+    items: await db.select(fields).from(items).where(eq(items.userId, userId)),
+  }))
   .put(
     "/:id",
+    {
+      signedIn: true,
+      params: paramsSchema,
+      body: t.Object({
+        data: base64({ minLength: 40, maxLength: 65536 }),
+        revision: t.Integer({ minimum: 0 }),
+      }),
+    },
     ({ userId, params: { id }, body, status }) =>
       db.transaction(async (tx) => {
         const [vault] = await tx
@@ -78,17 +79,14 @@ export const itemRoutes = new Elysia({ prefix: "/items" })
           ? status(201, created)
           : status(409, { error: "item_changed" });
       }),
-    {
-      signedIn: true,
-      params: paramsSchema,
-      body: t.Object({
-        data: base64({ minLength: 40, maxLength: 65536 }),
-        revision: t.Integer({ minimum: 0 }),
-      }),
-    },
   )
   .delete(
     "/:id",
+    {
+      signedIn: true,
+      params: paramsSchema,
+      query: t.Object({ revision: t.Optional(t.Integer({ minimum: 0 })) }),
+    },
     async ({ userId, params: { id }, query: { revision }, status }) => {
       const isExpected =
         revision === undefined ? undefined : eq(items.revision, revision);
@@ -119,10 +117,5 @@ export const itemRoutes = new Elysia({ prefix: "/items" })
       return others.length > 0
         ? status(409, { error: "item_changed" })
         : status(404, { error: "item_not_found" });
-    },
-    {
-      signedIn: true,
-      params: paramsSchema,
-      query: t.Object({ revision: t.Optional(t.Integer({ minimum: 0 })) }),
     },
   );

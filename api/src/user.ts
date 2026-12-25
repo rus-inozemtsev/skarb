@@ -102,7 +102,7 @@ async function findUser(request: Request): Promise<User | null> {
 /** Plugin that gives routes the user and rejects requests without one. */
 export const userPlugin = new Elysia({ name: "user" }).macro({
   signedIn: {
-    async resolve({ request, status }) {
+    async derive({ request, status }) {
       const user = await findUser(request);
       if (!user) {
         return status(401, { error: "unauthorized" });

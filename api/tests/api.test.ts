@@ -335,3 +335,61 @@ test("returns the hint of the master password only to its user and encrypts it i
   const long = { ...vault("a"), hint: "x".repeat(201) };
   expect((await call(`${user}y`, "POST", "/vault", long)).status).toBe(422);
 });
+
+test("replaces the key only with encoded data and the previous key", async () => {
+  const user = `p${Date.now()}`;
+  const current = vault("a");
+  await call(user, "POST", "/vault", current);
+  const next = { ...vault("b"), previousKey: current.wrappedKey };
+  const { previousKey: _, ...withoutPrevious } = next;
+  const { salt: __, ...withoutSalt } = next;
+  const rejected = [
+    {},
+    { previousKey: current.wrappedKey },
+    withoutPrevious,
+    withoutSalt,
+    { ...next, previousKey: null },
+    { ...next, wrappedKey: '{"password":"secret","name":"Example site"}' },
+    { ...next, salt: "short" },
+    { ...next, scheme: 0 },
+    { ...next, hint: "x".repeat(201) },
+  ];
+  for (const body of rejected) {
+    expect((await call(user, "PUT", "/vault", body)).status).toBe(422);
+  }
+  expect((await call(user, "GET", "/vault")).body.vault).toEqual({
+    ...current,
+    hint: null,
+  });
+  const unknown = { ...next, userId: "other", createdAt: "2000-01-01" };
+  expect((await call(user, "PUT", "/vault", unknown)).status).toBe(200);
+  expect((await call(user, "GET", "/vault")).body.vault).toEqual({
+    ...vault("b"),
+    hint: null,
+  });
+});
+
+test("answers with a code to a request that it cannot read", async () => {
+  const user = `r${Date.now()}`;
+  const send = async (type: string, body: string) => {
+    const response = await app.handle(
+      new Request(`${ORIGIN}/api/vault`, {
+        method: "POST",
+        headers: {
+          cookie: `session=${user}`,
+          origin: ORIGIN,
+          "content-type": type,
+        },
+        body,
+      }),
+    );
+    return { status: response.status, body: await response.json() };
+  };
+  const invalid = { status: 422, body: { error: "invalid_request" } };
+  expect(await send("application/json", "{")).toEqual(invalid);
+  expect(await send("image/png", "x")).toEqual(invalid);
+  expect(await call(user, "GET", "/unknown")).toEqual({
+    status: 404,
+    body: { error: "not_found" },
+  });
+});

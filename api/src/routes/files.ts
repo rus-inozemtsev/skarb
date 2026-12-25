@@ -81,18 +81,21 @@ function addFile(file: typeof files.$inferInsert) {
 /** Routes of the encrypted files. A file never changes after the upload. */
 export const fileRoutes = new Elysia({ prefix: "/files" })
   .use(userPlugin)
-  .get(
-    "/",
-    async ({ userId }) => ({
-      files: await db
-        .select(fields)
-        .from(files)
-        .where(eq(files.userId, userId)),
-    }),
-    { signedIn: true },
-  )
+  .get("/", { signedIn: true }, async ({ userId }) => ({
+    files: await db.select(fields).from(files).where(eq(files.userId, userId)),
+  }))
   .put(
     "/:id",
+    {
+      signedIn: true,
+      parse: "none",
+      params: paramsSchema,
+      query: t.Object({ item: t.String({ format: "uuid" }) }),
+      headers: t.Object({
+        [INFO_HEADER]: base64({ minLength: 40, maxLength: 4096 }),
+        "content-length": t.Optional(t.String()),
+      }),
+    },
     async ({ userId, params: { id }, query, headers, request, status }) => {
       if (Number(headers["content-length"] ?? 0) > MAX_FILE_SIZE) {
         return status(413, { error: "file_too_large" });
@@ -128,19 +131,10 @@ export const fileRoutes = new Elysia({ prefix: "/files" })
       }
       return status(201, file);
     },
-    {
-      signedIn: true,
-      parse: "none",
-      params: paramsSchema,
-      query: t.Object({ item: t.String({ format: "uuid" }) }),
-      headers: t.Object({
-        [INFO_HEADER]: base64({ minLength: 40, maxLength: 4096 }),
-        "content-length": t.Optional(t.String()),
-      }),
-    },
   )
   .get(
     "/:id",
+    { signedIn: true, params: paramsSchema },
     async ({ userId, params: { id }, status }) => {
       if (!(await findFile(userId, id))) {
         return status(404, { error: "file_not_found" });
@@ -154,10 +148,10 @@ export const fileRoutes = new Elysia({ prefix: "/files" })
         },
       });
     },
-    { signedIn: true, params: paramsSchema },
   )
   .delete(
     "/:id",
+    { signedIn: true, params: paramsSchema },
     async ({ userId, params: { id }, status }) => {
       const rows = await db
         .delete(files)
@@ -169,5 +163,4 @@ export const fileRoutes = new Elysia({ prefix: "/files" })
       await deleteObjects([fileKey(userId, id)]);
       return status(204);
     },
-    { signedIn: true, params: paramsSchema },
   );

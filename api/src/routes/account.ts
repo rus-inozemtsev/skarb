@@ -41,17 +41,15 @@ async function forward(
 /** Routes of the signed-in user. */
 export const accountRoutes = new Elysia()
   .use(userPlugin)
-  .get("/me", ({ user }) => user, { signedIn: true })
+  .get("/me", { signedIn: true }, ({ user }) => user)
   .put(
     "/me/language",
-    ({ request, body }) => forward(request, "/api/auth/update-user", body),
     {
       signedIn: true,
       body: t.Object({ language: t.UnionEnum(["en", "be", "ru"]) }),
     },
+    ({ request, body }) => forward(request, "/api/auth/update-user", body),
   )
-  .post(
-    "/sign-out",
-    ({ request }) => forward(request, "/api/auth/sign-out", {}),
-    { signedIn: true },
+  .post("/sign-out", { signedIn: true }, ({ request }) =>
+    forward(request, "/api/auth/sign-out", {}),
   );
