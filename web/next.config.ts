@@ -4,6 +4,7 @@
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/headers
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects
+ * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
  */
 import type { NextConfig } from "next";
 
@@ -24,6 +25,7 @@ const nextConfig: NextConfig = {
     {
       source: "/:path*",
       headers: [
+        { key: "Strict-Transport-Security", value: "max-age=63072000" },
         { key: "X-Frame-Options", value: "DENY" },
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
