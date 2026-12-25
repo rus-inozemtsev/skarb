@@ -118,6 +118,14 @@ test("rejects requests without a user", async () => {
   expect((await call("", "GET", "/items", undefined, {})).status).toBe(401);
 });
 
+test("answers HEAD requests like GET requests without a body", async () => {
+  expect(await call("head", "HEAD", "/items")).toEqual({
+    status: 200,
+    body: null,
+  });
+  expect((await call("", "HEAD", "/items", undefined, {})).status).toBe(401);
+});
+
 test("accepts only access tokens issued for this service", async () => {
   const send = async (token: string) =>
     (
@@ -148,6 +156,7 @@ test("returns the account and saves its language", async () => {
     call("lang", "PUT", "/me/language", { language });
   expect((await change("be")).status).toBe(204);
   expect((await change("xx")).status).toBe(422);
+  expect((await call("lang", "PUT", "/me/language", {})).status).toBe(422);
   expect((await call("lang", "GET", "/me")).body).toEqual({
     ...account,
     language: "be",

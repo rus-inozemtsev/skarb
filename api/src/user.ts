@@ -1,5 +1,6 @@
 /**
  * @see https://elysiajs.com/patterns/macro.html
+ * @see https://elysiajs.com/blog/elysia-20#resolve-is-now-derive
  * @see https://github.com/panva/jose/blob/main/docs/jwks/remote/functions/createRemoteJWKSet.md
  * @see https://better-auth.com/docs/plugins/oauth-provider/resource-server
  */
