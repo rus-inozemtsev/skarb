@@ -20,11 +20,19 @@ export function fileKey(userId: string, fileId: string): string {
   return `${encodeURIComponent(userId)}/${fileId}`;
 }
 
+/** Returns the code of a failed connection, or the name of another error. */
+function errorCode(error: unknown): string {
+  if (!(error instanceof Error)) {
+    return "unknown";
+  }
+  return "code" in error ? String(error.code) : error.name;
+}
+
 /**
  * Sends a signed request to the storage.
  *
  * - builds the address from the bucket and the key of the object
- * - throws an error if the answer has an unexpected status
+ * - throws an error without the address if there is no answer or its status is unexpected
  * - returns the answer
  */
 async function request(
@@ -34,7 +42,11 @@ async function request(
   body?: ArrayBuffer,
 ): Promise<Response> {
   const url = new URL(`/${bucket}${key && `/${key}`}`, endpoint);
-  const response = await client.fetch(url.href, { method, body });
+  const response = await client
+    .fetch(url.href, { method, body })
+    .catch((error) => {
+      throw new Error(`Storage did not answer ${method}: ${errorCode(error)}`);
+    });
   if (!expected.includes(response.status)) {
     throw new Error(
       `Storage answered ${method} with status ${response.status}`,

@@ -3,8 +3,8 @@
  * @see https://elysiajs.com/patterns/unit-test.html
  * @see https://github.com/panva/jose/blob/main/docs/jwt/sign/classes/SignJWT.md
  */
-import { SQL } from "bun";
 import { afterAll, beforeAll, expect, spyOn, test } from "bun:test";
+import { AwsClient } from "aws4fetch";
 import { eq, sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/bun-sql/migrator";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
@@ -62,8 +62,8 @@ const { app } = await import("../src/app");
 const { db } = await import("../src/db/client");
 const { vaults } = await import("../src/db/schema");
 const { decryptHint } = await import("../src/hint");
-const { logError } = await import("../src/log-error");
-const { createBucket, fileKey, getObject } = await import("../src/storage");
+const { createBucket, deleteObjects, fileKey, getObject } =
+  await import("../src/storage");
 
 /** Sends a request to the application on behalf of a user of the website. */
 async function call(
@@ -405,55 +405,85 @@ test("answers with a code to a request that it cannot read", async () => {
   });
 });
 
-test("keeps the vault out of the log when the database fails", async () => {
-  const user = `l${Date.now()}`;
-  const secret = { ...vault("s"), hint: "The comic" };
+/** Runs an action and returns the text that it writes to the error log. */
+async function readLog(action: () => unknown): Promise<string> {
   const log = spyOn(console, "error").mockImplementation(() => {});
-  /** Creates a vault, expects a failure and returns the text of the log. */
-  const fail = async () => {
-    log.mockClear();
-    expect(await call(user, "POST", "/vault", secret)).toEqual({
-      status: 500,
-      body: { error: "internal" },
-    });
+  try {
+    await action();
     return Bun.inspect(log.mock.calls);
-  };
-  const check = (text: string) => {
-    expect(text).toContain("Database query failed");
-    for (const value of [user, secret.salt, secret.wrappedKey, secret.hint]) {
-      expect(text).not.toContain(value);
-    }
-  };
+  } finally {
+    log.mockRestore();
+  }
+}
+
+test("keeps the vault out of the log when a query fails", async () => {
+  const user = `l${Date.now()}`;
+  const secret = vault("s");
   try {
     await db.execute(
       sql`alter table vaults add constraint broken check (scheme < 0) not valid`,
     );
-    const text = await fail();
-    check(text);
+    const text = await readLog(async () => {
+      expect(await call(user, "POST", "/vault", secret)).toEqual({
+        status: 500,
+        body: { error: "internal" },
+      });
+    });
     expect(text).toContain("23514");
     expect(text).toContain("broken");
+    for (const value of [user, secret.salt, secret.wrappedKey]) {
+      expect(text).not.toContain(value);
+    }
   } finally {
-    await db.execute(sql`alter table vaults drop constraint broken`);
-    log.mockRestore();
+    await db.execute(sql`alter table vaults drop constraint if exists broken`);
   }
 });
 
-test("keeps the vault out of the log when a transaction does not end", () => {
-  const log = spyOn(console, "error").mockImplementation(() => {});
+test("keeps the vault out of the log when a transaction is not saved", async () => {
+  const user = `m${Date.now()}`;
+  const item = `/items/${crypto.randomUUID()}`;
+  await call(user, "POST", "/vault", vault());
   try {
-    logError(
-      new SQL.PostgresError("rejected", {
-        code: "ERR_POSTGRES_SERVER_ERROR",
-        errno: "23514",
-        detail: `Failing row contains (${vault().salt})`,
-        hint: "",
-        severity: "ERROR",
-      }),
-    );
-    const text = Bun.inspect(log.mock.calls);
-    expect(text).toContain("23514");
-    expect(text).not.toContain(vault().salt);
+    await db.execute(sql`
+      create function reject() returns trigger language plpgsql as $$
+      begin raise exception '%', new.data using detail = new.data; end $$`);
+    await db.execute(sql`
+      create constraint trigger broken after insert on items
+      deferrable initially deferred for each row execute function reject()`);
+    const text = await readLog(async () => {
+      const body = { data: DATA, revision: 0 };
+      expect((await call(user, "PUT", item, body)).status).toBe(500);
+    });
+    expect(text).toContain("P0001");
+    expect(text).not.toContain(DATA);
   } finally {
-    log.mockRestore();
+    await db.execute(sql`drop trigger if exists broken on items`);
+    await db.execute(sql`drop function if exists reject`);
+  }
+});
+
+test("keeps the user out of the log when the storage does not answer", async () => {
+  const user = `s${Date.now()}`;
+  const file = crypto.randomUUID();
+  const fetchMock = spyOn(AwsClient.prototype, "fetch").mockImplementation(
+    async (input) => {
+      throw Object.assign(new Error("closed"), {
+        code: "ECONNRESET",
+        path: String(input),
+      });
+    },
+  );
+  try {
+    const text = await readLog(async () => {
+      const path = `${file}?item=${crypto.randomUUID()}`;
+      const bytes = new Uint8Array(100);
+      expect((await callFile(user, "PUT", path, bytes)).status).toBe(500);
+      await deleteObjects([fileKey(user, file)]);
+    });
+    expect(text.match(/ECONNRESET/g)?.length).toBeGreaterThanOrEqual(2);
+    expect(text).not.toContain(user);
+    expect(text).not.toContain(file);
+  } finally {
+    fetchMock.mockRestore();
   }
 });
