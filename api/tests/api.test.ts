@@ -3,8 +3,9 @@
  * @see https://elysiajs.com/patterns/unit-test.html
  * @see https://github.com/panva/jose/blob/main/docs/jwt/sign/classes/SignJWT.md
  */
-import { afterAll, beforeAll, expect, test } from "bun:test";
-import { eq } from "drizzle-orm";
+import { SQL } from "bun";
+import { afterAll, beforeAll, expect, spyOn, test } from "bun:test";
+import { eq, sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/bun-sql/migrator";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
 
@@ -61,6 +62,7 @@ const { app } = await import("../src/app");
 const { db } = await import("../src/db/client");
 const { vaults } = await import("../src/db/schema");
 const { decryptHint } = await import("../src/hint");
+const { logError } = await import("../src/log-error");
 const { createBucket, fileKey, getObject } = await import("../src/storage");
 
 /** Sends a request to the application on behalf of a user of the website. */
@@ -401,4 +403,57 @@ test("answers with a code to a request that it cannot read", async () => {
     status: 404,
     body: { error: "not_found" },
   });
+});
+
+test("keeps the vault out of the log when the database fails", async () => {
+  const user = `l${Date.now()}`;
+  const secret = { ...vault("s"), hint: "The comic" };
+  const log = spyOn(console, "error").mockImplementation(() => {});
+  /** Creates a vault, expects a failure and returns the text of the log. */
+  const fail = async () => {
+    log.mockClear();
+    expect(await call(user, "POST", "/vault", secret)).toEqual({
+      status: 500,
+      body: { error: "internal" },
+    });
+    return Bun.inspect(log.mock.calls);
+  };
+  const check = (text: string) => {
+    expect(text).toContain("Database query failed");
+    for (const value of [user, secret.salt, secret.wrappedKey, secret.hint]) {
+      expect(text).not.toContain(value);
+    }
+  };
+  try {
+    await db.execute(
+      sql`alter table vaults add constraint broken check (scheme < 0) not valid`,
+    );
+    const text = await fail();
+    check(text);
+    expect(text).toContain("23514");
+    expect(text).toContain("broken");
+  } finally {
+    await db.execute(sql`alter table vaults drop constraint broken`);
+    log.mockRestore();
+  }
+});
+
+test("keeps the vault out of the log when a transaction does not end", () => {
+  const log = spyOn(console, "error").mockImplementation(() => {});
+  try {
+    logError(
+      new SQL.PostgresError("rejected", {
+        code: "ERR_POSTGRES_SERVER_ERROR",
+        errno: "23514",
+        detail: `Failing row contains (${vault().salt})`,
+        hint: "",
+        severity: "ERROR",
+      }),
+    );
+    const text = Bun.inspect(log.mock.calls);
+    expect(text).toContain("23514");
+    expect(text).not.toContain(vault().salt);
+  } finally {
+    log.mockRestore();
+  }
 });

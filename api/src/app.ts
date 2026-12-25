@@ -12,6 +12,7 @@ import {
 } from "elysia";
 import { autoHead } from "elysia/auto-head";
 import { db } from "./db/client";
+import { logError } from "./log-error";
 import { accountRoutes } from "./routes/account";
 import { fileRoutes } from "./routes/files";
 import { itemRoutes } from "./routes/items";
@@ -44,7 +45,7 @@ export const app = new Elysia()
     if (error instanceof NotFound) {
       return status(404, { error: "not_found" });
     }
-    console.error(error);
+    logError(error);
     return status(500, { error: "internal" });
   })
   .get("/health", async () => {
