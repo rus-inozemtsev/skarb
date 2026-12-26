@@ -15,7 +15,7 @@ const STUDIO_URLS: Record<Locale, string> = {
 /** Mark and name of the product with links to the home page and the studio. */
 export function Brand({ locale }: { locale: Locale }) {
   return (
-    <span className="inline-flex items-center gap-2">
+    <span className="inline-flex h-10 items-center gap-2 pointer-coarse:h-touch">
       <Link
         href={LOCALES[locale]}
         prefetch={false}

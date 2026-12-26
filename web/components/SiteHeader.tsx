@@ -19,22 +19,20 @@ interface SiteHeaderProps {
  * Header of the pages of the website.
  *
  * - shows the name, the link to the documentation and the languages
- * - moves the documentation and the languages to the second row on a narrow screen
+ * - moves the documentation to the second row on a narrow screen
  */
 export function SiteHeader({ locale, paths }: SiteHeaderProps) {
   const { docs, languages } = messages[locale];
   return (
-    <header className="flex flex-wrap items-center gap-y-4 text-base">
+    <header className="grid grid-cols-[1fr_auto] items-center gap-y-4 text-base md:flex">
       <Brand locale={locale} />
-      <div className="flex items-baseline justify-between max-md:w-full md:ml-8 md:flex-1">
-        <a
-          href={DOCS_URLS[locale]}
-          className={`lowercase underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-foreground/30 ${TOUCH_AREA}`}
-        >
-          {docs}
-        </a>
-        <LanguageSwitcher current={locale} label={languages} paths={paths} />
-      </div>
+      <a
+        href={DOCS_URLS[locale]}
+        className={`justify-self-start lowercase underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-foreground/30 max-md:order-last md:mr-auto md:ml-8 ${TOUCH_AREA}`}
+      >
+        {docs}
+      </a>
+      <LanguageSwitcher current={locale} label={languages} paths={paths} />
     </header>
   );
 }
