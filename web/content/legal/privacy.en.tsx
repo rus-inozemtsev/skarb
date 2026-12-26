@@ -102,7 +102,7 @@ export function PrivacyEn() {
       </ul>
       <h2>The account</h2>
       <p>
-        You sign in through auth.plotno.by, the common account of the plotno
+        You sign in through account.plotno.by, the common account of the plotno
         services.
       </p>
       <ul>
@@ -121,9 +121,9 @@ export function PrivacyEn() {
       <h2>Cookies</h2>
       <ul>
         <li>
-          When you sign in, auth.plotno.by sets the cookies that keep you signed
-          in. They work on plotno.by and its subdomains. Signing out ends the
-          session.
+          When you sign in, account.plotno.by sets the cookies that keep you
+          signed in. They work on plotno.by and its subdomains. Signing out ends
+          the session.
         </li>
         <li>
           The language that you choose is kept in the cookie “language” on

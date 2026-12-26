@@ -12,6 +12,9 @@ import { exportJWK, generateKeyPair, SignJWT } from "jose";
 const ORIGIN = "https://skarb.test";
 const ISSUER = "https://auth.test/api/auth";
 
+/** Second accepted issuer. */
+const OTHER_ISSUER = "https://account.test/api/auth";
+
 const { publicKey, privateKey } = await generateKeyPair("EdDSA");
 
 /** Languages that the users chose in the auth API. */
@@ -54,7 +57,7 @@ const authServer = Bun.serve({
 });
 
 process.env.AUTH_API_URL = authServer.url.href;
-process.env.AUTH_ISSUER = ISSUER;
+process.env.AUTH_ISSUER = `${ISSUER}, ${OTHER_ISSUER}`;
 process.env.PUBLIC_URL = ORIGIN;
 process.env.HINT_SECRET = "test";
 
@@ -100,11 +103,11 @@ function vault(letter = "a") {
 }
 
 /** Signs an access token. */
-function signToken(audience: string, typ = "at+jwt") {
+function signToken(audience: string, typ = "at+jwt", issuer = ISSUER) {
   return new SignJWT({ azp: "skarb-desktop" })
     .setProtectedHeader({ alg: "EdDSA", kid: "k", typ })
     .setSubject("tokenuser")
-    .setIssuer(ISSUER)
+    .setIssuer(issuer)
     .setAudience(audience)
     .setExpirationTime("5m")
     .sign(privateKey);
@@ -138,6 +141,12 @@ test("accepts only access tokens issued for this service", async () => {
   expect(await send(await signToken(ORIGIN))).toBe(200);
   expect(await send(await signToken("https://other.test"))).toBe(401);
   expect(await send(await signToken(ORIGIN, "JWT"))).toBe(401);
+  expect(await send(await signToken(ORIGIN, "at+jwt", OTHER_ISSUER))).toBe(200);
+  expect(
+    await send(
+      await signToken(ORIGIN, "at+jwt", "https://other.test/api/auth"),
+    ),
+  ).toBe(401);
   expect(await send("garbage")).toBe(401);
 });
 
