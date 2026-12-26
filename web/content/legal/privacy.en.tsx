@@ -156,12 +156,16 @@ export function PrivacyEn() {
           with it.
         </li>
         <li>
-          In the app, “More” has the button that deletes the vault from this
+          The settings of the app have a button that deletes the vault from this
           Mac. The account keeps its own copy.
         </li>
         <li>
-          There is no button yet that deletes the vault from the account or the
-          account itself. Write to us to delete them.
+          Another button in the settings deletes the vault with all entries and
+          files from the account. Your Macs keep their copies.
+        </li>
+        <li>
+          There is no button yet that deletes the account itself. Write to us to
+          delete it.
         </li>
       </ul>
       <h2>Contact</h2>

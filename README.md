@@ -47,7 +47,7 @@ The code is in [`crypto.rs`](https://github.com/rus-inozemtsev/skarb-desktop/blo
 
 ### What the encryption does not protect from
 
-- **A forgotten master password.** Nobody can recover it. A vault without an account can be deleted and created again. A vault in an account is deleted only by the owner of the server for now.
+- **A forgotten master password.** Nobody can recover it. A vault without an account can be deleted and created again. The app deletes a vault in an account together with the vault of the computer if the user is signed in.
 - **A hint that gives the password away.** The owner of the server can read the hint.
 - **A weak master password.** The owner of a stolen database can try passwords, and Argon2id only makes each attempt expensive.
 - **Loss of data.** The server can delete entries or return an earlier version of them.
@@ -65,8 +65,8 @@ Accounts belong to [plotno-auth](https://github.com/rus-inozemtsev/plotno-auth).
 
 | Request                    | Action                                                                                                                                                                                           |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `GET /api/me`              | `id`, `name`, `email` and `language` of the user                                                                                                                                                                       |
-| `PUT /api/me/language`     | Saves the language in the account |
+| `GET /api/me`              | `id`, `name`, `email` and `language` of the user                                                                                                                                                 |
+| `PUT /api/me/language`     | Saves the language in the account                                                                                                                                                                |
 | `POST /api/sign-out`       | Ends the session on all sites of `*.plotno.by`                                                                                                                                                   |
 | `GET /api/vault`           | Encrypted key of the vault: `scheme`, `salt`, `wrappedKey`, `hint`, or `null`                                                                                                                    |
 | `POST /api/vault`          | Creates the vault. Answers 409 if it exists                                                                                                                                                      |
