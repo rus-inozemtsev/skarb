@@ -6,9 +6,9 @@ import { Illustration } from "@/components/Illustration";
 import { Pot } from "@/components/Pot";
 import { SiteHeader } from "@/components/SiteHeader";
 import type { Locale } from "@/lib/locales";
-import { DOWNLOAD_URL, EXTENSION_URL } from "@/lib/links";
+import { DOWNLOAD_URL } from "@/lib/links";
 import { messages } from "@/lib/messages";
-import { BRAND_BUTTON, PAGE_BUTTON } from "@/lib/styles";
+import { BRAND_BUTTON } from "@/lib/styles";
 
 /** Page that describes the product. */
 export function Landing({ locale }: { locale: Locale }) {
@@ -26,9 +26,6 @@ export function Landing({ locale }: { locale: Locale }) {
             <div className="mt-8 flex flex-wrap items-center gap-3 max-md:hidden">
               <a href={DOWNLOAD_URL} className={BRAND_BUTTON}>
                 {texts.download}
-              </a>
-              <a href={EXTENSION_URL} className={PAGE_BUTTON}>
-                {texts.downloadExtension}
               </a>
             </div>
           </div>
