@@ -4,13 +4,13 @@ Password manager that encrypts everything on the client, available at <https://s
 
 ## The former vault on the website
 
-The vault also opened at `/app`. It was removed, and its code is in the history of the repository. `/app` leads to the landing page. `/sw.js` removes the service worker and the caches from the browsers where the vault was opened. The encrypted copy in IndexedDB stays there until the visitor deletes the data of the site.
+The vault also opened at `/app`. It was removed, and its code is in the history of the repository. `/app` leads to the landing page. `/sw.js` removes the former service worker and its caches when a browser that has them checks for an update, for example at the next visit of `/app`. The encrypted copy in IndexedDB stays there until the visitor deletes the data of the site.
 
 ## Services
 
 | Service     | Folder | Purpose                                                                                                   | Knows only                                                          |
 | ----------- | ------ | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `skarb-web` | `web`  | Next.js pages: the landing page and the legal pages. Forwards `/api/*` to the API                               | `SKARB_API_URL`, `PUBLIC_URL`                                       |
+| `skarb-web` | `web`  | Next.js pages: the landing page and the legal pages. Forwards `/api/*` to the API                         | `SKARB_API_URL`, `PUBLIC_URL`                                       |
 | `skarb-api` | `api`  | Elysia. Stores the encrypted vaults and files, applies migrations and creates the file storage on startup | `DATABASE_URL`, `S3_*`, `AUTH_API_URL`, `AUTH_ISSUER`, `PUBLIC_URL` |
 | `skarb-pg`  | none   | Postgres. Only the API connects to it                                                                     | nothing                                                             |
 | `skarb-s3`  | none   | RustFS with the encrypted files. Only the API connects to it                                              | nothing                                                             |
@@ -47,7 +47,7 @@ The code is in [`crypto.rs`](https://github.com/rus-inozemtsev/skarb-desktop/blo
 
 ### What the encryption does not protect from
 
-- **A forgotten master password.** Nobody can recover it. The user can only delete the vault and create a new one.
+- **A forgotten master password.** Nobody can recover it. A vault without an account can be deleted and created again. A vault in an account is deleted only by the owner of the server for now.
 - **A hint that gives the password away.** The owner of the server can read the hint.
 - **A weak master password.** The owner of a stolen database can try passwords, and Argon2id only makes each attempt expensive.
 - **Loss of data.** The server can delete entries or return an earlier version of them.

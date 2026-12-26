@@ -79,8 +79,8 @@ export function PrivacyEn() {
           with access to your computer profile can read them.
         </li>
         <li>
-          To delete the copy, delete the data of skarb.plotno.by in the browser
-          settings.
+          To delete the copy and the length of a new password that you chose
+          there, delete the data of skarb.plotno.by in the browser settings.
         </li>
       </ul>
       <h2>What the server stores for an account</h2>
