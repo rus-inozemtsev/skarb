@@ -23,11 +23,12 @@ export function Landing({ locale }: { locale: Locale }) {
               {texts.headline}
             </h1>
             <p className="mt-4 max-w-xl text-xl">{texts.lead}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3 max-md:hidden">
-              <a href={DOWNLOAD_URL} className={BRAND_BUTTON}>
-                {texts.download}
-              </a>
-            </div>
+            <a
+              href={DOWNLOAD_URL}
+              className={`mt-8 max-md:hidden ${BRAND_BUTTON}`}
+            >
+              {texts.download}
+            </a>
           </div>
           <Pot
             className="order-first size-28 rounded-4xl bg-brand-tile p-4 text-brand-stitch md:order-none md:size-72 md:p-7"
