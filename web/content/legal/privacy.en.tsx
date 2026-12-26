@@ -149,9 +149,9 @@ export function PrivacyEn() {
           can delete all this in the browser settings.
         </li>
         <li>
-          The website opens through our server in Russia. It passes encrypted
-          requests on to the main server and sees your IP address, but not the
-          contents of the requests.
+          The website is served through our server in Russia. It passes
+          encrypted requests to the main server and sees your IP address, but
+          not the contents of the requests.
         </li>
       </ul>
       <p>
