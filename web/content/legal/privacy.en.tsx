@@ -70,8 +70,8 @@ export function PrivacyEn() {
       <ul>
         <li>
           The vault used to open on the website too. If you opened it there and
-          did not sign out, this browser still has a copy of it. The website no
-          longer reads this copy.
+          did not sign out on this website, this browser still has a copy of it.
+          The website no longer reads this copy.
         </li>
         <li>
           The entries and the files in the copy are encrypted. The salt, the
