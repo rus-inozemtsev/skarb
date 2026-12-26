@@ -3,7 +3,7 @@
  * @see https://nextjs.org/docs/app/api-reference/functions/connection
  * @see https://nextjs.org/docs/app/getting-started/images#local-images
  */
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { connection } from "next/server";
 import { publicUrl } from "@/lib/env";
 import { isLegalSlug, LEGAL, legalPaths } from "@/lib/legal";
@@ -79,17 +79,3 @@ export async function legalMetadata(
     legalPaths(slug),
   );
 }
-
-/** Metadata of the vault. */
-export const appMetadata: Metadata = {
-  title: "Skarb",
-  robots: { index: false },
-  appleWebApp: { capable: true, title: "Skarb", statusBarStyle: "black" },
-};
-
-/** Settings of the window of the vault. It covers the whole screen of a phone. */
-export const appViewport: Viewport = {
-  themeColor: THEME_COLOR,
-  colorScheme: "dark",
-  viewportFit: "cover",
-};

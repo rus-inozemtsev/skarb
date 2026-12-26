@@ -12,6 +12,20 @@ const nextConfig: NextConfig = {
   output: "standalone",
   reactCompiler: true,
   redirects: async () => [
+    {
+      source: "/app/:path*",
+      has: [{ type: "query", key: "lang", value: "(?<locale>be|ru)" }],
+      destination: "/:locale",
+      permanent: false,
+    },
+    {
+      source: "/app/:path*",
+      has: [{ type: "cookie", key: "language", value: "(?<locale>be|ru)" }],
+      missing: [{ type: "query", key: "lang" }],
+      destination: "/:locale",
+      permanent: false,
+    },
+    { source: "/app/:path*", destination: "/", permanent: false },
     { source: "/about", destination: "/", permanent: true },
     {
       source: "/:locale(be|ru)/about",

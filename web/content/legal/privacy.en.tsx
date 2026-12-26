@@ -12,8 +12,7 @@ export function PrivacyEn() {
       <ul>
         <li>
           Names, addresses, logins, passwords, notes and files with their names
-          are encrypted on your device: by the browser on the website and by the
-          app on a Mac. Only their ciphertext is sent.
+          are encrypted by the app on your Mac. Only their ciphertext is sent.
         </li>
         <li>
           The master password and the key made from it never leave your device.
@@ -26,11 +25,7 @@ export function PrivacyEn() {
           returns it only to you after you sign in. We are technically able to
           read it, so do not write the password in it.
         </li>
-        <li>
-          The code of the website comes from our server, so on the website you
-          trust us to send the honest code. The Mac app does not load its code
-          from the server.
-        </li>
+        <li>The Mac app does not load its code from our server.</li>
         <li>
           How the encryption works and what it does not protect from is
           described{" "}
@@ -68,30 +63,24 @@ export function PrivacyEn() {
         <li>
           If you installed the extension by hand, it asks GitHub for the latest
           version when you open its window, at most once a day. GitHub sees your
-          IP address, but nothing about the page or your logins. The extension
-          for Safari is updated with the app and does not do this.
+          IP address, but nothing about the page or your logins.
         </li>
       </ul>
       <h2>The copy in the browser</h2>
       <ul>
         <li>
-          After you sign in, the website keeps a copy of the vault in this
-          browser, so that it opens and changes without a connection. The
-          entries, and the files that you attached or downloaded, are kept there
-          only as ciphertext.
+          The vault used to open on the website too. If you opened it there,
+          this browser still has a copy of it. The website no longer reads this
+          copy.
         </li>
         <li>
-          Next to them the copy has the salt, the encrypted key, the hint, your
-          name and your email. They are not encrypted, so a person with access
-          to your computer profile can read them.
+          The entries and the files in the copy are encrypted. The salt, the
+          encrypted key, the hint, your name and your email are not, so a person
+          with access to your computer profile can read them.
         </li>
         <li>
-          The key of the open vault stays only in the memory of the page. It is
-          gone when the vault locks or the page closes.
-        </li>
-        <li>
-          Signing out deletes the copy from this browser. Before that the
-          website sends your last changes and warns you if it could not.
+          To delete the copy, delete the data of skarb.plotno.by in the browser
+          settings.
         </li>
       </ul>
       <h2>What the server stores for an account</h2>
@@ -142,11 +131,9 @@ export function PrivacyEn() {
         </li>
         <li>We set no cookies for ads or analytics.</li>
         <li>
-          The local storage of your browser keeps two records: that you have
-          closed the message about cookies, and the length of a new password
-          that you chose. The browser also keeps the pages and the code of the
-          vault with its language, so that it opens without a connection. You
-          can delete all this in the browser settings.
+          The local storage of your browser keeps one record: that you have
+          closed the message about cookies. You can delete it in the browser
+          settings.
         </li>
         <li>
           The website is served through our server in Russia. It passes
@@ -165,19 +152,16 @@ export function PrivacyEn() {
       <ul>
         <li>
           You can delete an entry or a file at any time. It is removed from our
-          server at once. The files of an entry are deleted together with it.
-        </li>
-        <li>
-          To delete the whole vault, lock it and choose “Forgot the master
-          password?”.
+          server when the app syncs. The files of an entry are deleted together
+          with it.
         </li>
         <li>
           In the app, “More” has the button that deletes the vault from this
           Mac. The account keeps its own copy.
         </li>
         <li>
-          There is no button that deletes the account yet. Write to us to delete
-          it.
+          There is no button yet that deletes the vault from the account or the
+          account itself. Write to us to delete them.
         </li>
       </ul>
       <h2>Contact</h2>

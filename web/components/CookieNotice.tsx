@@ -1,7 +1,5 @@
 /**
  * @see https://react.dev/reference/react/useSyncExternalStore
- * @see https://react.dev/reference/react-dom/components/common#ref-callback
- * @see https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
  */
 "use client";
@@ -38,30 +36,6 @@ function saveClosed() {
 /** Subscription to a value that changes only in this component. */
 const subscribe = () => () => {};
 
-/** CSS variable with the height that the notice takes at the bottom of the window. */
-const SPACE_VARIABLE = "--cookie-notice-space";
-
-/** Distance between the notice and a message above it, in pixels. */
-const GAP = 8;
-
-/**
- * Keeps the height of the notice in a CSS variable of the page.
- *
- * - updates the variable when the size of the notice changes
- * - removes the variable when the notice closes
- */
-function trackSpace(notice: HTMLElement) {
-  const { style } = document.documentElement;
-  const observer = new ResizeObserver(() => {
-    style.setProperty(SPACE_VARIABLE, `${notice.offsetHeight + GAP}px`);
-  });
-  observer.observe(notice);
-  return () => {
-    observer.disconnect();
-    style.removeProperty(SPACE_VARIABLE);
-  };
-}
-
 /** Properties of the message about cookies. */
 interface CookieNoticeProps {
   texts: Messages["cookies"];
@@ -73,7 +47,7 @@ interface CookieNoticeProps {
  * Message about cookies.
  *
  * - stands at the end of a page on a narrow screen
- * - lies over the page on a wide screen and above the bar of the open vault
+ * - lies over the page on a wide screen
  * - appears in the browser if the visitor has not closed it earlier
  * - shows the text with a link to the privacy policy and the close button
  */
@@ -89,9 +63,8 @@ export function CookieNotice({ texts, privacyPath }: CookieNoticeProps) {
   }
   return (
     <aside
-      ref={trackSpace}
       aria-label={texts.title}
-      className="fixed inset-x-4 bottom-[calc(1rem+var(--bottom-bar))] z-30 flex flex-col items-start gap-3 rounded-panel border border-line bg-background p-4 text-base shadow-lg sm:left-auto sm:max-w-sm max-sm:website:static max-sm:website:mx-4 max-sm:website:mb-4 max-sm:website:shadow-none"
+      className="fixed inset-x-4 bottom-4 z-30 flex flex-col items-start gap-3 rounded-panel border border-line bg-background p-4 text-base shadow-lg sm:left-auto sm:max-w-sm max-sm:static max-sm:mx-4 max-sm:mb-4 max-sm:shadow-none"
     >
       <p className="leading-snug">
         {texts.text}{" "}
