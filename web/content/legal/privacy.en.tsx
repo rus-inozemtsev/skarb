@@ -2,7 +2,7 @@
 export function PrivacyEn() {
   return (
     <>
-      <p>Effective from 24 December 2026.</p>
+      <p>Effective from 27 December 2026.</p>
       <p>
         Skarb encrypts your entries on your device. If you have an account, we
         store the ciphertext and cannot read it. Without an account we receive
@@ -149,11 +149,9 @@ export function PrivacyEn() {
           can delete all this in the browser settings.
         </li>
         <li>
-          The website works through Cloudflare. It receives your IP address and
-          browser details to deliver the pages and protect them from attacks,
-          and may set its own technical cookies for that. See its{" "}
-          <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>
-          .
+          The website opens through our server in Russia. It passes encrypted
+          requests on to the main server and sees your IP address, but not the
+          contents of the requests.
         </li>
       </ul>
       <p>
