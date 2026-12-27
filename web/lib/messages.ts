@@ -11,7 +11,6 @@ export interface Messages {
   ornament: string;
   features: { illustration: IllustrationName; title: string; text: string }[];
   docs: string;
-  download: string;
   notFound: { title: string; text: string; home: string };
   cookies: { title: string; text: string; more: string; close: string };
 }
@@ -79,7 +78,6 @@ export const messages: Record<Locale, Messages> = {
       },
     ],
     docs: "Дакументацыя",
-    download: "Спампаваць для Mac",
     notFound: {
       title: "Старонка не знойдзена",
       text: "Такога адраса ў Skarb няма. Праверце яго або пачніце з галоўнай.",
@@ -153,7 +151,6 @@ export const messages: Record<Locale, Messages> = {
       },
     ],
     docs: "Документация",
-    download: "Скачать для Mac",
     notFound: {
       title: "Страница не найдена",
       text: "Такого адреса в Skarb нет. Проверьте его или начните с главной.",
@@ -227,7 +224,6 @@ export const messages: Record<Locale, Messages> = {
       },
     ],
     docs: "Docs",
-    download: "Download for Mac",
     notFound: {
       title: "Page not found",
       text: "There is no such address in Skarb. Check it or start from the home page.",
