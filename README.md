@@ -1,5 +1,7 @@
 # Skarb
 
+**Status: alpha.**
+
 Password manager that encrypts everything on the client, available at <https://skarb.plotno.by>. The Mac app is in [skarb-desktop](https://github.com/rus-inozemtsev/skarb-desktop).
 
 ## The former vault on the website
