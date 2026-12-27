@@ -3,7 +3,7 @@
  */
 import Link from "next/link";
 import { LEGAL, LEGAL_SLUGS, legalPaths } from "@/lib/legal";
-import { DOCS_URLS, DOWNLOAD_URL, SOURCE_URL } from "@/lib/links";
+import { DOCS_URLS, SOURCE_URL } from "@/lib/links";
 import { LOCALES, type Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 
@@ -18,7 +18,7 @@ const LINK =
  * Footer of the website in one language.
  *
  * - shows the name of the product with a link to the home page
- * - shows links to the documentation, the legal pages, the app and the source code
+ * - shows links to the documentation, the legal pages and the source code
  * - shows the years of the product
  */
 export function Footer({ locale }: { locale: Locale }) {
@@ -33,9 +33,6 @@ export function Footer({ locale }: { locale: Locale }) {
       <nav className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:gap-x-5 lg:ml-auto lg:gap-4">
         <a href={DOCS_URLS[locale]} className={LINK}>
           {messages[locale].docs}
-        </a>
-        <a href={DOWNLOAD_URL} className={`hidden sm:inline ${LINK}`}>
-          {messages[locale].download}
         </a>
         {LEGAL_SLUGS.map((slug) => (
           <Link key={slug} href={legalPaths(slug)[locale]} className={LINK}>

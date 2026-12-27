@@ -1,14 +1,13 @@
 /**
  * @see https://tailwindcss.com/docs/responsive-design
  */
+import { ComingSoon } from "@/components/ComingSoon";
 import { Footer } from "@/components/Footer";
 import { Illustration } from "@/components/Illustration";
 import { Pot } from "@/components/Pot";
 import { SiteHeader } from "@/components/SiteHeader";
 import type { Locale } from "@/lib/locales";
-import { DOWNLOAD_URL } from "@/lib/links";
 import { messages } from "@/lib/messages";
-import { BRAND_BUTTON } from "@/lib/styles";
 
 /** Page that describes the product. */
 export function Landing({ locale }: { locale: Locale }) {
@@ -23,12 +22,7 @@ export function Landing({ locale }: { locale: Locale }) {
               {texts.headline}
             </h1>
             <p className="mt-4 max-w-xl text-xl">{texts.lead}</p>
-            <a
-              href={DOWNLOAD_URL}
-              className={`mt-8 max-md:hidden ${BRAND_BUTTON}`}
-            >
-              {texts.download}
-            </a>
+            <ComingSoon className="mt-8" />
           </div>
           <Pot
             className="order-first size-28 rounded-4xl bg-brand-tile p-4 text-brand-stitch md:order-none md:size-72 md:p-7"
