@@ -2,11 +2,12 @@
 export function PrivacyEn() {
   return (
     <>
-      <p>Effective from 27 December 2026.</p>
+      <p>Effective from 30 December 2026.</p>
       <p>
         Skarb encrypts your entries on your device. If you have an account, we
         store the ciphertext and cannot read it. Without an account we receive
-        none of your entries. There are no ads and no analytics.
+        none of your entries. There are no ads. The Mac app has no analytics
+        either.
       </p>
       <h2>Your passwords</h2>
       <ul>
@@ -130,6 +131,15 @@ export function PrivacyEn() {
           plotno.by for a year, and in your account if you are signed in.
         </li>
         <li>We set no cookies for ads or analytics.</li>
+        <li>
+          To know how many people visit the site, we count page visits. Umami
+          does this on our server. It stores the address of the page, the site
+          that you came from, your browser, system, device type, screen size,
+          language, country, region and city. The location comes from your IP
+          address, and the IP address itself is not stored. Umami recognizes
+          repeated visits by a code that it computes from the IP address and the
+          data about the browser. The code changes once a month.
+        </li>
         <li>
           The local storage of your browser keeps one record: that you have
           closed the message about cookies. You can delete it in the browser

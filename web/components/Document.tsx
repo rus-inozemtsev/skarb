@@ -6,6 +6,7 @@
 import localFont from "next/font/local";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
+import { Analytics } from "@/components/Analytics";
 import { CookieNotice } from "@/components/CookieNotice";
 import { type Locale, localPath } from "@/lib/locales";
 import { messages } from "@/lib/messages";
@@ -46,6 +47,7 @@ export async function Document({ locale, children }: DocumentProps) {
           texts={messages[locale].cookies}
           privacyPath={localPath(locale, "/legal/privacy")}
         />
+        <Analytics />
       </body>
     </html>
   );

@@ -5,12 +5,19 @@
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/headers
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects
  * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
+ * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/rewrites
  */
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
   reactCompiler: true,
+  rewrites: async () => [
+    {
+      source: "/stats/:path(script.js|api/send)",
+      destination: "http://umami-web:3000/:path",
+    },
+  ],
   redirects: async () => [
     {
       source: "/app/:path*",
